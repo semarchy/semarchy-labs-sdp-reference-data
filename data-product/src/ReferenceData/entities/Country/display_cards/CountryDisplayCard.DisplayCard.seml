@@ -1,0 +1,20 @@
+# CountryDisplayCard: display card of the ReferenceData data product.
+_package: ReferenceData.entities.Country.display_cards
+_type: DisplayCard
+_name: CountryDisplayCard
+entity: ReferenceData.entities.Country.Country
+default: true
+primaryTextExpression: Name
+secondaryTextExpression: COALESCE(Region.Name || ' · ', '') || Code || ' / ' || COALESCE(Iso3, '')
+primaryImageValueInterpreter: SEMQL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: SEMQL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+avatarImageValue: CASE WHEN Code IN ('AT','AU','BE','BG','BR','CA','CH','CN','CZ','DE','DK','ES','FI','FR','GB','GR','HU','IE','IN','IT','JP','LU','NL','NO','PL','PT','RO','SE','SI','SK','US') THEN 'images://ReferenceDataIcons/' || LOWER(Code) || '-sq.svg' ELSE 'images://mdi/flag-outline.svg' END
+primaryImageValue: CASE WHEN Code IN ('AT','AU','BE','BG','BR','CA','CH','CN','CZ','DE','DK','ES','FI','FR','GB','GR','HU','IE','IN','IT','JP','LU','NL','NO','PL','PT','RO','SE','SI','SK','US') THEN 'images://ReferenceDataIcons/' || LOWER(Code) || '.svg' ELSE 'images://mdi/flag-outline.svg' END

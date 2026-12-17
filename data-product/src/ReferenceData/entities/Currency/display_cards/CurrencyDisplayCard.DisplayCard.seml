@@ -1,0 +1,20 @@
+# CurrencyDisplayCard: display card of the ReferenceData data product.
+_package: ReferenceData.entities.Currency.display_cards
+_type: DisplayCard
+_name: CurrencyDisplayCard
+entity: ReferenceData.entities.Currency.Currency
+default: true
+primaryTextExpression: Name || COALESCE(' (' || Symbol || ')', '')
+secondaryTextExpression: COALESCE(Description, 'ISO 4217 ' || Code)
+primaryImageValueInterpreter: SEMQL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: SEMQL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+avatarImageValue: CASE WHEN Code IN ('CAD','CHF','CZK','DKK','EUR','GBP','HUF','JPY','NOK','PLN','SEK','USD') THEN 'images://ReferenceDataIcons/' || LOWER(Code) || '.svg' ELSE 'images://mdi/cash.svg' END
+primaryImageValue: CASE WHEN Code IN ('CAD','CHF','CZK','DKK','EUR','GBP','HUF','JPY','NOK','PLN','SEK','USD') THEN 'images://ReferenceDataIcons/' || LOWER(Code) || '.svg' ELSE 'images://mdi/cash.svg' END

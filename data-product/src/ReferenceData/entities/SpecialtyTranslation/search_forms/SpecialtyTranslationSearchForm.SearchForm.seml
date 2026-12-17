@@ -1,0 +1,38 @@
+# SpecialtyTranslationSearchForm: search form of the ReferenceData data product.
+_package: ReferenceData.entities.SpecialtyTranslation.search_forms
+_type: SearchForm
+_name: SpecialtyTranslationSearchForm
+entity: ReferenceData.entities.SpecialtyTranslation.SpecialtyTranslation
+label: Find specialty translations
+searchTip: Every criterion is optional.
+semQlCondition: (:SEARCH_TEXT IS NULL OR UPPER(Label) LIKE '%' || UPPER(:SEARCH_TEXT) || '%' OR UPPER(Description) LIKE '%' || UPPER(:SEARCH_TEXT) || '%') AND (:LANGUAGE_ID IS NULL OR FID_Language = :LANGUAGE_ID) AND (:SPECIALTY_ID IS NULL OR FID_Specialty = :SPECIALTY_ID)
+searchParameters:
+  - _type: SearchParameter
+    _name: SearchText
+    label: Search text
+    bindVariableName: SEARCH_TEXT
+    dataType: String
+    length: 200
+    displayType: TEXT_FIELD
+  - _type: SearchParameter
+    _name: Language
+    label: Language
+    bindVariableName: LANGUAGE_ID
+    dataType: String
+    length: 2
+    displayType: VALUE_PICKER
+    lookupEntity: ReferenceData.entities.Language.Language
+    boundSelectExpression: Code
+    primaryTextExpression: Name
+    sortExpression: Name
+  - _type: SearchParameter
+    _name: Specialty
+    label: Specialty
+    bindVariableName: SPECIALTY_ID
+    dataType: String
+    length: 30
+    displayType: VALUE_PICKER
+    lookupEntity: ReferenceData.entities.Specialty.Specialty
+    boundSelectExpression: Code
+    primaryTextExpression: Name
+    sortExpression: Name

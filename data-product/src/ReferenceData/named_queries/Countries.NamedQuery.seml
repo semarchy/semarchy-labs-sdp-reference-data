@@ -1,0 +1,78 @@
+# Countries: named query of the ReferenceData data product. Returns the active countries (ISO 3166-1) with their translations.
+_package: ReferenceData.named_queries
+_type: NamedQuery
+_name: Countries
+active: true
+description: |-
+  Returns the active countries (ISO 3166-1) with their UN M49 region and continent and their translations. Rules: AI-001, META-001.
+
+  AI agent instructions: use the alpha-2 code to join with the country codes of other data products (addresses, marketing authorisations…); group by RegionCode (sub-region) or ContinentCode (UN M49 codes, for example 150 Europe).
+defaultLimit: 500
+rootQueryObject: ReferenceData.named_queries.Countries.Country
+filter: Status = 'ACTIVE' AND (ValidFrom IS NULL OR ValidFrom <= CURRENT_DATE()) AND (ValidTo IS NULL OR ValidTo > CURRENT_DATE())
+sort: Code
+queryObjects:
+- _type: QueryObject
+  _name: Country
+  entity: ReferenceData.entities.Country.Country
+  description: Country with its ISO codes and translations.
+  objectProperties:
+  - _type: ObjectProperty
+    _name: Code
+    type: VALUE
+    semQlExpression: Code
+  - _type: ObjectProperty
+    _name: Iso3
+    type: VALUE
+    semQlExpression: Iso3
+  - _type: ObjectProperty
+    _name: NumericCode
+    type: VALUE
+    semQlExpression: NumericCode
+  - _type: ObjectProperty
+    _name: ApprovedForBusiness
+    type: VALUE
+    semQlExpression: ApprovedForBusiness
+  - _type: ObjectProperty
+    _name: Name
+    type: VALUE
+    semQlExpression: Name
+  - _type: ObjectProperty
+    _name: RegionCode
+    type: VALUE
+    semQlExpression: Region.Code
+  - _type: ObjectProperty
+    _name: RegionName
+    type: VALUE
+    semQlExpression: Region.Name
+  - _type: ObjectProperty
+    _name: ContinentCode
+    type: VALUE
+    semQlExpression: Region.Parent.Code
+  - _type: ObjectProperty
+    _name: ContinentName
+    type: VALUE
+    semQlExpression: Region.Parent.Name
+  - _type: ObjectProperty
+    _name: Translations
+    type: MULTI_RECORDS
+    semQlExpression: Translations
+    targetObject: ReferenceData.named_queries.Countries.Translation
+    sort: Language.Code
+- _type: QueryObject
+  _name: Translation
+  entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+  description: Name in one language.
+  objectProperties:
+  - _type: ObjectProperty
+    _name: LanguageCode
+    type: VALUE
+    semQlExpression: Language.Code
+  - _type: ObjectProperty
+    _name: Label
+    type: VALUE
+    semQlExpression: Label
+  - _type: ObjectProperty
+    _name: Description
+    type: VALUE
+    semQlExpression: Description

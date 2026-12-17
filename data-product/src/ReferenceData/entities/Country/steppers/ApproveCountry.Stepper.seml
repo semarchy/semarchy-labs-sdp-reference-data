@@ -1,0 +1,43 @@
+# ApproveCountry: stepper on Country of the ReferenceData data product. Approval task of the data owner; the ApproveChange enricher activates the code.
+_package: ReferenceData.entities.Country.steppers
+_type: Stepper
+_name: ApproveCountry
+entity: ReferenceData.entities.Country.Country
+label: Approve countries
+rootStep:
+  _type: CollectionStep
+  _name: Countrys
+  label: Countries
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.Country.collection_views.CountryCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: Country
+      label: Country
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.Country.forms.CountryForm.Country
+      formStepEnrichers:
+        - enricher: ReferenceData.entities.Country.enrichers.ApproveChange
+          executedOnFormOpen: true
+      stepTriggers:
+        - _type: StepEnricherTrigger
+          _name: PrepareApproval
+          description: Runs the ApproveChange enricher when the data owner enters the step.
+          enricher: ReferenceData.entities.Country.enrichers.ApproveChange
+          event: ON_STEP_ENTER

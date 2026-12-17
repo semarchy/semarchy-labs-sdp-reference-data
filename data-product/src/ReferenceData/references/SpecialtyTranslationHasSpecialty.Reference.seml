@@ -1,0 +1,44 @@
+# SpecialtyTranslationHasSpecialty: reference of the ReferenceData data product.
+_package: ReferenceData.references
+_type: Reference
+_name: SpecialtyTranslationHasSpecialty
+label: Specialty of the translation
+physicalName: FK_ST_PARENT
+deletePropagation: CASCADE
+validationScope: PRE_CONSO
+oneToMany: true
+fromEntity: ReferenceData.entities.SpecialtyTranslation.SpecialtyTranslation
+fromRoleName: Translations
+fromRoleLabel: Translation
+fromRolePluralLabel: Translations
+toEntity: ReferenceData.entities.Specialty.Specialty
+toRoleName: Specialty
+toRoleLabel: Specialty
+toRolePhysicalName: ST_PARENT
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Specialty
+  label: Specialty
+  entity: ReferenceData.entities.SpecialtyTranslation.SpecialtyTranslation
+  physicalName: ST_PARENT
+  description: The specialty that this row translates.
+  documentation: |
+    **Definition.** The specialty that this row translates.
+
+    **Format / type.** Reference to one [Specialty](doc://Entity:Specialty), through the relationship [Specialty of the translation](doc://Reference:SpecialtyTranslationHasSpecialty); mandatory.
+
+    **Governance rules.**
+
+    - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+description: "The specialty that this row translates. Rules: REF-005."
+documentation: |
+  **Definition.** The specialty that this row translates.
+
+  **Cardinality.** Each [Specialty translation](doc://Entity:SpecialtyTranslation) points to at most one [Specialty](doc://Entity:Specialty) (role *Specialty*); a specialty has any number of translations.
+
+  **Integrity.** The reference is mandatory and checked before consolidation; deletion CASCADE: deleting a specialty deletes the specialty translations that point to it.
+
+  **Governance rules.**
+
+  - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+mandatoryValidationLabel: A SpecialtyTranslation needs a specialty.

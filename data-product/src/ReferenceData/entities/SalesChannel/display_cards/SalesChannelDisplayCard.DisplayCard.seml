@@ -1,0 +1,19 @@
+# SalesChannelDisplayCard: display card of the ReferenceData data product.
+_package: ReferenceData.entities.SalesChannel.display_cards
+_type: DisplayCard
+_name: SalesChannelDisplayCard
+entity: ReferenceData.entities.SalesChannel.SalesChannel
+default: true
+primaryTextExpression: Name
+secondaryTextExpression: Code || COALESCE(' · ' || Description, '')
+primaryImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: LITERAL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+avatarImageValue: images://mdi/storefront-outline.svg

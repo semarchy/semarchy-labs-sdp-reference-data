@@ -1,0 +1,21 @@
+label: Expire within 90 days
+documentation: Active codes whose valid to date falls in the next 90 days.
+chartType: NUMBER
+pivotQuery:
+  query: Codes
+  showRowTotals: false
+  showColumnTotals: false
+  rows: []
+  columns: []
+  measures:
+  - name: Codes
+    attribute: Codes
+  measuresLocation: LAST_ROW
+  additionalParameters: []
+labelPlacement: TOP
+filters:
+- attribute: Expires within 90 days
+  operator: EQUALS
+  value: "Yes"
+dataLabels: {}
+enableDrilldown: true

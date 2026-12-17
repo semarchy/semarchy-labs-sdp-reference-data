@@ -1,0 +1,43 @@
+# LanguageBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.Language.business_views
+_type: BusinessView
+_name: LanguageBusinessView
+entity: ReferenceData.entities.Language.Language
+rootLabel: Languages
+rootPluralLabel: Languages
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Language
+  entity: ReferenceData.entities.Language.Language
+  actionSet: ReferenceData.entities.Language.action_sets.LanguageActionSet
+  collection: ReferenceData.entities.Language.collection_views.LanguageCollectionView
+  form: ReferenceData.entities.Language.forms.LanguageForm
+  displayCard: ReferenceData.entities.Language.display_cards.LanguageDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.Language.search_forms.LanguageSearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: ValidFrom desc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+enableHierarchyView: false
+useHierarchyOnOpen: false

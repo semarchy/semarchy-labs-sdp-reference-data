@@ -1,0 +1,74 @@
+# SourceSystemBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.SourceSystem.business_views
+_type: BusinessView
+_name: SourceSystemBusinessView
+entity: ReferenceData.entities.SourceSystem.SourceSystem
+rootLabel: Source systems
+rootPluralLabel: Source systems
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: SourceSystem
+  entity: ReferenceData.entities.SourceSystem.SourceSystem
+  actionSet: ReferenceData.entities.SourceSystem.action_sets.SourceSystemActionSet
+  collection: ReferenceData.entities.SourceSystem.collection_views.SourceSystemCollectionView
+  form: ReferenceData.entities.SourceSystem.forms.SourceSystemForm
+  displayCard: ReferenceData.entities.SourceSystem.display_cards.SourceSystemDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.SourceSystem.search_forms.SourceSystemSearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: Name asc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+  transitions:
+    - _type: BusinessViewTransition
+      _name: MappingsTab
+      label: Mappings
+      pluralLabel: Mappings
+      useCustomLabel: true
+      transitionPath: Mappings
+      transitionType: FULLY_QUALIFIED
+      displayFormTabAs: ICON_LABEL
+      displayTransitionNodeAs: ICON_LABEL
+      businessViewEntity:
+        _type: BusinessViewEntity
+        _name: SourceSystemMappings
+        entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+        actionSet: ReferenceData.entities.SourceCodeMapping.action_sets.SourceCodeMappingActionSet
+        collection: ReferenceData.entities.SourceCodeMapping.collection_views.SourceCodeMappingBySourceSystemCollectionView
+        form: ReferenceData.entities.SourceCodeMapping.forms.SourceCodeMappingForm
+        displayCard: ReferenceData.entities.SourceCodeMapping.display_cards.SourceCodeMappingDisplayCard
+        outlineVisible: false
+        displayRecordCount: ALWAYS
+        enableUserDefinedSort: true
+        overrideDefaultSort: true
+        sortExpression: ValidFrom desc
+        listAllowed: true
+        tableAllowed: true
+        gridAllowed: false
+        businessEntitySearchConfigs:
+          - _name: TextConfig
+            _type: BusinessEntitySearchTypeConfig
+            searchType: TEXT
+      iconUrl: images://mdi/swap-horizontal.svg
+enableHierarchyView: false
+useHierarchyOnOpen: false

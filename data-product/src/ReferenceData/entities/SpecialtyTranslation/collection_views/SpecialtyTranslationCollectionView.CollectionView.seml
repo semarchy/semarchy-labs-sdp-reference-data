@@ -1,0 +1,85 @@
+# SpecialtyTranslationCollectionView: collection view of the ReferenceData data product.
+_package: ReferenceData.entities.SpecialtyTranslation.collection_views
+_type: CollectionView
+_name: SpecialtyTranslationCollectionView
+entity: ReferenceData.entities.SpecialtyTranslation.SpecialtyTranslation
+default: true
+displayCard: ReferenceData.entities.SpecialtyTranslation.display_cards.SpecialtyTranslationDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 2
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+listShowDivider: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Specialty translation
+tableRowLines: 2
+tableShowDisplayCard: true
+tableColumns:
+  - _type: ReferenceColumn
+    _name: FDN_Language
+    documentation: |
+      **Definition.** Language of the translation.
+
+      **Format / type.** Reference to one [Language](doc://Entity:Language), through the relationship [Language of the translation](doc://Reference:SpecialtyTranslationHasLanguage); mandatory.
+
+      **Governance rules.**
+
+      - [REF-003: Languages as ISO 639 codes](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-003)
+      - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+    documentationInterpreter: LITERAL
+    value: FDN_Language
+    useCustomLabel: true
+    label: Language
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    referencedEntity: ReferenceData.entities.Language.Language
+    componentProperties:
+      hideIfReferenceToParent: '1'
+      hideIfReferenceToParentValueInterpreter: LITERAL
+  - _type: ReferenceColumn
+    _name: FDN_Specialty
+    documentation: |
+      **Definition.** The specialty that this row translates.
+
+      **Format / type.** Reference to one [Specialty](doc://Entity:Specialty), through the relationship [Specialty of the translation](doc://Reference:SpecialtyTranslationHasSpecialty); mandatory.
+
+      **Governance rules.**
+
+      - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+    documentationInterpreter: LITERAL
+    value: FDN_Specialty
+    useCustomLabel: true
+    label: Specialty
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    referencedEntity: ReferenceData.entities.Specialty.Specialty
+    componentProperties:
+      hideIfReferenceToParent: '1'
+      hideIfReferenceToParentValueInterpreter: LITERAL
+  - _type: IdColumn
+    _name: ID
+    value: ID
+    useCustomLabel: false
+    dataType: LONG_INTEGER
+    columnAlign: RIGHT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: Label
+    value: Label
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: Description
+    value: Description
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false

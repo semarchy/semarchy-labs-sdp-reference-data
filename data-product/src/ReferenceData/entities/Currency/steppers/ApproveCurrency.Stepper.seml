@@ -1,0 +1,43 @@
+# ApproveCurrency: stepper on Currency of the ReferenceData data product. Approval task of the data owner; the ApproveChange enricher activates the code.
+_package: ReferenceData.entities.Currency.steppers
+_type: Stepper
+_name: ApproveCurrency
+entity: ReferenceData.entities.Currency.Currency
+label: Approve currencies
+rootStep:
+  _type: CollectionStep
+  _name: Currencys
+  label: Currencies
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.Currency.collection_views.CurrencyCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: Currency
+      label: Currency
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.Currency.forms.CurrencyForm.Currency
+      formStepEnrichers:
+        - enricher: ReferenceData.entities.Currency.enrichers.ApproveChange
+          executedOnFormOpen: true
+      stepTriggers:
+        - _type: StepEnricherTrigger
+          _name: PrepareApproval
+          description: Runs the ApproveChange enricher when the data owner enters the step.
+          enricher: ReferenceData.entities.Currency.enrichers.ApproveChange
+          event: ON_STEP_ENTER

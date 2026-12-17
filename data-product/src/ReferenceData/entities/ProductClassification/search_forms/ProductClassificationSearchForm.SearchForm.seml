@@ -1,0 +1,35 @@
+# ProductClassificationSearchForm: search form of the ReferenceData data product.
+_package: ReferenceData.entities.ProductClassification.search_forms
+_type: SearchForm
+_name: ProductClassificationSearchForm
+entity: ReferenceData.entities.ProductClassification.ProductClassification
+label: Find product classifications
+searchTip: Every criterion is optional.
+semQlCondition: (:SEARCH_TEXT IS NULL OR UPPER(Code) LIKE '%' || UPPER(:SEARCH_TEXT) || '%' OR UPPER(Name) LIKE '%' || UPPER(:SEARCH_TEXT) || '%' OR UPPER(Description) LIKE '%' || UPPER(:SEARCH_TEXT) || '%') AND (:STATUS IS NULL OR Status = :STATUS) AND (:PARENT_ID IS NULL OR FID_Parent = :PARENT_ID)
+searchParameters:
+  - _type: SearchParameter
+    _name: SearchText
+    label: Search text
+    bindVariableName: SEARCH_TEXT
+    dataType: String
+    length: 200
+    displayType: TEXT_FIELD
+  - _type: SearchParameter
+    _name: Status
+    label: Status
+    bindVariableName: STATUS
+    dataType: ReferenceData.list_of_values.CodeStatus
+    displayType: DROP_DOWN
+    lovDisplayMode: LABEL
+    lovSortMode: LABEL
+  - _type: SearchParameter
+    _name: Parent
+    label: Parent node
+    bindVariableName: PARENT_ID
+    dataType: String
+    length: 10
+    displayType: VALUE_PICKER
+    lookupEntity: ReferenceData.entities.ProductClassification.ProductClassification
+    boundSelectExpression: Code
+    primaryTextExpression: Name
+    sortExpression: Name

@@ -1,0 +1,19 @@
+# SourceCodeMappingDisplayCard: display card of the ReferenceData data product.
+_package: ReferenceData.entities.SourceCodeMapping.display_cards
+_type: DisplayCard
+_name: SourceCodeMappingDisplayCard
+entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+default: true
+primaryTextExpression: SourceCode || ' → ' || StandardCode
+secondaryTextExpression: COALESCE(SourceSystem.Name, '') || ' · ' || CodeSet
+primaryImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: LITERAL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+avatarImageValue: images://mdi/swap-horizontal.svg

@@ -1,0 +1,34 @@
+# AuthorHcoTypes: stepper of the ReferenceData data product.
+_package: ReferenceData.entities.HcoType.steppers
+_type: Stepper
+_name: AuthorHcoTypes
+entity: ReferenceData.entities.HcoType.HcoType
+label: Enter healthcare organisation types
+rootStep:
+  _type: CollectionStep
+  _name: HcoTypes
+  label: Healthcare organisation types
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.HcoType.collection_views.HcoTypeCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: HcoType
+      label: Healthcare organisation type
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.HcoType.forms.HcoTypeForm.HcoType

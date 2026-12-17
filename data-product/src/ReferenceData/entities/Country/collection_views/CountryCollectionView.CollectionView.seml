@@ -1,0 +1,110 @@
+# CountryCollectionView: collection view of the ReferenceData data product.
+_package: ReferenceData.entities.Country.collection_views
+_type: CollectionView
+_name: CountryCollectionView
+entity: ReferenceData.entities.Country.Country
+default: true
+displayCard: ReferenceData.entities.Country.display_cards.CountryDisplayCard
+gridAllowed: true
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '4:3'
+gridTileLines: 2
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+listShowDivider: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Country
+tableRowLines: 2
+tableShowDisplayCard: true
+tableColumns:
+  - _type: IdColumn
+    _name: Code
+    value: Code
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: ReferenceColumn
+    _name: FDN_Region
+    documentation: |
+      **Definition.** UN M49 sub-region of the country (for example 155 Western Europe).
+
+      **Format / type.** Reference to one [Region](doc://Entity:Region), through the relationship [Region of the country](doc://Reference:CountryHasRegion); mandatory.
+
+      **Governance rules.**
+
+      - [REF-001: Country codes validated against the managed ISO 3166-1 reference](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-001)
+      - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+    documentationInterpreter: LITERAL
+    value: FDN_Region
+    useCustomLabel: true
+    label: Region
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    referencedEntity: ReferenceData.entities.Region.Region
+  - _type: DateColumn
+    _name: ValidFrom
+    value: ValidFrom
+    useCustomLabel: false
+    dataType: DATE
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: DateColumn
+    _name: ValidTo
+    value: ValidTo
+    useCustomLabel: false
+    dataType: DATE
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: MenuColumn
+    _name: Status
+    value: Status
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    componentProperties:
+      displayFormat: label
+      displayFormatValueInterpreter: LITERAL
+      textColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #1E7B4F'' WHEN Status = ''PROPOSED'' THEN ''css: #8A5300'' ELSE ''css: #5F6B76'' END'
+      textColorValueInterpreter: SEMQL
+      cellBackgroundColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #E3F4EA'' WHEN Status = ''PROPOSED'' THEN ''css: #FFF1D6'' ELSE ''css: #ECEFF1'' END'
+      cellBackgroundColorValueInterpreter: SEMQL
+  - _type: TextColumn
+    _name: NumericCode
+    value: NumericCode
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: CheckboxColumn
+    _name: ApprovedForBusiness
+    value: ApprovedForBusiness
+    useCustomLabel: false
+    dataType: BOOLEAN
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: TextColumn
+    _name: Name
+    value: Name
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: Description
+    value: Description
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: Iso3
+    value: Iso3
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false

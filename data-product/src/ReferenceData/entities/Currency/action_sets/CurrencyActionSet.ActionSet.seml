@@ -1,0 +1,61 @@
+# CurrencyActionSet: action set of the ReferenceData data product.
+_package: ReferenceData.entities.Currency.action_sets
+_type: ActionSet
+_name: CurrencyActionSet
+entity: ReferenceData.entities.Currency.Currency
+label: Currency
+defaultActionSet: true
+actions:
+  - _type: CreateAction
+    _name: CreateAuthorCurrencies
+    label: Create
+    useCustomLabel: true
+    stepper: ReferenceData.entities.Currency.steppers.AuthorCurrencies
+    createMultiple: false
+    createdRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: EditAction
+    _name: EditAuthorCurrencies
+    label: Edit
+    useCustomLabel: true
+    stepper: ReferenceData.entities.Currency.steppers.AuthorCurrencies
+    multipleSelectionAllowed: true
+    availableForGoldenData: true
+    availableForMasterData: false
+    availableForErrorData: false
+    waitDialogEnabled: false
+  - _type: MassUpdateAction
+    _name: MassUpdateAuthorCurrencies
+    label: Mass update
+    useCustomLabel: true
+    stepper: ReferenceData.entities.Currency.steppers.AuthorCurrencies
+    availableForGoldenData: true
+    availableForErrorData: false
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: StartWorkflowEntityAction
+    _name: StartCurrencyChange
+    label: Request approval
+    useCustomLabel: true
+    startEvent: ReferenceData.workflows.CurrencyChange.Start
+    waitDialogEnabled: false
+  - _type: ExportAction
+    _name: Export
+    label: Export
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: ImportAction
+    _name: ImportAuthorCurrencies
+    label: Import
+    useCustomLabel: true
+    importMode: CREATE_AND_UPDATE
+    stepper: ReferenceData.entities.Currency.steppers.AuthorCurrencies
+    importedRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: BrowseGraphAction
+    _name: BrowseGraph
+    label: Browse graph
+    useCustomLabel: true
+    waitDialogEnabled: false

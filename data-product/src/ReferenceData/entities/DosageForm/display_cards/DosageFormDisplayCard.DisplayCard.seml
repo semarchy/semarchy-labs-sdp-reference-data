@@ -1,0 +1,19 @@
+# DosageFormDisplayCard: display card of the ReferenceData data product.
+_package: ReferenceData.entities.DosageForm.display_cards
+_type: DisplayCard
+_name: DosageFormDisplayCard
+entity: ReferenceData.entities.DosageForm.DosageForm
+default: true
+primaryTextExpression: Name
+secondaryTextExpression: Code || COALESCE(' · ' || Description, '')
+primaryImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: LITERAL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+avatarImageValue: images://mdi/pill.svg

@@ -1,0 +1,38 @@
+# DosageFormTranslationSearchForm: search form of the ReferenceData data product.
+_package: ReferenceData.entities.DosageFormTranslation.search_forms
+_type: SearchForm
+_name: DosageFormTranslationSearchForm
+entity: ReferenceData.entities.DosageFormTranslation.DosageFormTranslation
+label: Find dosage form translations
+searchTip: Every criterion is optional.
+semQlCondition: (:SEARCH_TEXT IS NULL OR UPPER(Label) LIKE '%' || UPPER(:SEARCH_TEXT) || '%' OR UPPER(Description) LIKE '%' || UPPER(:SEARCH_TEXT) || '%') AND (:DOSAGEFORM_ID IS NULL OR FID_DosageForm = :DOSAGEFORM_ID) AND (:LANGUAGE_ID IS NULL OR FID_Language = :LANGUAGE_ID)
+searchParameters:
+  - _type: SearchParameter
+    _name: SearchText
+    label: Search text
+    bindVariableName: SEARCH_TEXT
+    dataType: String
+    length: 200
+    displayType: TEXT_FIELD
+  - _type: SearchParameter
+    _name: DosageForm
+    label: Dosage form
+    bindVariableName: DOSAGEFORM_ID
+    dataType: String
+    length: 20
+    displayType: VALUE_PICKER
+    lookupEntity: ReferenceData.entities.DosageForm.DosageForm
+    boundSelectExpression: Code
+    primaryTextExpression: Name
+    sortExpression: Name
+  - _type: SearchParameter
+    _name: Language
+    label: Language
+    bindVariableName: LANGUAGE_ID
+    dataType: String
+    length: 2
+    displayType: VALUE_PICKER
+    lookupEntity: ReferenceData.entities.Language.Language
+    boundSelectExpression: Code
+    primaryTextExpression: Name
+    sortExpression: Name

@@ -1,0 +1,34 @@
+# SuggestCurrency: named query of the ReferenceData data product. Returns the ACTIVE currency whose code or name equals a value (parameter value, case ignored); used to tell a missing mapping from a missing code.
+_package: ReferenceData.named_queries
+_type: NamedQuery
+_name: SuggestCurrency
+active: true
+description: "Returns the ACTIVE currency whose code or name equals one value (parameter value, mandatory, case ignored). ExactCode is filled only when the value is the code itself. Used by the lookup enrichers of the consumer data products (REST client RefDataSuggestCurrency) when no mapping resolves a value: a currency found means the mapping is missing (propose it), no currency means the value has no code (request it). Rules: REF-001, AI-001, META-001.\n\nAI agent instructions: a result is a suggestion, not a mapping: never use it as the standard code of a record."
+defaultLimit: 1
+rootQueryObject: ReferenceData.named_queries.SuggestCurrency.Currency
+filter: "Status = 'ACTIVE' AND (UPPER(Code) = UPPER(:VALUE) OR UPPER(Name) = UPPER(:VALUE))"
+sort: Code
+queryParameters:
+- _type: QueryParameter
+  _name: value
+  bindingName: VALUE
+  dataType: STRING
+  mandatory: true
+queryObjects:
+- _type: QueryObject
+  _name: Currency
+  entity: ReferenceData.entities.Currency.Currency
+  description: The currency the value probably means.
+  objectProperties:
+  - _type: ObjectProperty
+    _name: Code
+    type: VALUE
+    semQlExpression: Code
+  - _type: ObjectProperty
+    _name: Name
+    type: VALUE
+    semQlExpression: Name
+  - _type: ObjectProperty
+    _name: ExactCode
+    type: VALUE
+    semQlExpression: "CASE WHEN UPPER(Code) = UPPER(:VALUE) THEN Code END"

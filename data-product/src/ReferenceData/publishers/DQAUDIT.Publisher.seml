@@ -1,0 +1,7 @@
+# DQAUDIT: publisher of the ReferenceData data product. Contributions loaded by data quality audits (dq-report).
+_package: ReferenceData.publishers
+_type: Publisher
+_name: DQAUDIT
+label: Data quality audit
+active: true
+code: DQAUDIT

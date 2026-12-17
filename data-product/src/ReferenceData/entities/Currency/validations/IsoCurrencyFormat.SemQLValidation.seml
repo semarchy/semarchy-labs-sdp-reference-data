@@ -1,0 +1,10 @@
+# IsoCurrencyFormat: SemQL validation on Currency of the ReferenceData data product. Currency codes are three uppercase letters (ISO 4217).
+_package: ReferenceData.entities.Currency.validations
+_type: SemQLValidation
+_name: IsoCurrencyFormat
+entity: ReferenceData.entities.Currency.Currency
+label: ISO 4217 format
+description: "Currency codes are three uppercase letters (ISO 4217). Rules: DQ-003, REF-002."
+validationScope: PRE_CONSO
+validationLabel: The currency code must be three uppercase letters (ISO 4217).
+condition: "LENGTH(Code) = 3 AND Code = UPPER(Code)"

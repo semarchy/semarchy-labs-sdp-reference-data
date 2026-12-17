@@ -1,0 +1,46 @@
+# CountryTranslationHasLanguage: reference of the ReferenceData data product.
+_package: ReferenceData.references
+_type: Reference
+_name: CountryTranslationHasLanguage
+label: Language of the translation
+physicalName: FK_CT_LANG
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+oneToMany: true
+fromEntity: ReferenceData.entities.CountryTranslation.CountryTranslation
+fromRoleName: CountryTranslations
+fromRoleLabel: Country translation
+fromRolePluralLabel: Country translations
+toEntity: ReferenceData.entities.Language.Language
+toRoleName: Language
+toRoleLabel: Language
+toRolePhysicalName: CT_LANG
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Language
+  label: Language
+  entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+  physicalName: CT_LANG
+  description: Language of the translation.
+  documentation: |
+    **Definition.** Language of the translation.
+
+    **Format / type.** Reference to one [Language](doc://Entity:Language), through the relationship [Language of the translation](doc://Reference:CountryTranslationHasLanguage); mandatory.
+
+    **Governance rules.**
+
+    - [REF-003: Languages as ISO 639 codes](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-003)
+    - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+description: "Language of the translation. Rules: REF-003, REF-005."
+documentation: |
+  **Definition.** Language of the translation.
+
+  **Cardinality.** Each [Country translation](doc://Entity:CountryTranslation) points to at most one [Language](doc://Entity:Language) (role *Language*); a language has any number of country translations.
+
+  **Integrity.** The reference is mandatory and checked before consolidation; deletion RESTRICT: a language cannot be deleted while records point to it.
+
+  **Governance rules.**
+
+  - [REF-003: Languages as ISO 639 codes](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-003)
+  - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+mandatoryValidationLabel: A CountryTranslation needs a language.

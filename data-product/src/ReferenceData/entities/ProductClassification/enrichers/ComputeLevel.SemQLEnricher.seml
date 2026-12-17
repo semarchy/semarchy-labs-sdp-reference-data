@@ -1,0 +1,11 @@
+# ComputeLevel: SemQL enricher on ProductClassification of the ReferenceData data product. Sets the level from the length of the code, in the style of ATC: 1 character = level 1 (anatomical main group), 3 = level 2 (therapeutic subgroup), 4 = level 3 (pharmacological subgroup), 5 = level 4 (chemical subgroup), 7 = level 5 (chemical substance). Computed from the code, not from the parent, so it never lags a load.
+_package: ReferenceData.entities.ProductClassification.enrichers
+_type: SemQLEnricher
+_name: ComputeLevel
+entity: ReferenceData.entities.ProductClassification.ProductClassification
+label: Compute level
+description: "Sets the level from the length of the code, in the style of ATC: 1 character = level 1 (anatomical main group), 3 = level 2 (therapeutic subgroup), 4 = level 3 (pharmacological subgroup), 5 = level 4 (chemical subgroup), 7 = level 5 (chemical substance). Computed from the code, not from the parent, so it never lags a load."
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: Level
+  expression: "CASE WHEN LENGTH(Code) = 1 THEN 1 WHEN LENGTH(Code) = 3 THEN 2 WHEN LENGTH(Code) = 4 THEN 3 WHEN LENGTH(Code) = 5 THEN 4 ELSE 5 END"

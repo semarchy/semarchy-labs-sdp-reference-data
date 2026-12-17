@@ -1,0 +1,10 @@
+# DecisionRejected: validation of the ReferenceData data product. Final rejection of a mapping (Mapping review).
+_package: ReferenceData.entities.SourceCodeMapping.validations
+_type: SemQLValidation
+_name: DecisionRejected
+entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+label: Decision rejected
+description: "Reject transition of the Mapping review only: the data owner set the status to REJECTED, so the refused mapping is kept and tools do not propose it again. Send back for rework keeps it PROPOSED. Rules: REF-006."
+condition: "Status = 'REJECTED'"
+validationScope: NONE
+validationLabel: "To reject the mapping, set its status to Rejected in the form, then Reject. To ask the steward for a correction instead, use Send back for rework."

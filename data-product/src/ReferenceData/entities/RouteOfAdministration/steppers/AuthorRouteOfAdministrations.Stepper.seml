@@ -1,0 +1,34 @@
+# AuthorRouteOfAdministrations: stepper of the ReferenceData data product.
+_package: ReferenceData.entities.RouteOfAdministration.steppers
+_type: Stepper
+_name: AuthorRouteOfAdministrations
+entity: ReferenceData.entities.RouteOfAdministration.RouteOfAdministration
+label: Enter routes of administration
+rootStep:
+  _type: CollectionStep
+  _name: RouteOfAdministrations
+  label: Routes of administration
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.RouteOfAdministration.collection_views.RouteOfAdministrationCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: RouteOfAdministration
+      label: Route of administration
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.RouteOfAdministration.forms.RouteOfAdministrationForm.RouteOfAdministration

@@ -1,0 +1,138 @@
+# UnitOfMeasureForm: form of the ReferenceData data product.
+_package: ReferenceData.entities.UnitOfMeasure.forms
+_type: Form
+_name: UnitOfMeasureForm
+entity: ReferenceData.entities.UnitOfMeasure.UnitOfMeasure
+default: true
+formTabs:
+  - _type: FormTab
+    _name: UnitOfMeasure
+    label: Unit of measure
+    documentationInterpreter: LITERAL
+    visibleValue: '1'
+    visibleValueInterpreter: LITERAL
+    displayFormTabAs: ICON_LABEL
+    content:
+      - _type: FormContainer
+        _name: Columns
+        layoutDirection: ROW
+        content:
+          - _type: FormContainer
+            _name: LeftColumn
+            layoutDirection: COLUMN
+            relativeWidth: 50
+            content:
+              - _type: FormSection
+                _name: Identity
+                label: Identification
+                layoutDirection: COLUMN
+                content:
+                  - _type: IdField
+                    _name: Code
+                    value: Code
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: Standard code of the unit, the natural key, never changed.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: TextField
+                    _name: Name
+                    value: Name
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: English name of the unit.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: TextField
+                    _name: Description
+                    value: Description
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: Definition of the unit.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: DateField
+                    _name: ValidFrom
+                    value: ValidFrom
+                    useCustomLabel: false
+                    dataType: DATE
+                    helperText: Date from which the code can be used.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: DateField
+                    _name: ValidTo
+                    value: ValidTo
+                    useCustomLabel: false
+                    dataType: DATE
+                    helperText: Date after which the code must no longer be used (retirement). A code is retired, never deleted.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+          - _type: FormContainer
+            _name: RightColumn
+            layoutDirection: COLUMN
+            relativeWidth: 50
+            content:
+              - _type: FormSection
+                _name: Details
+                label: Details
+                layoutDirection: COLUMN
+                content:
+                  - _type: TextField
+                    _name: Symbol
+                    value: Symbol
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: Symbol shown with quantities.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+              - _type: FormSection
+                _name: Compliance
+                label: Status and compliance
+                layoutDirection: COLUMN
+                content:
+                  - _type: MenuField
+                    _name: Status
+                    value: Status
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: 'Status of the code: PROPOSED (Proposed, waiting for approval), ACTIVE (Active) or RETIRED (Retired).'
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                    componentProperties:
+                      displayFormat: label
+                      displayFormatValueInterpreter: LITERAL
+                      textColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #1E7B4F'' WHEN Status = ''PROPOSED'' THEN ''css: #8A5300'' ELSE ''css: #5F6B76'' END'
+                      textColorValueInterpreter: SEMQL
+                      contentBackgroundColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #E3F4EA'' WHEN Status = ''PROPOSED'' THEN ''css: #FFF1D6'' ELSE ''css: #ECEFF1'' END'
+                      contentBackgroundColorValueInterpreter: SEMQL
+                      textTypography: subtitle-2
+                      textTypographyValueInterpreter: LITERAL
+    iconUrl: images://mdi/ruler.svg

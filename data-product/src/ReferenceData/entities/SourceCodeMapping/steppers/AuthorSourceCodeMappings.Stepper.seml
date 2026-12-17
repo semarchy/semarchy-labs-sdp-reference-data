@@ -1,0 +1,39 @@
+# AuthorSourceCodeMappings: stepper of the ReferenceData data product.
+_package: ReferenceData.entities.SourceCodeMapping.steppers
+_type: Stepper
+_name: AuthorSourceCodeMappings
+entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+label: Enter source code mappings
+rootStep:
+  _type: CollectionStep
+  _name: SourceCodeMappings
+  label: Source code mappings
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.SourceCodeMapping.collection_views.SourceCodeMappingCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: SourceCodeMapping
+      label: Source code mapping
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.SourceCodeMapping.forms.SourceCodeMappingForm.SourceCodeMapping
+      referenceFormFieldConfigs:
+        - fdnFormField: ReferenceData.entities.SourceCodeMapping.forms.SourceCodeMappingForm.SourceCodeMapping.Columns.RightColumn.Links.FDN_SourceSystem
+          referencePickerType: AUTO_COMPLETE
+          enableUserSort: true
+          sortExpression: Name

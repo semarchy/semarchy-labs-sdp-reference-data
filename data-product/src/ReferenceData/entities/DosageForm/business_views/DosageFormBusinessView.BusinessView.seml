@@ -1,0 +1,74 @@
+# DosageFormBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.DosageForm.business_views
+_type: BusinessView
+_name: DosageFormBusinessView
+entity: ReferenceData.entities.DosageForm.DosageForm
+rootLabel: Dosage forms
+rootPluralLabel: Dosage forms
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: DosageForm
+  entity: ReferenceData.entities.DosageForm.DosageForm
+  actionSet: ReferenceData.entities.DosageForm.action_sets.DosageFormActionSet
+  collection: ReferenceData.entities.DosageForm.collection_views.DosageFormCollectionView
+  form: ReferenceData.entities.DosageForm.forms.DosageFormForm
+  displayCard: ReferenceData.entities.DosageForm.display_cards.DosageFormDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.DosageForm.search_forms.DosageFormSearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: ValidFrom desc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+  transitions:
+    - _type: BusinessViewTransition
+      _name: TranslationsTab
+      label: Translations
+      pluralLabel: Translations
+      useCustomLabel: true
+      iconUrl: images://mdi/translate.svg
+      transitionPath: Translations
+      transitionType: FULLY_QUALIFIED
+      displayFormTabAs: ICON_LABEL
+      displayTransitionNodeAs: ICON_LABEL
+      businessViewEntity:
+        _type: BusinessViewEntity
+        _name: DosageFormTranslations
+        entity: ReferenceData.entities.DosageFormTranslation.DosageFormTranslation
+        actionSet: ReferenceData.entities.DosageFormTranslation.action_sets.DosageFormTranslationActionSet
+        collection: ReferenceData.entities.DosageFormTranslation.collection_views.DosageFormTranslationByDosageFormCollectionView
+        form: ReferenceData.entities.DosageFormTranslation.forms.DosageFormTranslationForm
+        displayCard: ReferenceData.entities.DosageFormTranslation.display_cards.DosageFormTranslationDisplayCard
+        outlineVisible: false
+        displayRecordCount: ALWAYS
+        enableUserDefinedSort: true
+        listAllowed: true
+        tableAllowed: true
+        gridAllowed: false
+        businessEntitySearchConfigs:
+          - _name: TextConfig
+            _type: BusinessEntitySearchTypeConfig
+            searchType: TEXT
+        overrideDefaultSort: true
+        sortExpression: Language.Code
+enableHierarchyView: false
+useHierarchyOnOpen: false

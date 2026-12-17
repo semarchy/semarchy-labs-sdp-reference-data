@@ -1,0 +1,406 @@
+# SalesChannelChange: workflow of the ReferenceData data product. Started by the steward, or by the completed batch of the CONTRIBUTION_INTAKE job (records proposed by a data quality audit). The steward prepares a sales channel change, the data owner approves or rejects it (a rejection reverts the data). Rules: REF-006, SEC-004.
+_package: ReferenceData.workflows
+_type: Workflow
+_name: SalesChannelChange
+label: Sales channel change
+workflowAdminRole: ReferenceDataOwner
+dataScope:
+- _type: RootEntity
+  _name: SalesChannel
+  entity: ReferenceData.entities.SalesChannel.SalesChannel
+  cardinality: SINGLE_RECORD
+  displayCard: ReferenceData.entities.SalesChannel.display_cards.SalesChannelDisplayCard
+generalProperties:
+  attachmentMaxFileCount: 5
+  attachmentMaxFileSize: 10000
+  attachmentMimeTypes: "*"
+notifications:
+  workflowAdminOnDueDate: false
+retentionPolicy:
+  retentionType: FOREVER
+  retentionTimeUnit: DAYS
+steps:
+- _type: StartFromCompleteBatchEvent
+  _name: Intake
+  label: Records proposed by a data quality audit
+  integrationJob: ReferenceData.jobs.CONTRIBUTION_INTAKE
+  initiatedAs: dq-contributor
+  defaultPriority: NORMAL
+  dataRecordOutputs:
+  - _type: DataRecordOutput
+    _name: ProposedRecords
+    rootEntity: ReferenceData.workflows.SalesChannelChange.SalesChannel
+    dataRecordSourceType: GOLDEN_DATA
+    conditionOnDataRecord: "Status = 'PROPOSED'"
+  position:
+    x: 40
+    y: 40
+  transition:
+    _type: StartEventTransition
+    _name: outgoing
+    toStep: ReferenceData.workflows.SalesChannelChange.Describe
+- _type: SetWorkflowMetadataAutomation
+  _name: Describe
+  label: Name the record in My tasks
+  icon: "images://mdi/tag-text-outline.svg"
+  workflowMetadataChanges:
+  - workflowMetadata: DESCRIPTION
+    expression: "'SalesChannel ' || CurrentDataSet.SalesChannel.Code || ' · ' || CurrentDataSet.SalesChannel.Name"
+  position:
+    x: 120
+    y: 40
+  transition:
+    _type: AutomationTransition
+    _name: outgoing
+    toStep: ReferenceData.workflows.SalesChannelChange.ReviewProposals
+- _type: StartFromSelectionEvent
+  _name: Start
+  label: Request approval of a sales channel
+  authoredEntity: ReferenceData.entities.SalesChannel.SalesChannel
+  selectionSourceType: GOLDEN_DATA
+  defaultPriority: NORMAL
+  initiatorRequiredRole: ReferenceDataSteward
+  startupParameters:
+    attachmentParamRequired: false
+    attachmentParamSupported: true
+    commentParamRequired: false
+    commentParamSupported: true
+    descriptionParamSupported: true
+    dueDateParamRequired: false
+    dueDateParamSupported: true
+    nextTaskAssigneeRequired: false
+    nextTaskAssigneeSupported: false
+    priorityParamSupported: true
+    showWaitDialog: false
+  position:
+    x: 40
+    y: 200
+  transition:
+    _type: StartEventTransition
+    _name: outgoing
+    toStep: ReferenceData.workflows.SalesChannelChange.PrepareRequest
+- _type: UserTask
+  _name: PrepareRequest
+  label: Prepare the change
+  icon: "images://mdi/pencil.svg"
+  application: ReferenceData.applications.ReferenceData
+  entity: ReferenceData.entities.SalesChannel.SalesChannel
+  taskType: DATA_AUTHORING
+  stepper: ReferenceData.entities.SalesChannel.steppers.AuthorSalesChannels
+  assigneeRequiredRole: ReferenceDataSteward
+  assigneeCanRelease: true
+  myTasksConfiguration:
+    collection: ReferenceData.entities.SalesChannel.collection_views.SalesChannelCollectionView
+  notificationsOnTaskAssignment:
+    toAssignee: true
+    toCandidates: true
+  notificationsOnTaskExpiration:
+    taskMaxDuration: 2880
+    toAdmin: false
+    toCandidatesOrAssignee: true
+  notificationsOnWorkflowDueDate:
+    toCandidatesOrAssignee: false
+  position:
+    x: 200
+    y: 200
+  transitions:
+  - _type: UserTaskTransition
+    _name: Submit
+    label: Submit for approval
+    toStep: ReferenceData.workflows.SalesChannelChange.NotifyOwner
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: false
+    userTaskCompletionRequired: true
+    transitionParameters:
+      attachmentParamRequired: false
+      attachmentParamSupported: true
+      commentParamRequired: false
+      commentParamSupported: true
+      descriptionParamSupported: false
+      dueDateParamRequired: false
+      dueDateParamSupported: false
+      nextTaskAssigneeRequired: false
+      nextTaskAssigneeSupported: false
+      priorityParamSupported: false
+    icon: "images://mdi/send.svg"
+    transitionValidations:
+    - validationType: CHECK
+      validator: ReferenceData.entities.SalesChannel.validations.ValidToAfterValidFrom
+      onTransitionFinish: BLOCK
+  - _type: UserTaskTransition
+    _name: Cancel
+    label: Cancel the change
+    toStep: ReferenceData.workflows.SalesChannelChange.Cancelled
+    behaviorOnTransition: REVERT_DATA
+    showWaitDialog: false
+    userTaskCompletionRequired: false
+    transitionParameters:
+      attachmentParamRequired: false
+      attachmentParamSupported: true
+      commentParamRequired: false
+      commentParamSupported: true
+      descriptionParamSupported: false
+      dueDateParamRequired: false
+      dueDateParamSupported: false
+      nextTaskAssigneeRequired: false
+      nextTaskAssigneeSupported: false
+      priorityParamSupported: false
+    icon: "images://mdi/close-circle-outline.svg"
+  assigneeCondition: "Username = StepInstance.WorkflowInstance.InitiatorName OR StepInstance.WorkflowInstance.InitiatorName = 'dq-contributor'"
+- _type: UserTask
+  _name: ReviewProposals
+  label: Review the proposed records
+  icon: "images://mdi/pencil.svg"
+  application: ReferenceData.applications.ReferenceData
+  entity: ReferenceData.entities.SalesChannel.SalesChannel
+  taskType: DATA_AUTHORING
+  stepper: ReferenceData.entities.SalesChannel.steppers.AuthorSalesChannels
+  assigneeRequiredRole: ReferenceDataSteward
+  assigneeCanRelease: true
+  myTasksConfiguration:
+    collection: ReferenceData.entities.SalesChannel.collection_views.SalesChannelCollectionView
+  notificationsOnTaskAssignment:
+    toAssignee: true
+    toCandidates: true
+  notificationsOnTaskExpiration:
+    taskMaxDuration: 2880
+    toAdmin: false
+    toCandidatesOrAssignee: true
+  notificationsOnWorkflowDueDate:
+    toCandidatesOrAssignee: false
+  position:
+    x: 200
+    y: 40
+  transitions:
+  - _type: UserTaskTransition
+    _name: Submit
+    label: Submit for approval
+    toStep: ReferenceData.workflows.SalesChannelChange.NotifyOwner
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: false
+    userTaskCompletionRequired: true
+    transitionParameters:
+      attachmentParamRequired: false
+      attachmentParamSupported: true
+      commentParamRequired: false
+      commentParamSupported: true
+      descriptionParamSupported: false
+      dueDateParamRequired: false
+      dueDateParamSupported: false
+      nextTaskAssigneeRequired: false
+      nextTaskAssigneeSupported: false
+      priorityParamSupported: false
+    icon: "images://mdi/send.svg"
+    transitionValidations:
+    - validationType: CHECK
+      validator: ReferenceData.entities.SalesChannel.validations.ValidToAfterValidFrom
+      onTransitionFinish: BLOCK
+  - _type: UserTaskTransition
+    _name: Cancel
+    label: Leave them proposed
+    toStep: ReferenceData.workflows.SalesChannelChange.Cancelled
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: false
+    userTaskCompletionRequired: false
+    transitionParameters:
+      attachmentParamRequired: false
+      attachmentParamSupported: true
+      commentParamRequired: false
+      commentParamSupported: true
+      descriptionParamSupported: false
+      dueDateParamRequired: false
+      dueDateParamSupported: false
+      nextTaskAssigneeRequired: false
+      nextTaskAssigneeSupported: false
+      priorityParamSupported: false
+    icon: "images://mdi/close-circle-outline.svg"
+- _type: SendEmailAutomation
+  _name: NotifyOwner
+  label: Notify the data owner
+  icon: "images://mdi/email-outline.svg"
+  application: ReferenceData.applications.ReferenceData
+  contentType: HTML_PREFORMATTED
+  subject: Sales channel to approve
+  body: "<p>Hello {PARAM_B_RECIPIENT_FIRST_NAME},</p><p>{NotifyOwnerRequester} asks you to approve this sales channel:</p><p>{NotifyOwnerSalesChannel}</p><p>Open <b>My tasks</b> in Reference Data to approve or reject it.</p>"
+  customParameters:
+  - _type: EmailCustomParameter
+    _name: NotifyOwnerSalesChannel
+    parameterType: CURRENT_DATASET_AS_CHIPS
+    rootEntity: ReferenceData.workflows.SalesChannelChange.SalesChannel
+    maxRecordCount: 20
+    maxChipsPerRow: 2
+  - _type: EmailCustomParameter
+    _name: NotifyOwnerRequester
+    parameterType: SEMQL
+    expression: WorkflowInstance.InitiatorName
+  to:
+  - _type: EmailRecipientSource
+    _name: DataOwners
+    sourceType: USERS_FROM_ROLE
+    roleValue: ReferenceDataOwner
+  recipientMaxCount: 50
+  failOnError: false
+  senderName: Reference Data
+  position:
+    x: 380
+    y: 200
+  transition:
+    _type: AutomationTransition
+    _name: outgoing
+    toStep: ReferenceData.workflows.SalesChannelChange.Approval
+- _type: UserTask
+  _name: Approval
+  label: Approve the sales channel
+  icon: "images://mdi/gavel.svg"
+  application: ReferenceData.applications.ReferenceData
+  entity: ReferenceData.entities.SalesChannel.SalesChannel
+  taskType: DATA_AUTHORING
+  stepper: ReferenceData.entities.SalesChannel.steppers.ApproveSalesChannel
+  assigneeRequiredRole: ReferenceDataOwner
+  assigneeCanRelease: true
+  myTasksConfiguration:
+    collection: ReferenceData.entities.SalesChannel.collection_views.SalesChannelCollectionView
+  notificationsOnTaskAssignment:
+    toAssignee: true
+    toCandidates: true
+  notificationsOnTaskExpiration:
+    taskMaxDuration: 2880
+    toAdmin: false
+    toCandidatesOrAssignee: true
+  notificationsOnWorkflowDueDate:
+    toCandidatesOrAssignee: false
+  position:
+    x: 560
+    y: 200
+  transitions:
+  - _type: UserTaskTransition
+    _name: Approve
+    label: Approve
+    toStep: ReferenceData.workflows.SalesChannelChange.ApplyDecision
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: false
+    userTaskCompletionRequired: true
+    transitionParameters:
+      attachmentParamRequired: false
+      attachmentParamSupported: true
+      commentParamRequired: false
+      commentParamSupported: true
+      descriptionParamSupported: false
+      dueDateParamRequired: false
+      dueDateParamSupported: false
+      nextTaskAssigneeRequired: false
+      nextTaskAssigneeSupported: false
+      priorityParamSupported: false
+    icon: "images://mdi/check-circle-outline.svg"
+    requiredRole: ReferenceDataOwner
+    transitionValidations:
+    - validationType: CHECK
+      validator: ReferenceData.entities.SalesChannel.validations.DecisionApplied
+      onTransitionFinish: BLOCK
+    - validationType: CHECK
+      validator: ReferenceData.entities.SalesChannel.validations.ValidToAfterValidFrom
+      onTransitionFinish: BLOCK
+  - _type: UserTaskTransition
+    _name: Reject
+    label: Reject
+    toStep: ReferenceData.workflows.SalesChannelChange.NotifyRejected
+    behaviorOnTransition: REVERT_DATA
+    showWaitDialog: false
+    userTaskCompletionRequired: false
+    transitionParameters:
+      attachmentParamRequired: false
+      attachmentParamSupported: true
+      commentParamRequired: true
+      commentParamSupported: true
+      descriptionParamSupported: false
+      dueDateParamRequired: false
+      dueDateParamSupported: false
+      nextTaskAssigneeRequired: false
+      nextTaskAssigneeSupported: false
+      priorityParamSupported: false
+    icon: "images://mdi/close-circle-outline.svg"
+    requiredRole: ReferenceDataOwner
+  assigneeCondition: "Username <> StepInstance.WorkflowInstance.InitiatorName"
+- _type: SubmitAutomation
+  _name: ApplyDecision
+  label: Apply the decision
+  icon: "images://mdi/database-check.svg"
+  integrationJob: ReferenceData.jobs.INTEGRATE_ALL
+  submitUserExpression: WorkflowInstance.InitiatorName
+  position:
+    x: 740
+    y: 120
+  transition:
+    _type: AutomationTransition
+    _name: outgoing
+    toStep: ReferenceData.workflows.SalesChannelChange.NotifyApproved
+- _type: SendEmailAutomation
+  _name: NotifyApproved
+  label: Notify the steward (approved)
+  icon: "images://mdi/email-outline.svg"
+  application: ReferenceData.applications.ReferenceData
+  contentType: HTML_PREFORMATTED
+  subject: Sales channel approved
+  body: "<p>Hello {PARAM_B_RECIPIENT_FIRST_NAME},</p><p>The data owner approved your change:</p><p>{NotifyApprovedSalesChannel}</p>"
+  customParameters:
+  - _type: EmailCustomParameter
+    _name: NotifyApprovedSalesChannel
+    parameterType: CURRENT_DATASET_AS_CHIPS
+    rootEntity: ReferenceData.workflows.SalesChannelChange.SalesChannel
+    maxRecordCount: 20
+    maxChipsPerRow: 2
+  to:
+  - _type: EmailRecipientSource
+    _name: Stewards
+    sourceType: USERS_FROM_ROLE
+    roleValue: ReferenceDataSteward
+  recipientMaxCount: 50
+  failOnError: false
+  senderName: Reference Data
+  position:
+    x: 920
+    y: 120
+  transition:
+    _type: AutomationTransition
+    _name: outgoing
+    toStep: ReferenceData.workflows.SalesChannelChange.Approved
+- _type: SendEmailAutomation
+  _name: NotifyRejected
+  label: Notify the steward (rejected)
+  icon: "images://mdi/email-outline.svg"
+  application: ReferenceData.applications.ReferenceData
+  contentType: HTML_PREFORMATTED
+  subject: Sales channel rejected
+  body: "<p>Hello {PARAM_B_RECIPIENT_FIRST_NAME},</p><p>The data owner rejected your change:</p><p>{NotifyRejectedSalesChannel}</p><p>The reason is in the workflow comments. Open <b>My tasks</b> to rework it or cancel the request.</p>"
+  customParameters:
+  - _type: EmailCustomParameter
+    _name: NotifyRejectedSalesChannel
+    parameterType: CURRENT_DATASET_AS_CHIPS
+    rootEntity: ReferenceData.workflows.SalesChannelChange.SalesChannel
+    maxRecordCount: 20
+    maxChipsPerRow: 2
+  to:
+  - _type: EmailRecipientSource
+    _name: Stewards
+    sourceType: USERS_FROM_ROLE
+    roleValue: ReferenceDataSteward
+  recipientMaxCount: 50
+  failOnError: false
+  senderName: Reference Data
+  position:
+    x: 740
+    y: 320
+  transition:
+    _type: AutomationTransition
+    _name: outgoing
+    toStep: ReferenceData.workflows.SalesChannelChange.PrepareRequest
+- _type: EndEvent
+  _name: Approved
+  position:
+    x: 1100
+    y: 120
+- _type: EndEvent
+  _name: Cancelled
+  position:
+    x: 380
+    y: 360

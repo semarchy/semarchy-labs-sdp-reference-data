@@ -1,0 +1,61 @@
+# HcoTypeActionSet: action set of the ReferenceData data product.
+_package: ReferenceData.entities.HcoType.action_sets
+_type: ActionSet
+_name: HcoTypeActionSet
+entity: ReferenceData.entities.HcoType.HcoType
+label: Healthcare organisation type
+defaultActionSet: true
+actions:
+  - _type: CreateAction
+    _name: CreateAuthorHcoTypes
+    label: Create
+    useCustomLabel: true
+    stepper: ReferenceData.entities.HcoType.steppers.AuthorHcoTypes
+    createMultiple: false
+    createdRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: EditAction
+    _name: EditAuthorHcoTypes
+    label: Edit
+    useCustomLabel: true
+    stepper: ReferenceData.entities.HcoType.steppers.AuthorHcoTypes
+    multipleSelectionAllowed: true
+    availableForGoldenData: true
+    availableForMasterData: false
+    availableForErrorData: false
+    waitDialogEnabled: false
+  - _type: MassUpdateAction
+    _name: MassUpdateAuthorHcoTypes
+    label: Mass update
+    useCustomLabel: true
+    stepper: ReferenceData.entities.HcoType.steppers.AuthorHcoTypes
+    availableForGoldenData: true
+    availableForErrorData: false
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: StartWorkflowEntityAction
+    _name: StartHcoTypeChange
+    label: Request approval
+    useCustomLabel: true
+    startEvent: ReferenceData.workflows.HcoTypeChange.Start
+    waitDialogEnabled: false
+  - _type: ExportAction
+    _name: Export
+    label: Export
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: ImportAction
+    _name: ImportAuthorHcoTypes
+    label: Import
+    useCustomLabel: true
+    importMode: CREATE_AND_UPDATE
+    stepper: ReferenceData.entities.HcoType.steppers.AuthorHcoTypes
+    importedRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: BrowseGraphAction
+    _name: BrowseGraph
+    label: Browse graph
+    useCustomLabel: true
+    waitDialogEnabled: false

@@ -1,0 +1,163 @@
+# ReferenceDataRequest: entity of the ReferenceData data product. A contribution request: something missing or wrong found by a data quality audit or a person, reviewed by the steward and decided by the data owner.
+_package: ReferenceData.entities.ReferenceDataRequest
+_type: Entity
+_name: ReferenceDataRequest
+label: Contribution request
+pluralLabel: Contribution requests
+physicalTableName: RD_CONTRIBUTION_REQUEST
+entityType: BASIC
+description: "A contribution request: something missing or wrong in ReferenceData, found by a data quality audit of another data product (dq-report) or by a person, with its evidence. The steward qualifies it, the data owner decides; an accepted request is applied by the steward through the usual change workflow, never directly. Requests are loaded with the CONTRIBUTION_INTAKE job, which starts the Contribution review workflow. Owner: data owner (ReferenceDataOwner). Steward: data steward (ReferenceDataSteward). Rules: META-005."
+historizeGolden: true
+historizeMaster: false
+enableDelete: false
+primaryKey: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest.RequestKey
+sourceIdGeneration:
+  mode: MANUAL
+attributes:
+- _type: EntityAttribute
+  _name: RequestKey
+  label: Request key
+  physicalName: CR_REQUESTKEY
+  dataType: String
+  length: 400
+  mandatory: true
+  description: "Natural key: requesting data product, kind, subject and value separated by vertical bars, so that the same gap found again updates nothing and is never sent twice. Classification: PUBLIC. Rules: PRIV-001."
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Kind
+  label: Kind
+  physicalName: CR_KIND
+  dataType: ReferenceData.list_of_values.ContributionKind
+  lovValidationScope: PRE_CONSO
+  mandatory: true
+  description: "What the request asks for. Classification: PUBLIC. Rules: PRIV-001."
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Subject
+  label: Subject
+  physicalName: CR_SUBJECT
+  dataType: String
+  length: 100
+  mandatory: false
+  description: "What the request is about: a code set (COUNTRY), a data domain or a rule category. Classification: PUBLIC. Rules: PRIV-001."
+- _type: EntityAttribute
+  _name: SourceSystemCode
+  label: Source system
+  physicalName: CR_SSC
+  dataType: String
+  length: 50
+  mandatory: false
+  description: "Code of the source system where the value was found; not a reference, the system may not be registered yet. Classification: PUBLIC. Rules: PRIV-001."
+- _type: EntityAttribute
+  _name: SourceValue
+  label: Value found
+  physicalName: CR_SOURCEVALUE
+  dataType: String
+  length: 200
+  mandatory: false
+  description: "The value found in the source data, as written. Classification: PUBLIC. Rules: PRIV-001."
+- _type: EntityAttribute
+  _name: ProposedCode
+  label: Proposed code
+  physicalName: CR_PROPOSEDCODE
+  dataType: String
+  length: 50
+  mandatory: false
+  description: "The code proposed by the requester, if any. Classification: PUBLIC. Rules: PRIV-001."
+- _type: EntityAttribute
+  _name: ProposedLabel
+  label: Proposed label
+  physicalName: CR_PL
+  dataType: String
+  length: 500
+  mandatory: false
+  description: "The label or title proposed by the requester. Classification: PUBLIC. Rules: PRIV-001."
+- _type: EntityAttribute
+  _name: ProposedText
+  label: Proposed text
+  physicalName: CR_PROPOSEDTEXT
+  dataType: String
+  length: 4000
+  mandatory: false
+  description: "The proposed definition, statement or mapping explanation, written by the requester (an AI agent may have drafted it). Classification: PUBLIC. Rules: PRIV-001."
+- _type: EntityAttribute
+  _name: RequestingDataProduct
+  label: Requesting data product
+  physicalName: CR_RDP
+  dataType: String
+  length: 100
+  mandatory: true
+  description: "The data product whose data revealed the gap. Classification: PUBLIC. Rules: PRIV-001."
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: FindingId
+  label: Finding
+  physicalName: CR_FINDINGID
+  dataType: String
+  length: 100
+  mandatory: false
+  description: "Id of the data quality finding that revealed the gap. Classification: PUBLIC. Rules: PRIV-001."
+- _type: EntityAttribute
+  _name: RecordCount
+  label: Records concerned
+  physicalName: CR_RECORDCOUNT
+  dataType: Integer
+  precision: 10
+  mandatory: false
+  description: "Number of source records concerned at the last audit. Classification: PUBLIC. Rules: PRIV-001."
+- _type: EntityAttribute
+  _name: Examples
+  label: Examples
+  physicalName: CR_EXAMPLES
+  dataType: String
+  length: 2000
+  mandatory: false
+  description: "A few source record IDs with the value, for the steward to check. Classification: INTERNAL. Rules: PRIV-001."
+- _type: EntityAttribute
+  _name: Evidence
+  label: Evidence
+  physicalName: CR_EVIDENCE
+  dataType: String
+  length: 4000
+  mandatory: false
+  description: "Why the requester thinks something is missing: the finding definition, the counts per source. Classification: PUBLIC. Rules: PRIV-001."
+- _type: EntityAttribute
+  _name: ReportLink
+  label: Report
+  physicalName: CR_REPORTLINK
+  dataType: String
+  length: 500
+  mandatory: false
+  description: "Where the audit report can be found. Classification: PUBLIC. Rules: PRIV-001."
+- _type: EntityAttribute
+  _name: RequestedBy
+  label: Requested by
+  physicalName: CR_REQUESTEDBY
+  dataType: String
+  length: 200
+  mandatory: false
+  description: "Who sent the request (user name, or the tool and the user who pushed it). Classification: INTERNAL. Rules: PRIV-001."
+- _type: EntityAttribute
+  _name: RequestedOn
+  label: Requested on
+  physicalName: CR_REQUESTEDON
+  dataType: Date
+  mandatory: false
+  description: "Date of the first request. Classification: PUBLIC. Rules: PRIV-001."
+- _type: EntityAttribute
+  _name: Status
+  label: Status
+  physicalName: CR_STATUS
+  dataType: ReferenceData.list_of_values.ContributionStatus
+  lovValidationScope: PRE_CONSO
+  mandatory: true
+  description: "SUBMITTED when received, IN_REVIEW once qualified by the steward, then ACCEPTED, REJECTED or DUPLICATE (decision of the data owner). Classification: PUBLIC. Rules: PRIV-001."
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: ReviewNote
+  label: Review note
+  physicalName: CR_REVIEWNOTE
+  dataType: String
+  length: 4000
+  mandatory: false
+  description: "Decision of the steward or the data owner and its reason; mandatory once the request is decided. Classification: PUBLIC. Rules: PRIV-001."

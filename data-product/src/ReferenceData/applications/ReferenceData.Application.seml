@@ -1,0 +1,595 @@
+# ReferenceData: application of the ReferenceData data product. Code sets grouped by domain (general, customer, pharma), mappings, stewardship.
+_package: ReferenceData.applications
+_type: Application
+_name: ReferenceData
+label: Reference Data
+description: 'Data app of the reference data steward and owner: browse and maintain the shared code sets (countries and regions, currencies, languages, sales channels, specialties, organisation types, the product classification tree, dosage forms, routes, units of measure), their translations and the source-system code mappings; changes go through approval workflows before the codes are pushed to Product 360 and Customer 360.'
+visibility: VISIBLE
+applicationTitle: Reference Data
+avatarImageUrl: images://ReferenceData/avatar.svg
+logoUrl: images://ReferenceData/logo.svg
+coverImageUrl: images://ReferenceData/cover.svg
+favIcon: images://ReferenceData/favicon.svg
+primaryColor: md:blue 900
+secondaryColor: md:light-green 600
+titleBarDefaultColor: 'css: #003B72'
+titleBarDefaultContrastColor: 'css: #FFFFFF'
+titleBarAuthoringColor: 'css: #1A6FB5'
+titleBarAuthoringContrastColor: 'css: #FFFFFF'
+sortStrategy: POSITION
+historyBrowsingEnabled: true
+historyBrowsingRequiredRole: ''
+defaultAction: ReferenceData.applications.ReferenceData.Root.Pharma.DataProductClassification
+globalSearchConfig:
+  displaySearchForDropdown: true
+  sortBusinessViewsAlphabetically: true
+  globalSearchBusinessViews:
+    - _type: GlobalSearchBoView
+      _name: SearchCountry
+      viewType: GD
+      businessView: ReferenceData.entities.Country.business_views.CountryBusinessView
+      searchTypeConfig: ReferenceData.entities.Country.business_views.CountryBusinessView.Country.TextConfig
+      maxResults: 10
+      label: Countries
+    - _type: GlobalSearchBoView
+      _name: SearchRegion
+      viewType: GD
+      businessView: ReferenceData.entities.Region.business_views.RegionListBusinessView
+      searchTypeConfig: ReferenceData.entities.Region.business_views.RegionListBusinessView.Region.TextConfig
+      maxResults: 10
+      label: Regions
+    - _type: GlobalSearchBoView
+      _name: SearchCurrency
+      viewType: GD
+      businessView: ReferenceData.entities.Currency.business_views.CurrencyBusinessView
+      searchTypeConfig: ReferenceData.entities.Currency.business_views.CurrencyBusinessView.Currency.TextConfig
+      maxResults: 10
+      label: Currencies
+    - _type: GlobalSearchBoView
+      _name: SearchLanguage
+      viewType: GD
+      businessView: ReferenceData.entities.Language.business_views.LanguageBusinessView
+      searchTypeConfig: ReferenceData.entities.Language.business_views.LanguageBusinessView.Language.TextConfig
+      maxResults: 10
+      label: Languages
+    - _type: GlobalSearchBoView
+      _name: SearchSalesChannel
+      viewType: GD
+      businessView: ReferenceData.entities.SalesChannel.business_views.SalesChannelBusinessView
+      searchTypeConfig: ReferenceData.entities.SalesChannel.business_views.SalesChannelBusinessView.SalesChannel.TextConfig
+      maxResults: 10
+      label: Sales channels
+    - _type: GlobalSearchBoView
+      _name: SearchSpecialty
+      viewType: GD
+      businessView: ReferenceData.entities.Specialty.business_views.SpecialtyBusinessView
+      searchTypeConfig: ReferenceData.entities.Specialty.business_views.SpecialtyBusinessView.Specialty.TextConfig
+      maxResults: 10
+      label: Specialties
+    - _type: GlobalSearchBoView
+      _name: SearchHcoType
+      viewType: GD
+      businessView: ReferenceData.entities.HcoType.business_views.HcoTypeBusinessView
+      searchTypeConfig: ReferenceData.entities.HcoType.business_views.HcoTypeBusinessView.HcoType.TextConfig
+      maxResults: 10
+      label: Healthcare organisation types
+    - _type: GlobalSearchBoView
+      _name: SearchProductClassification
+      viewType: GD
+      businessView: ReferenceData.entities.ProductClassification.business_views.ProductClassificationListBusinessView
+      searchTypeConfig: ReferenceData.entities.ProductClassification.business_views.ProductClassificationListBusinessView.ProductClassification.TextConfig
+      maxResults: 10
+      label: Product classifications
+    - _type: GlobalSearchBoView
+      _name: SearchDosageForm
+      viewType: GD
+      businessView: ReferenceData.entities.DosageForm.business_views.DosageFormBusinessView
+      searchTypeConfig: ReferenceData.entities.DosageForm.business_views.DosageFormBusinessView.DosageForm.TextConfig
+      maxResults: 10
+      label: Dosage forms
+    - _type: GlobalSearchBoView
+      _name: SearchRouteOfAdministration
+      viewType: GD
+      businessView: ReferenceData.entities.RouteOfAdministration.business_views.RouteOfAdministrationBusinessView
+      searchTypeConfig: ReferenceData.entities.RouteOfAdministration.business_views.RouteOfAdministrationBusinessView.RouteOfAdministration.TextConfig
+      maxResults: 10
+      label: Routes of administration
+    - _type: GlobalSearchBoView
+      _name: SearchUnitOfMeasure
+      viewType: GD
+      businessView: ReferenceData.entities.UnitOfMeasure.business_views.UnitOfMeasureBusinessView
+      searchTypeConfig: ReferenceData.entities.UnitOfMeasure.business_views.UnitOfMeasureBusinessView.UnitOfMeasure.TextConfig
+      maxResults: 10
+      label: Units of measure
+    - _type: GlobalSearchBoView
+      _name: SearchSourceSystem
+      viewType: GD
+      businessView: ReferenceData.entities.SourceSystem.business_views.SourceSystemBusinessView
+      searchTypeConfig: ReferenceData.entities.SourceSystem.business_views.SourceSystemBusinessView.SourceSystem.TextConfig
+      maxResults: 10
+      label: Source systems
+    - _type: GlobalSearchBoView
+      _name: SearchSourceCodeMapping
+      viewType: GD
+      businessView: ReferenceData.entities.SourceCodeMapping.business_views.SourceCodeMappingBusinessView
+      searchTypeConfig: ReferenceData.entities.SourceCodeMapping.business_views.SourceCodeMappingBusinessView.SourceCodeMapping.TextConfig
+      maxResults: 10
+      label: Source code mappings
+navDrawer:
+  - _type: FolderNavGroup
+    _name: QuickAccess
+    dividerVisible: true
+    labelVisible: false
+    linkedFolder: ReferenceData.applications.ReferenceData.Root.QuickAccess
+  - _type: FolderNavGroup
+    _name: General
+    dividerVisible: true
+    labelVisible: true
+    linkedFolder: ReferenceData.applications.ReferenceData.Root.General
+  - _type: FolderNavGroup
+    _name: Customer
+    dividerVisible: true
+    labelVisible: true
+    linkedFolder: ReferenceData.applications.ReferenceData.Root.Customer
+  - _type: FolderNavGroup
+    _name: Pharma
+    dividerVisible: true
+    labelVisible: true
+    linkedFolder: ReferenceData.applications.ReferenceData.Root.Pharma
+  - _type: FolderNavGroup
+    _name: Mappings
+    dividerVisible: true
+    labelVisible: true
+    linkedFolder: ReferenceData.applications.ReferenceData.Root.Mappings
+  - _type: FolderNavGroup
+    _name: Contributions
+    dividerVisible: true
+    labelVisible: true
+    linkedFolder: ReferenceData.applications.ReferenceData.Root.Contributions
+  - _type: FolderNavGroup
+    _name: Stewardship
+    dividerVisible: true
+    labelVisible: true
+    linkedFolder: ReferenceData.applications.ReferenceData.Root.Stewardship
+rootFolder:
+  _type: FolderAction
+  _name: Root
+  imageAlign: MIDDLE_CENTER
+  imageMode: FIT
+  appActions:
+    - _type: FolderAction
+      _name: QuickAccess
+      label: Quick access
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      appActions:
+        - _type: OpenDocumentationAction
+          _name: AboutReferenceData
+          label: About ReferenceData
+          description: What this data product holds, how a code is approved and how to consume it.
+          icon: images://mdi/information-outline.svg
+          iconColor: 'css: #003B72'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+        - _type: GlobalSearchAction
+          _name: GlobalSearch
+          label: Search
+          icon: images://mdi/magnify.svg
+          iconColor: 'css: #003B72'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+        - _type: MyTasksAction
+          _name: MyTasks
+          label: My tasks
+          icon: images://mdi/clipboard-check-outline.svg
+          iconColor: 'css: #003B72'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          badgeVisible: true
+        - _type: OpenDashboardAction
+          _name: ReferenceOverview
+          label: Reference data overview
+          icon: images://mdi/chart-box-outline.svg
+          iconColor: 'css: #003B72'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          dashboardApplication: ReferenceDataAnalytics
+          dashboard: ReferenceOverview
+    - _type: FolderAction
+      _name: General
+      label: General
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      appActions:
+        - _type: BrowseBusinessViewAction
+          _name: DataCountry
+          businessView: ReferenceData.entities.Country.business_views.CountryBusinessView
+          label: Countries
+          description: Country, ISO 3166-1.
+          icon: images://mdi/earth.svg
+          iconColor: 'css: #1A6FB5'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          nbRecordsBadgeVisible: false
+        - _type: BrowseBusinessViewAction
+          _name: DataRegion
+          businessView: ReferenceData.entities.Region.business_views.RegionBusinessView
+          label: Geography
+          description: 'UN M49 regions as a tree: world, continents, sub-regions and their countries.'
+          icon: images://mdi/map-outline.svg
+          iconColor: 'css: #1A6FB5'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          nbRecordsBadgeVisible: false
+        - _type: BrowseBusinessViewAction
+          _name: DataCurrency
+          businessView: ReferenceData.entities.Currency.business_views.CurrencyBusinessView
+          label: Currencies
+          description: Currency, ISO 4217.
+          icon: images://mdi/cash-multiple.svg
+          iconColor: 'css: #1A6FB5'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          nbRecordsBadgeVisible: false
+        - _type: BrowseBusinessViewAction
+          _name: DataLanguage
+          businessView: ReferenceData.entities.Language.business_views.LanguageBusinessView
+          label: Languages
+          description: Language, ISO 639-1.
+          icon: images://mdi/translate.svg
+          iconColor: 'css: #1A6FB5'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          nbRecordsBadgeVisible: false
+    - _type: FolderAction
+      _name: Customer
+      label: Customer
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      appActions:
+        - _type: BrowseBusinessViewAction
+          _name: DataSalesChannel
+          businessView: ReferenceData.entities.SalesChannel.business_views.SalesChannelBusinessView
+          label: Sales channels
+          description: Sales channel of a customer account (for example DIRECT, WHOLESALE, TENDER).
+          icon: images://mdi/storefront-outline.svg
+          iconColor: 'css: #97D744'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          nbRecordsBadgeVisible: false
+        - _type: BrowseBusinessViewAction
+          _name: DataSpecialty
+          businessView: ReferenceData.entities.Specialty.business_views.SpecialtyBusinessView
+          label: Specialties
+          description: Medical or pharmacy specialty of a healthcare professional (for example CARDIOLOGY).
+          icon: images://mdi/stethoscope.svg
+          iconColor: 'css: #97D744'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          nbRecordsBadgeVisible: false
+        - _type: BrowseBusinessViewAction
+          _name: DataHcoType
+          businessView: ReferenceData.entities.HcoType.business_views.HcoTypeBusinessView
+          label: Healthcare organisation types
+          description: Type of healthcare organisation (hospital, pharmacy, wholesaler, clinic).
+          icon: images://mdi/hospital-building.svg
+          iconColor: 'css: #97D744'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          nbRecordsBadgeVisible: false
+    - _type: FolderAction
+      _name: Pharma
+      label: Pharma
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      appActions:
+        - _type: BrowseBusinessViewAction
+          _name: DataProductClassification
+          businessView: ReferenceData.entities.ProductClassification.business_views.ProductClassificationBusinessView
+          label: Product classifications
+          description: 'ATC-style classification as a tree: anatomical group, therapeutic group, subgroup.'
+          icon: images://mdi/file-tree-outline.svg
+          iconColor: 'css: #6A4C93'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          nbRecordsBadgeVisible: false
+        - _type: BrowseBusinessViewAction
+          _name: DataDosageForm
+          businessView: ReferenceData.entities.DosageForm.business_views.DosageFormBusinessView
+          label: Dosage forms
+          description: Pharmaceutical dosage form (tablet, capsule, oral suspension).
+          icon: images://mdi/pill.svg
+          iconColor: 'css: #6A4C93'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          nbRecordsBadgeVisible: false
+        - _type: BrowseBusinessViewAction
+          _name: DataRouteOfAdministration
+          businessView: ReferenceData.entities.RouteOfAdministration.business_views.RouteOfAdministrationBusinessView
+          label: Routes of administration
+          description: Route of administration of a medicinal product (oral, intravenous).
+          icon: images://mdi/needle.svg
+          iconColor: 'css: #6A4C93'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          nbRecordsBadgeVisible: false
+        - _type: BrowseBusinessViewAction
+          _name: DataUnitOfMeasure
+          businessView: ReferenceData.entities.UnitOfMeasure.business_views.UnitOfMeasureBusinessView
+          label: Units of measure
+          description: Unit of measure of strengths and pack sizes (mg, ml, mg/ml, tablet).
+          icon: images://mdi/ruler.svg
+          iconColor: 'css: #6A4C93'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          nbRecordsBadgeVisible: false
+    - _type: FolderAction
+      _name: Mappings
+      label: Mappings
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      appActions:
+        - _type: BrowseBusinessViewAction
+          _name: DataSourceSystem
+          businessView: ReferenceData.entities.SourceSystem.business_views.SourceSystemBusinessView
+          label: Source systems
+          description: A system that sends codes of its own (CRM, ERP, regulatory system, distributors' catalogs).
+          icon: images://mdi/server-outline.svg
+          iconColor: 'css: #B7791F'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          nbRecordsBadgeVisible: false
+        - _type: BrowseBusinessViewAction
+          _name: DataSourceCodeMapping
+          businessView: ReferenceData.entities.SourceCodeMapping.business_views.SourceCodeMappingBusinessView
+          label: Source code mappings
+          description: Maps a code sent by a source system to the standard code of a code set, for a validity period.
+          icon: images://mdi/swap-horizontal.svg
+          iconColor: 'css: #B7791F'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          nbRecordsBadgeVisible: false
+    - _type: FolderAction
+      _name: Contributions
+      label: Contributions
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      appActions:
+        - _type: BrowseBusinessViewAction
+          _name: DataReferenceDataRequest
+          businessView: ReferenceData.entities.ReferenceDataRequest.business_views.ReferenceDataRequestBusinessView
+          label: Contributions to review
+          description: Missing codes, unresolved source values and other gaps proposed by data quality audits or other data products, reviewed by the steward and decided by the owner (Contribution review).
+          icon: images://mdi/inbox-arrow-down-outline.svg
+          iconColor: 'css: #2F855A'
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          nbRecordsBadgeVisible: true
+    - _type: FolderAction
+      _name: Stewardship
+      label: Data stewardship
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      requiredRole: ReferenceDataSteward
+      appActions:
+        - _type: FolderAction
+          _name: StewardshipErrors
+          label: Data in error
+          imageAlign: MIDDLE_CENTER
+          imageMode: FIT
+          requiredRole: ReferenceDataSteward
+          appActions:
+            - _type: BrowseBusinessViewAction
+              _name: StewardshipErrorsCountryInError
+              businessView: ReferenceData.entities.Country.business_views.CountryBusinessView
+              label: Countries in error
+              image: images://mdi/alert-circle.svg
+              imageAlign: MIDDLE_CENTER
+              imageMode: FIT
+              nbRecordsBadgeVisible: true
+              viewType: SAWE
+              requiredRole: ReferenceDataSteward
+              iconColor: 'css: #B5452F'
+            - _type: BrowseBusinessViewAction
+              _name: StewardshipErrorsRegionInError
+              businessView: ReferenceData.entities.Region.business_views.RegionListBusinessView
+              label: Regions in error
+              image: images://mdi/alert-circle.svg
+              iconColor: 'css: #B5452F'
+              imageAlign: MIDDLE_CENTER
+              imageMode: FIT
+              nbRecordsBadgeVisible: true
+              viewType: SAWE
+              requiredRole: ReferenceDataSteward
+            - _type: BrowseBusinessViewAction
+              _name: StewardshipErrorsCurrencyInError
+              businessView: ReferenceData.entities.Currency.business_views.CurrencyBusinessView
+              label: Currencies in error
+              image: images://mdi/alert-circle.svg
+              imageAlign: MIDDLE_CENTER
+              imageMode: FIT
+              nbRecordsBadgeVisible: true
+              viewType: SAWE
+              requiredRole: ReferenceDataSteward
+              iconColor: 'css: #B5452F'
+            - _type: BrowseBusinessViewAction
+              _name: StewardshipErrorsLanguageInError
+              businessView: ReferenceData.entities.Language.business_views.LanguageBusinessView
+              label: Languages in error
+              image: images://mdi/alert-circle.svg
+              imageAlign: MIDDLE_CENTER
+              imageMode: FIT
+              nbRecordsBadgeVisible: true
+              viewType: SAWE
+              requiredRole: ReferenceDataSteward
+              iconColor: 'css: #B5452F'
+            - _type: BrowseBusinessViewAction
+              _name: StewardshipErrorsSalesChannelInError
+              businessView: ReferenceData.entities.SalesChannel.business_views.SalesChannelBusinessView
+              label: Sales channels in error
+              image: images://mdi/alert-circle.svg
+              imageAlign: MIDDLE_CENTER
+              imageMode: FIT
+              nbRecordsBadgeVisible: true
+              viewType: SAWE
+              requiredRole: ReferenceDataSteward
+              iconColor: 'css: #B5452F'
+            - _type: BrowseBusinessViewAction
+              _name: StewardshipErrorsSpecialtyInError
+              businessView: ReferenceData.entities.Specialty.business_views.SpecialtyBusinessView
+              label: Specialties in error
+              image: images://mdi/alert-circle.svg
+              imageAlign: MIDDLE_CENTER
+              imageMode: FIT
+              nbRecordsBadgeVisible: true
+              viewType: SAWE
+              requiredRole: ReferenceDataSteward
+              iconColor: 'css: #B5452F'
+            - _type: BrowseBusinessViewAction
+              _name: StewardshipErrorsHcoTypeInError
+              businessView: ReferenceData.entities.HcoType.business_views.HcoTypeBusinessView
+              label: Healthcare organisation types in error
+              image: images://mdi/alert-circle.svg
+              imageAlign: MIDDLE_CENTER
+              imageMode: FIT
+              nbRecordsBadgeVisible: true
+              viewType: SAWE
+              requiredRole: ReferenceDataSteward
+              iconColor: 'css: #B5452F'
+            - _type: BrowseBusinessViewAction
+              _name: StewardshipErrorsProductClassificationInError
+              businessView: ReferenceData.entities.ProductClassification.business_views.ProductClassificationListBusinessView
+              label: Product classifications in error
+              image: images://mdi/alert-circle.svg
+              imageAlign: MIDDLE_CENTER
+              imageMode: FIT
+              nbRecordsBadgeVisible: true
+              viewType: SAWE
+              requiredRole: ReferenceDataSteward
+              iconColor: 'css: #B5452F'
+            - _type: BrowseBusinessViewAction
+              _name: StewardshipErrorsDosageFormInError
+              businessView: ReferenceData.entities.DosageForm.business_views.DosageFormBusinessView
+              label: Dosage forms in error
+              image: images://mdi/alert-circle.svg
+              imageAlign: MIDDLE_CENTER
+              imageMode: FIT
+              nbRecordsBadgeVisible: true
+              viewType: SAWE
+              requiredRole: ReferenceDataSteward
+              iconColor: 'css: #B5452F'
+            - _type: BrowseBusinessViewAction
+              _name: StewardshipErrorsRouteOfAdministrationInError
+              businessView: ReferenceData.entities.RouteOfAdministration.business_views.RouteOfAdministrationBusinessView
+              label: Routes of administration in error
+              image: images://mdi/alert-circle.svg
+              imageAlign: MIDDLE_CENTER
+              imageMode: FIT
+              nbRecordsBadgeVisible: true
+              viewType: SAWE
+              requiredRole: ReferenceDataSteward
+              iconColor: 'css: #B5452F'
+            - _type: BrowseBusinessViewAction
+              _name: StewardshipErrorsUnitOfMeasureInError
+              businessView: ReferenceData.entities.UnitOfMeasure.business_views.UnitOfMeasureBusinessView
+              label: Units of measure in error
+              image: images://mdi/alert-circle.svg
+              imageAlign: MIDDLE_CENTER
+              imageMode: FIT
+              nbRecordsBadgeVisible: true
+              viewType: SAWE
+              requiredRole: ReferenceDataSteward
+              iconColor: 'css: #B5452F'
+            - _type: BrowseBusinessViewAction
+              _name: StewardshipErrorsSourceSystemInError
+              businessView: ReferenceData.entities.SourceSystem.business_views.SourceSystemBusinessView
+              label: Source systems in error
+              image: images://mdi/alert-circle.svg
+              imageAlign: MIDDLE_CENTER
+              imageMode: FIT
+              nbRecordsBadgeVisible: true
+              viewType: SAWE
+              requiredRole: ReferenceDataSteward
+              iconColor: 'css: #B5452F'
+            - _type: BrowseBusinessViewAction
+              _name: StewardshipErrorsSourceCodeMappingInError
+              businessView: ReferenceData.entities.SourceCodeMapping.business_views.SourceCodeMappingBusinessView
+              label: Source code mappings in error
+              image: images://mdi/alert-circle.svg
+              imageAlign: MIDDLE_CENTER
+              imageMode: FIT
+              nbRecordsBadgeVisible: true
+              viewType: SAWE
+              requiredRole: ReferenceDataSteward
+              iconColor: 'css: #B5452F'
+documentationConfig:
+  documentation: |
+    ## About ReferenceData
+
+    **Reference data management** for the company's data products: the shared code sets, their translations (fr, de, es, it), validity dates and the mappings from source-system codes to the standard codes. The business data products (customer, product, supplier…) use these codes.
+
+    **Owner:** data owner (`ReferenceDataOwner`) · **Steward:** reference data steward (`ReferenceDataSteward`) · **Readers:** business users (`ReferenceDataReader`), AI agents (`ReferenceDataAgent`, active codes only).
+
+    See the [model diagram](diagram://ReferenceData). Click the (i) icon of a column or a field to open the documentation of that attribute: definition, format, classification, the enricher or validation that sets or checks it, and links to the governance rules it implements.
+
+    ### Code sets
+
+    - **General:** [Region](doc://Entity:Region) (UN M49 hierarchy), [Country](doc://Entity:Country) (ISO 3166-1, with its flag) and its [translations](doc://Entity:CountryTranslation), [Currency](doc://Entity:Currency) (ISO 4217), [Language](doc://Entity:Language) (ISO 639-1).
+    - **Customer:** [Sales channel](doc://Entity:SalesChannel), [Specialty](doc://Entity:Specialty) and its [translations](doc://Entity:SpecialtyTranslation), [Healthcare organisation type](doc://Entity:HcoType).
+    - **Pharma:** [Product classification](doc://Entity:ProductClassification) (ATC-style hierarchy) and its [translations](doc://Entity:ProductClassificationTranslation), [Dosage form](doc://Entity:DosageForm) and its [translations](doc://Entity:DosageFormTranslation), [Route of administration](doc://Entity:RouteOfAdministration), [Unit of measure](doc://Entity:UnitOfMeasure).
+    - **Mappings:** [Source system](doc://Entity:SourceSystem), [Source code mapping](doc://Entity:SourceCodeMapping) (code set: [Code set](doc://Lov:CodeSet)).
+
+    Every code set has a [status](doc://Lov:CodeStatus) (Proposed, Active, Retired) and validity dates.
+
+    ### How a code changes (REF-006)
+
+    1. The steward proposes a new code, a retirement, a translation or a mapping: it is saved as **Proposed**.
+    2. The data owner approves or rejects it in **My tasks** (email notification). An approval is never assigned to the person who asked for it (SEC-004).
+    3. An approved code becomes **Active**. A code is retired with its *Valid to* date, never deleted; every change is historized (golden history kept 10 years).
+
+    ### Hierarchies
+
+    **Geography (UN M49):** World (`001`) > continent (`150` Europe) > sub-region (`155` Western Europe) > countries. Each country points to its sub-region ([Region of the country](doc://Reference:CountryHasRegion)); the continent is the parent of the sub-region ([Parent region](doc://Reference:RegionHasParent)). Browse it as a tree under **General > Geography**.
+
+    **Product classification:** the 5 levels of the WHO ATC system: anatomical main group (`N`), therapeutic subgroup (`N02`), pharmacological subgroup (`N02B`), chemical subgroup (`N02BE`), chemical substance (`N02BE01` paracetamol). The parent is the code prefix (validation [Parent is prefix](doc://Entity:ProductClassification/Validation:SemQL.ParentIsPrefix)) and the [level](doc://Entity:ProductClassification/Attribute:Level) comes from the code length. Browse it as a tree under **Pharma > Product classifications**.
+
+    ### How consumers get the data
+
+    - **Named queries** (REST API): `Countries` (active countries with region, continent, translations and the business eligibility of REF-004), `ClassificationTree` (active classification as a tree, with translations), `MappingsBySource` (parameters `source`, mandatory, and `codeSet`).
+    - **MCP server** of the data product for AI agents (`ReferenceDataAgent`): read only, active codes only (AI-001, AI-002, AI-003).
+    - **Push to the consuming data products**: approved codes are loaded into their lookup entities.
+    - **Data Product browsing** in the platform.
+
+    Join on the **code**, never on the name. A code is usable when it is *Active* and today is within its validity dates.
+
+    ### Governance rules applied
+
+    Rules cited by the objects of this data product (each attribute's documentation lists its own):
+
+    - [AI-001: AI agents use governed interfaces only](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/AI-001)
+    - [AI-002: AI agents read only approved, in-force content](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/AI-002)
+    - [AI-003: Human approval of AI-proposed changes](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/AI-003)
+    - [DQ-003: Typed attributes conform to their format](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/DQ-003)
+    - [DQ-008: Dates and timestamps exchanged in ISO 8601](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/DQ-008)
+    - [MDM-001: Golden records keep their source cross-references](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/MDM-001)
+    - [META-001: Every new object documented for people and AI agents](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/META-001)
+    - [META-005: Business owner and steward named for each entity](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/META-005)
+    - [MOD-004: New attributes bound to a business attribute type](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/MOD-004)
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+    - [REF-001: Country codes validated against the managed ISO 3166-1 reference](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-001)
+    - [REF-002: Currencies as ISO 4217 codes](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-002)
+    - [REF-003: Languages as ISO 639 codes](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-003)
+    - [REF-004: Country eligibility governed in the Country reference](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-004)
+    - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+    - [REF-006: Changes to shared reference data are approved and historized](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-006)
+    - [RET-003: Source, staging and error records follow golden retention](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/RET-003)
+    - [SEC-001: Least privilege for every role](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/SEC-001)
+    - [SEC-002: Dedicated technical roles for integrations and AI agents](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/SEC-002)
+    - [SEC-004: Segregation of duties in approval workflows](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/SEC-004)
+    - [STW-001: Data quality errors routed to a steward](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/STW-001)
+
+  documentationConfigDiagrams:
+    - _type: DocumentationConfigDiagram
+      _name: ReferenceData
+      label: Reference Data model
+      modelDiagram: ReferenceData.model_diagrams.ReferenceData

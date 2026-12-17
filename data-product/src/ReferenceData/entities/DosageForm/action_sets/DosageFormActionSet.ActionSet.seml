@@ -1,0 +1,61 @@
+# DosageFormActionSet: action set of the ReferenceData data product.
+_package: ReferenceData.entities.DosageForm.action_sets
+_type: ActionSet
+_name: DosageFormActionSet
+entity: ReferenceData.entities.DosageForm.DosageForm
+label: Dosage form
+defaultActionSet: true
+actions:
+  - _type: CreateAction
+    _name: CreateAuthorDosageForms
+    label: Create
+    useCustomLabel: true
+    stepper: ReferenceData.entities.DosageForm.steppers.AuthorDosageForms
+    createMultiple: false
+    createdRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: EditAction
+    _name: EditAuthorDosageForms
+    label: Edit
+    useCustomLabel: true
+    stepper: ReferenceData.entities.DosageForm.steppers.AuthorDosageForms
+    multipleSelectionAllowed: true
+    availableForGoldenData: true
+    availableForMasterData: false
+    availableForErrorData: false
+    waitDialogEnabled: false
+  - _type: MassUpdateAction
+    _name: MassUpdateAuthorDosageForms
+    label: Mass update
+    useCustomLabel: true
+    stepper: ReferenceData.entities.DosageForm.steppers.AuthorDosageForms
+    availableForGoldenData: true
+    availableForErrorData: false
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: StartWorkflowEntityAction
+    _name: StartDosageFormChange
+    label: Request approval
+    useCustomLabel: true
+    startEvent: ReferenceData.workflows.DosageFormChange.Start
+    waitDialogEnabled: false
+  - _type: ExportAction
+    _name: Export
+    label: Export
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: ImportAction
+    _name: ImportAuthorDosageForms
+    label: Import
+    useCustomLabel: true
+    importMode: CREATE_AND_UPDATE
+    stepper: ReferenceData.entities.DosageForm.steppers.AuthorDosageForms
+    importedRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: BrowseGraphAction
+    _name: BrowseGraph
+    label: Browse graph
+    useCustomLabel: true
+    waitDialogEnabled: false

@@ -1,0 +1,300 @@
+# ContributionReview: workflow of the ReferenceData data product. Reviews the contribution requests: started by the completed batch of the CONTRIBUTION_INTAKE job (requests loaded by a data quality audit) or by the steward on selected requests; the steward qualifies, the data owner decides. Rules: SEC-004.
+_package: ReferenceData.workflows
+_type: Workflow
+_name: ContributionReview
+label: Contribution review
+workflowAdminRole: ReferenceDataOwner
+dataScope:
+- _type: RootEntity
+  _name: ReferenceDataRequest
+  entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+  cardinality: SINGLE_RECORD
+  displayCard: ReferenceData.entities.ReferenceDataRequest.display_cards.ReferenceDataRequestDisplayCard
+generalProperties:
+  attachmentMaxFileCount: 5
+  attachmentMaxFileSize: 10000
+  attachmentMimeTypes: "*"
+notifications:
+  workflowAdminOnDueDate: false
+retentionPolicy:
+  retentionType: FOREVER
+  retentionTimeUnit: DAYS
+steps:
+- _type: StartFromCompleteBatchEvent
+  _name: Intake
+  label: Requests loaded by a data quality audit
+  integrationJob: ReferenceData.jobs.CONTRIBUTION_INTAKE
+  initiatedAs: dq-contributor
+  defaultPriority: NORMAL
+  dataRecordOutputs:
+  - _type: DataRecordOutput
+    _name: SubmittedRequests
+    rootEntity: ReferenceData.workflows.ContributionReview.ReferenceDataRequest
+    dataRecordSourceType: GOLDEN_DATA
+    conditionOnDataRecord: "Status = 'SUBMITTED'"
+  position:
+    x: 40
+    y: 120
+  transition:
+    _type: StartEventTransition
+    _name: outgoing
+    toStep: ReferenceData.workflows.ContributionReview.Describe
+- _type: SetWorkflowMetadataAutomation
+  _name: Describe
+  label: Name the record in My tasks
+  icon: "images://mdi/tag-text-outline.svg"
+  workflowMetadataChanges:
+  - workflowMetadata: DESCRIPTION
+    expression: "CurrentDataSet.ReferenceDataRequest.Kind || ' · ' || CurrentDataSet.ReferenceDataRequest.Subject || ' · ' || COALESCE(CurrentDataSet.ReferenceDataRequest.SourceValue, CurrentDataSet.ReferenceDataRequest.ProposedCode, SUBSTR(CurrentDataSet.ReferenceDataRequest.ProposedText, 1, 60), 'from ' || CurrentDataSet.ReferenceDataRequest.RequestingDataProduct) || COALESCE(' (' || CurrentDataSet.ReferenceDataRequest.SourceSystemCode || ')', '')"
+  position:
+    x: 120
+    y: 40
+  transition:
+    _type: AutomationTransition
+    _name: outgoing
+    toStep: ReferenceData.workflows.ContributionReview.NotifySteward
+- _type: StartFromSelectionEvent
+  _name: Start
+  label: Review the selected contribution requests
+  authoredEntity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+  selectionSourceType: GOLDEN_DATA
+  defaultPriority: NORMAL
+  initiatorRequiredRole: ReferenceDataSteward
+  startupParameters:
+    attachmentParamRequired: false
+    attachmentParamSupported: true
+    commentParamRequired: false
+    commentParamSupported: true
+    descriptionParamSupported: true
+    dueDateParamRequired: false
+    dueDateParamSupported: true
+    nextTaskAssigneeRequired: false
+    nextTaskAssigneeSupported: false
+    priorityParamSupported: true
+    showWaitDialog: false
+  position:
+    x: 40
+    y: 300
+  transition:
+    _type: StartEventTransition
+    _name: outgoing
+    toStep: ReferenceData.workflows.ContributionReview.Qualify
+- _type: SendEmailAutomation
+  _name: NotifySteward
+  label: Notify the stewards
+  icon: "images://mdi/email-outline.svg"
+  application: ReferenceData.applications.ReferenceData
+  contentType: HTML_PREFORMATTED
+  subject: New contribution requests to review
+  body: "<p>Hello {PARAM_B_RECIPIENT_FIRST_NAME},</p><p>A data quality audit sent contribution requests:</p><p>{NotifyStewardRequests}</p><p>Open <b>My tasks</b> to qualify them.</p>"
+  customParameters:
+  - _type: EmailCustomParameter
+    _name: NotifyStewardRequests
+    parameterType: CURRENT_DATASET_AS_CHIPS
+    rootEntity: ReferenceData.workflows.ContributionReview.ReferenceDataRequest
+    maxRecordCount: 20
+    maxChipsPerRow: 2
+  to:
+  - _type: EmailRecipientSource
+    _name: Recipients
+    sourceType: USERS_FROM_ROLE
+    roleValue: ReferenceDataSteward
+  recipientMaxCount: 50
+  failOnError: false
+  senderName: Reference Data
+  position:
+    x: 200
+    y: 120
+  transition:
+    _type: AutomationTransition
+    _name: outgoing
+    toStep: ReferenceData.workflows.ContributionReview.Qualify
+- _type: UserTask
+  _name: Qualify
+  label: Qualify the requests
+  icon: "images://mdi/clipboard-search-outline.svg"
+  application: ReferenceData.applications.ReferenceData
+  entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+  taskType: DATA_AUTHORING
+  stepper: ReferenceData.entities.ReferenceDataRequest.steppers.AuthorReferenceDataRequests
+  assigneeRequiredRole: ReferenceDataSteward
+  assigneeCanRelease: true
+  myTasksConfiguration:
+    collection: ReferenceData.entities.ReferenceDataRequest.collection_views.ReferenceDataRequestCollectionView
+  notificationsOnTaskAssignment:
+    toAssignee: true
+    toCandidates: true
+  notificationsOnTaskExpiration:
+    taskMaxDuration: 7200
+    toAdmin: false
+    toCandidatesOrAssignee: true
+  notificationsOnWorkflowDueDate:
+    toCandidatesOrAssignee: false
+  position:
+    x: 380
+    y: 200
+  transitions:
+  - _type: UserTaskTransition
+    _name: SendToOwner
+    label: Send to the data owner
+    toStep: ReferenceData.workflows.ContributionReview.NotifyOwner
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: false
+    userTaskCompletionRequired: true
+    transitionParameters:
+      attachmentParamRequired: false
+      attachmentParamSupported: true
+      commentParamRequired: false
+      commentParamSupported: true
+      descriptionParamSupported: false
+      dueDateParamRequired: false
+      dueDateParamSupported: false
+      nextTaskAssigneeRequired: false
+      nextTaskAssigneeSupported: false
+      priorityParamSupported: false
+    icon: "images://mdi/send.svg"
+  - _type: UserTaskTransition
+    _name: Close
+    label: Close (duplicate or not relevant)
+    toStep: ReferenceData.workflows.ContributionReview.ApplyDecision
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: false
+    userTaskCompletionRequired: true
+    transitionParameters:
+      attachmentParamRequired: false
+      attachmentParamSupported: true
+      commentParamRequired: true
+      commentParamSupported: true
+      descriptionParamSupported: false
+      dueDateParamRequired: false
+      dueDateParamSupported: false
+      nextTaskAssigneeRequired: false
+      nextTaskAssigneeSupported: false
+      priorityParamSupported: false
+    icon: "images://mdi/close-circle-outline.svg"
+    transitionValidations:
+    - validationType: CHECK
+      validator: ReferenceData.entities.ReferenceDataRequest.validations.DecisionRecorded
+      onTransitionFinish: BLOCK
+    - validationType: CHECK
+      validator: ReferenceData.entities.ReferenceDataRequest.validations.DecisionHasNote
+      onTransitionFinish: BLOCK
+- _type: SendEmailAutomation
+  _name: NotifyOwner
+  label: Notify the data owner
+  icon: "images://mdi/email-outline.svg"
+  application: ReferenceData.applications.ReferenceData
+  contentType: HTML_PREFORMATTED
+  subject: Contribution requests to decide
+  body: "<p>Hello {PARAM_B_RECIPIENT_FIRST_NAME},</p><p>The steward qualified these contribution requests:</p><p>{NotifyOwnerRequests}</p><p>Open <b>My tasks</b> to accept or reject them.</p>"
+  customParameters:
+  - _type: EmailCustomParameter
+    _name: NotifyOwnerRequests
+    parameterType: CURRENT_DATASET_AS_CHIPS
+    rootEntity: ReferenceData.workflows.ContributionReview.ReferenceDataRequest
+    maxRecordCount: 20
+    maxChipsPerRow: 2
+  to:
+  - _type: EmailRecipientSource
+    _name: Recipients
+    sourceType: USERS_FROM_ROLE
+    roleValue: ReferenceDataOwner
+  recipientMaxCount: 50
+  failOnError: false
+  senderName: Reference Data
+  position:
+    x: 560
+    y: 200
+  transition:
+    _type: AutomationTransition
+    _name: outgoing
+    toStep: ReferenceData.workflows.ContributionReview.Decide
+- _type: UserTask
+  _name: Decide
+  label: Decide on the requests
+  icon: "images://mdi/gavel.svg"
+  application: ReferenceData.applications.ReferenceData
+  entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+  taskType: DATA_AUTHORING
+  stepper: ReferenceData.entities.ReferenceDataRequest.steppers.AuthorReferenceDataRequests
+  assigneeRequiredRole: ReferenceDataOwner
+  assigneeCanRelease: true
+  myTasksConfiguration:
+    collection: ReferenceData.entities.ReferenceDataRequest.collection_views.ReferenceDataRequestCollectionView
+  notificationsOnTaskAssignment:
+    toAssignee: true
+    toCandidates: true
+  notificationsOnTaskExpiration:
+    taskMaxDuration: 7200
+    toAdmin: false
+    toCandidatesOrAssignee: true
+  notificationsOnWorkflowDueDate:
+    toCandidatesOrAssignee: false
+  position:
+    x: 740
+    y: 200
+  transitions:
+  - _type: UserTaskTransition
+    _name: RecordDecision
+    label: Record the decision
+    toStep: ReferenceData.workflows.ContributionReview.ApplyDecision
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: false
+    userTaskCompletionRequired: true
+    transitionParameters:
+      attachmentParamRequired: false
+      attachmentParamSupported: true
+      commentParamRequired: false
+      commentParamSupported: true
+      descriptionParamSupported: false
+      dueDateParamRequired: false
+      dueDateParamSupported: false
+      nextTaskAssigneeRequired: false
+      nextTaskAssigneeSupported: false
+      priorityParamSupported: false
+    icon: "images://mdi/check-circle-outline.svg"
+    requiredRole: ReferenceDataOwner
+    transitionValidations:
+    - validationType: CHECK
+      validator: ReferenceData.entities.ReferenceDataRequest.validations.DecisionRecorded
+      onTransitionFinish: BLOCK
+    - validationType: CHECK
+      validator: ReferenceData.entities.ReferenceDataRequest.validations.DecisionHasNote
+      onTransitionFinish: BLOCK
+  - _type: UserTaskTransition
+    _name: BackToSteward
+    label: Back to the steward
+    toStep: ReferenceData.workflows.ContributionReview.Qualify
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: false
+    userTaskCompletionRequired: false
+    transitionParameters:
+      attachmentParamRequired: false
+      attachmentParamSupported: true
+      commentParamRequired: true
+      commentParamSupported: true
+      descriptionParamSupported: false
+      dueDateParamRequired: false
+      dueDateParamSupported: false
+      nextTaskAssigneeRequired: false
+      nextTaskAssigneeSupported: false
+      priorityParamSupported: false
+    icon: "images://mdi/undo.svg"
+- _type: SubmitAutomation
+  _name: ApplyDecision
+  label: Apply the decision
+  icon: "images://mdi/database-check.svg"
+  integrationJob: ReferenceData.jobs.INTEGRATE_ALL
+  submitUserExpression: WorkflowInstance.InitiatorName
+  position:
+    x: 920
+    y: 200
+  transition:
+    _type: AutomationTransition
+    _name: outgoing
+    toStep: ReferenceData.workflows.ContributionReview.Done
+- _type: EndEvent
+  _name: Done
+  position:
+    x: 1100
+    y: 200

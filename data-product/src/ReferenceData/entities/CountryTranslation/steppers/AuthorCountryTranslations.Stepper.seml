@@ -1,0 +1,43 @@
+# AuthorCountryTranslations: stepper of the ReferenceData data product.
+_package: ReferenceData.entities.CountryTranslation.steppers
+_type: Stepper
+_name: AuthorCountryTranslations
+entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+label: Enter country translations
+rootStep:
+  _type: CollectionStep
+  _name: CountryTranslations
+  label: Country translations
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.CountryTranslation.collection_views.CountryTranslationCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: CountryTranslation
+      label: Country translation
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.CountryTranslation.forms.CountryTranslationForm.CountryTranslation
+      referenceFormFieldConfigs:
+        - fdnFormField: ReferenceData.entities.CountryTranslation.forms.CountryTranslationForm.CountryTranslation.Links.FDN_Country
+          referencePickerType: AUTO_COMPLETE
+          enableUserSort: true
+          sortExpression: Name
+        - fdnFormField: ReferenceData.entities.CountryTranslation.forms.CountryTranslationForm.CountryTranslation.Links.FDN_Language
+          referencePickerType: AUTO_COMPLETE
+          enableUserSort: true
+          sortExpression: Name

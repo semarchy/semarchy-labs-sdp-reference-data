@@ -1,0 +1,20 @@
+# CodeStatus: list of values of the ReferenceData data product. Status of a code.
+_package: ReferenceData.list_of_values
+_type: LOVType
+_name: CodeStatus
+label: Code status
+description: Status of a code or a mapping.
+length: 12
+lovValues:
+- code: PROPOSED
+  label: Proposed
+  description: "Proposed by the steward, waiting for the data owner's approval; not usable yet."
+- code: ACTIVE
+  label: Active
+  description: Approved and usable within its validity dates.
+- code: RETIRED
+  label: Retired
+  description: "No longer usable; kept for history."
+- code: REJECTED
+  label: Rejected
+  description: "Mappings only: refused by the data owner; never usable, kept so that the same proposal is not sent again."

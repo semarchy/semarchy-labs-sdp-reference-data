@@ -1,0 +1,3486 @@
+{
+  "action": "CREATE_LOAD_AND_SUBMIT",
+  "programName": "curl",
+  "loadDescription": "ReferenceData demo data, publisher STD (Language 5, Region 14, Country 31, Currency 12, SalesChannel 4, Specialty 12, HcoType 5, ProductClassification 42, DosageForm 10, RouteOfAdministration 6, UnitOfMeasure 8, CountryTranslation 124, ProductClassificationTranslation 168, DosageFormTranslation 40, SpecialtyTranslation 48, SourceSystem 5, SourceCodeMapping 32)",
+  "jobName": "INTEGRATE_ALL",
+  "persistOptions": {
+    "responsePayload": "SUMMARY",
+    "persistMode": "ALWAYS",
+    "defaultPublisherId": "STD",
+    "missingIdBehavior": "GENERATE",
+    "optionsPerEntity": {
+      "Language": {
+        "enrichers": [],
+        "validations": []
+      },
+      "Region": {
+        "enrichers": [],
+        "validations": []
+      },
+      "Country": {
+        "enrichers": [],
+        "validations": []
+      },
+      "Currency": {
+        "enrichers": [],
+        "validations": []
+      },
+      "SalesChannel": {
+        "enrichers": [],
+        "validations": []
+      },
+      "Specialty": {
+        "enrichers": [],
+        "validations": []
+      },
+      "HcoType": {
+        "enrichers": [],
+        "validations": []
+      },
+      "ProductClassification": {
+        "enrichers": [],
+        "validations": []
+      },
+      "DosageForm": {
+        "enrichers": [],
+        "validations": []
+      },
+      "RouteOfAdministration": {
+        "enrichers": [],
+        "validations": []
+      },
+      "UnitOfMeasure": {
+        "enrichers": [],
+        "validations": []
+      },
+      "CountryTranslation": {
+        "enrichers": [],
+        "validations": []
+      },
+      "ProductClassificationTranslation": {
+        "enrichers": [],
+        "validations": []
+      },
+      "DosageFormTranslation": {
+        "enrichers": [],
+        "validations": []
+      },
+      "SpecialtyTranslation": {
+        "enrichers": [],
+        "validations": []
+      },
+      "SourceSystem": {
+        "enrichers": [],
+        "validations": []
+      },
+      "SourceCodeMapping": {
+        "enrichers": [],
+        "validations": []
+      }
+    }
+  },
+  "persistRecords": {
+    "Language": [
+      {
+        "Code": "en",
+        "Name": "English",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "fr",
+        "Name": "French",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "de",
+        "Name": "German",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "es",
+        "Name": "Spanish",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "it",
+        "Name": "Italian",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      }
+    ],
+    "Region": [
+      {
+        "Code": "001",
+        "Name": "World",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Level": 1
+      },
+      {
+        "Code": "150",
+        "Name": "Europe",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Level": 2,
+        "FID_Parent": "001"
+      },
+      {
+        "Code": "019",
+        "Name": "Americas",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Level": 2,
+        "FID_Parent": "001"
+      },
+      {
+        "Code": "142",
+        "Name": "Asia",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Level": 2,
+        "FID_Parent": "001"
+      },
+      {
+        "Code": "009",
+        "Name": "Oceania",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Level": 2,
+        "FID_Parent": "001"
+      },
+      {
+        "Code": "155",
+        "Name": "Western Europe",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Level": 3,
+        "FID_Parent": "150"
+      },
+      {
+        "Code": "154",
+        "Name": "Northern Europe",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Level": 3,
+        "FID_Parent": "150"
+      },
+      {
+        "Code": "039",
+        "Name": "Southern Europe",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Level": 3,
+        "FID_Parent": "150"
+      },
+      {
+        "Code": "151",
+        "Name": "Eastern Europe",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Level": 3,
+        "FID_Parent": "150"
+      },
+      {
+        "Code": "021",
+        "Name": "Northern America",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Level": 3,
+        "FID_Parent": "019"
+      },
+      {
+        "Code": "419",
+        "Name": "Latin America and the Caribbean",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Level": 3,
+        "FID_Parent": "019"
+      },
+      {
+        "Code": "030",
+        "Name": "Eastern Asia",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Level": 3,
+        "FID_Parent": "142"
+      },
+      {
+        "Code": "034",
+        "Name": "Southern Asia",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Level": 3,
+        "FID_Parent": "142"
+      },
+      {
+        "Code": "053",
+        "Name": "Australia and New Zealand",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Level": 3,
+        "FID_Parent": "009"
+      }
+    ],
+    "Country": [
+      {
+        "Code": "AT",
+        "Name": "Austria",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "AUT",
+        "NumericCode": "040",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "155"
+      },
+      {
+        "Code": "BE",
+        "Name": "Belgium",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "BEL",
+        "NumericCode": "056",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "155"
+      },
+      {
+        "Code": "BG",
+        "Name": "Bulgaria",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "BGR",
+        "NumericCode": "100",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "151"
+      },
+      {
+        "Code": "CA",
+        "Name": "Canada",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "CAN",
+        "NumericCode": "124",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "021"
+      },
+      {
+        "Code": "CH",
+        "Name": "Switzerland",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "CHE",
+        "NumericCode": "756",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "155"
+      },
+      {
+        "Code": "CZ",
+        "Name": "Czechia",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "CZE",
+        "NumericCode": "203",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "151"
+      },
+      {
+        "Code": "DE",
+        "Name": "Germany",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "DEU",
+        "NumericCode": "276",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "155"
+      },
+      {
+        "Code": "DK",
+        "Name": "Denmark",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "DNK",
+        "NumericCode": "208",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "154"
+      },
+      {
+        "Code": "ES",
+        "Name": "Spain",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "ESP",
+        "NumericCode": "724",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "039"
+      },
+      {
+        "Code": "FI",
+        "Name": "Finland",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "FIN",
+        "NumericCode": "246",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "154"
+      },
+      {
+        "Code": "FR",
+        "Name": "France",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "FRA",
+        "NumericCode": "250",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "155"
+      },
+      {
+        "Code": "GB",
+        "Name": "United Kingdom",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "GBR",
+        "NumericCode": "826",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "154"
+      },
+      {
+        "Code": "GR",
+        "Name": "Greece",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "GRC",
+        "NumericCode": "300",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "039"
+      },
+      {
+        "Code": "HU",
+        "Name": "Hungary",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "HUN",
+        "NumericCode": "348",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "151"
+      },
+      {
+        "Code": "IE",
+        "Name": "Ireland",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "IRL",
+        "NumericCode": "372",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "154"
+      },
+      {
+        "Code": "IT",
+        "Name": "Italy",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "ITA",
+        "NumericCode": "380",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "039"
+      },
+      {
+        "Code": "JP",
+        "Name": "Japan",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "JPN",
+        "NumericCode": "392",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "030"
+      },
+      {
+        "Code": "LU",
+        "Name": "Luxembourg",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "LUX",
+        "NumericCode": "442",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "155"
+      },
+      {
+        "Code": "NL",
+        "Name": "Netherlands",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "NLD",
+        "NumericCode": "528",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "155"
+      },
+      {
+        "Code": "NO",
+        "Name": "Norway",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "NOR",
+        "NumericCode": "578",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "154"
+      },
+      {
+        "Code": "PL",
+        "Name": "Poland",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "POL",
+        "NumericCode": "616",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "151"
+      },
+      {
+        "Code": "PT",
+        "Name": "Portugal",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "PRT",
+        "NumericCode": "620",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "039"
+      },
+      {
+        "Code": "RO",
+        "Name": "Romania",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "ROU",
+        "NumericCode": "642",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "151"
+      },
+      {
+        "Code": "SE",
+        "Name": "Sweden",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "SWE",
+        "NumericCode": "752",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "154"
+      },
+      {
+        "Code": "SI",
+        "Name": "Slovenia",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "SVN",
+        "NumericCode": "705",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "039"
+      },
+      {
+        "Code": "SK",
+        "Name": "Slovakia",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "SVK",
+        "NumericCode": "703",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "151"
+      },
+      {
+        "Code": "US",
+        "Name": "United States",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "USA",
+        "NumericCode": "840",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "021"
+      },
+      {
+        "Code": "AU",
+        "Name": "Australia",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "AUS",
+        "NumericCode": "036",
+        "ApprovedForBusiness": true,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "053"
+      },
+      {
+        "Code": "BR",
+        "Name": "Brazil",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "BRA",
+        "NumericCode": "076",
+        "ApprovedForBusiness": false,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "419"
+      },
+      {
+        "Code": "CN",
+        "Name": "China",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "CHN",
+        "NumericCode": "156",
+        "ApprovedForBusiness": false,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "030"
+      },
+      {
+        "Code": "IN",
+        "Name": "India",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Iso3": "IND",
+        "NumericCode": "356",
+        "ApprovedForBusiness": false,
+        "ApprovedForBusinessFrom": "2020-01-01",
+        "FID_Region": "034"
+      }
+    ],
+    "Currency": [
+      {
+        "Code": "EUR",
+        "Name": "Euro",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "MinorUnits": 2,
+        "Symbol": "€"
+      },
+      {
+        "Code": "USD",
+        "Name": "US Dollar",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "MinorUnits": 2,
+        "Symbol": "$"
+      },
+      {
+        "Code": "GBP",
+        "Name": "Pound Sterling",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "MinorUnits": 2,
+        "Symbol": "£"
+      },
+      {
+        "Code": "CHF",
+        "Name": "Swiss Franc",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "MinorUnits": 2,
+        "Symbol": "CHF"
+      },
+      {
+        "Code": "CAD",
+        "Name": "Canadian Dollar",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "MinorUnits": 2,
+        "Symbol": "C$"
+      },
+      {
+        "Code": "JPY",
+        "Name": "Yen",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "MinorUnits": 0,
+        "Symbol": "¥"
+      },
+      {
+        "Code": "SEK",
+        "Name": "Swedish Krona",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "MinorUnits": 2,
+        "Symbol": "kr"
+      },
+      {
+        "Code": "DKK",
+        "Name": "Danish Krone",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "MinorUnits": 2,
+        "Symbol": "kr"
+      },
+      {
+        "Code": "NOK",
+        "Name": "Norwegian Krone",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "MinorUnits": 2,
+        "Symbol": "kr"
+      },
+      {
+        "Code": "PLN",
+        "Name": "Zloty",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "MinorUnits": 2,
+        "Symbol": "zł"
+      },
+      {
+        "Code": "CZK",
+        "Name": "Czech Koruna",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "MinorUnits": 2,
+        "Symbol": "Kč"
+      },
+      {
+        "Code": "HUF",
+        "Name": "Forint",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "MinorUnits": 2,
+        "Symbol": "Ft"
+      }
+    ],
+    "SalesChannel": [
+      {
+        "Code": "DIRECT",
+        "Name": "Direct sales",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "WHOLESALE",
+        "Name": "Wholesale",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "TENDER",
+        "Name": "Hospital tender",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "ECOMMERCE",
+        "Name": "E-commerce",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      }
+    ],
+    "Specialty": [
+      {
+        "Code": "GENERAL_PRACTICE",
+        "Name": "General practice",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "CARDIOLOGY",
+        "Name": "Cardiology",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "ONCOLOGY",
+        "Name": "Oncology",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "ENDOCRINOLOGY",
+        "Name": "Endocrinology",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "PEDIATRICS",
+        "Name": "Pediatrics",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "PNEUMOLOGY",
+        "Name": "Pulmonology",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "RHEUMATOLOGY",
+        "Name": "Rheumatology",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "NEUROLOGY",
+        "Name": "Neurology",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "INFECTIOUS_DISEASES",
+        "Name": "Infectious diseases",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "HOSPITAL_PHARMACY",
+        "Name": "Hospital pharmacy",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "COMMUNITY_PHARMACY",
+        "Name": "Community pharmacy",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "INTERNAL_MEDICINE",
+        "Name": "Internal medicine",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      }
+    ],
+    "HcoType": [
+      {
+        "Code": "HOSPITAL",
+        "Name": "Hospital",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "PHARMACY",
+        "Name": "Pharmacy",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "WHOLESALER",
+        "Name": "Wholesaler",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "CLINIC",
+        "Name": "Clinic",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "HOSPITAL_GROUP",
+        "Name": "Hospital group",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      }
+    ],
+    "ProductClassification": [
+      {
+        "Code": "A",
+        "Name": "Alimentary tract and metabolism",
+        "Description": "Anatomical main group of the drugs acting on the digestive tract and on metabolism (ATC level 1).",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "A02",
+        "Name": "Drugs for acid related disorders",
+        "Description": "Therapeutic subgroup of the drugs that treat disorders caused by gastric acid, such as ulcers and reflux.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "A"
+      },
+      {
+        "Code": "A02B",
+        "Name": "Drugs for peptic ulcer and gastro-oesophageal reflux disease (GORD)",
+        "Description": "Pharmacological subgroup of the drugs that heal peptic ulcers and relieve gastro-oesophageal reflux disease.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "A02"
+      },
+      {
+        "Code": "A02BC",
+        "Name": "Proton pump inhibitors",
+        "Description": "Chemical subgroup of the proton pump inhibitors, which block gastric acid secretion in the stomach lining.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "A02B"
+      },
+      {
+        "Code": "A02BC01",
+        "Name": "omeprazole",
+        "Description": "Omeprazole, the first proton pump inhibitor, used for reflux disease, peptic ulcers and Helicobacter pylori eradication.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "A02BC"
+      },
+      {
+        "Code": "A02BC05",
+        "Name": "esomeprazole",
+        "Description": "Esomeprazole, the S-enantiomer of omeprazole, used for reflux disease and peptic ulcers.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "A02BC"
+      },
+      {
+        "Code": "A10",
+        "Name": "Drugs used in diabetes",
+        "Description": "Therapeutic subgroup of the drugs used to treat diabetes mellitus, insulins and oral agents.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "A"
+      },
+      {
+        "Code": "A10B",
+        "Name": "Blood glucose lowering drugs, excl. insulins",
+        "Description": "Pharmacological subgroup of the blood glucose lowering drugs other than insulins, mostly taken orally.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "A10"
+      },
+      {
+        "Code": "A10BA",
+        "Name": "Biguanides",
+        "Description": "Chemical subgroup of the biguanides, which lower the production of glucose by the liver.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "A10B"
+      },
+      {
+        "Code": "A10BA02",
+        "Name": "metformin",
+        "Description": "Metformin, the first-line oral treatment of type 2 diabetes.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "A10BA"
+      },
+      {
+        "Code": "C",
+        "Name": "Cardiovascular system",
+        "Description": "Anatomical main group of the drugs acting on the heart and the blood vessels (ATC level 1).",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "C09",
+        "Name": "Agents acting on the renin-angiotensin system",
+        "Description": "Therapeutic subgroup of the drugs that act on the renin-angiotensin system to lower blood pressure.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "C"
+      },
+      {
+        "Code": "C09A",
+        "Name": "ACE inhibitors, plain",
+        "Description": "Pharmacological subgroup of the angiotensin-converting enzyme (ACE) inhibitors given alone, not in combination.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "C09"
+      },
+      {
+        "Code": "C09AA",
+        "Name": "ACE inhibitors, plain",
+        "Description": "Chemical subgroup of the single-substance ACE inhibitors (the WHO repeats the level-3 name at this level).",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "C09A"
+      },
+      {
+        "Code": "C09AA03",
+        "Name": "lisinopril",
+        "Description": "Lisinopril, an ACE inhibitor used for hypertension and heart failure.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "C09AA"
+      },
+      {
+        "Code": "C09AA05",
+        "Name": "ramipril",
+        "Description": "Ramipril, an ACE inhibitor used for hypertension, heart failure and cardiovascular prevention.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "C09AA"
+      },
+      {
+        "Code": "C10",
+        "Name": "Lipid modifying agents",
+        "Description": "Therapeutic subgroup of the drugs that modify the levels of lipids in the blood.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "C"
+      },
+      {
+        "Code": "C10A",
+        "Name": "Lipid modifying agents, plain",
+        "Description": "Pharmacological subgroup of the lipid modifying agents given alone, not in combination.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "C10"
+      },
+      {
+        "Code": "C10AA",
+        "Name": "HMG CoA reductase inhibitors",
+        "Description": "Chemical subgroup of the statins, HMG CoA reductase inhibitors that lower LDL cholesterol.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "C10A"
+      },
+      {
+        "Code": "C10AA01",
+        "Name": "simvastatin",
+        "Description": "Simvastatin, a statin used to lower LDL cholesterol and prevent cardiovascular events.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "C10AA"
+      },
+      {
+        "Code": "C10AA05",
+        "Name": "atorvastatin",
+        "Description": "Atorvastatin, a statin used to lower LDL cholesterol and prevent cardiovascular events.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "C10AA"
+      },
+      {
+        "Code": "J",
+        "Name": "Antiinfectives for systemic use",
+        "Description": "Anatomical main group of the anti-infective drugs used systemically (ATC level 1).",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "J01",
+        "Name": "Antibacterials for systemic use",
+        "Description": "Therapeutic subgroup of the antibacterial drugs for systemic use.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "J"
+      },
+      {
+        "Code": "J01C",
+        "Name": "Beta-lactam antibacterials, penicillins",
+        "Description": "Pharmacological subgroup of the penicillins, the first beta-lactam antibacterials.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "J01"
+      },
+      {
+        "Code": "J01CA",
+        "Name": "Penicillins with extended spectrum",
+        "Description": "Chemical subgroup of the extended-spectrum penicillins, also active against several Gram-negative bacteria.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "J01C"
+      },
+      {
+        "Code": "J01CA04",
+        "Name": "amoxicillin",
+        "Description": "Amoxicillin, an extended-spectrum penicillin used for respiratory, ear and urinary infections.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "J01CA"
+      },
+      {
+        "Code": "M",
+        "Name": "Musculo-skeletal system",
+        "Description": "Anatomical main group of the drugs acting on muscles, joints and bones (ATC level 1).",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "M01",
+        "Name": "Antiinflammatory and antirheumatic products",
+        "Description": "Therapeutic subgroup of the anti-inflammatory and antirheumatic products.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "M"
+      },
+      {
+        "Code": "M01A",
+        "Name": "Antiinflammatory and antirheumatic products, non-steroids",
+        "Description": "Pharmacological subgroup of the non-steroidal anti-inflammatory and antirheumatic products (NSAIDs).",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "M01"
+      },
+      {
+        "Code": "M01AE",
+        "Name": "Propionic acid derivatives",
+        "Description": "Chemical subgroup of the propionic acid derivatives, a family of NSAIDs.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "M01A"
+      },
+      {
+        "Code": "M01AE01",
+        "Name": "ibuprofen",
+        "Description": "Ibuprofen, an NSAID used for pain, fever and inflammation.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "M01AE"
+      },
+      {
+        "Code": "N",
+        "Name": "Nervous system",
+        "Description": "Anatomical main group of the drugs acting on the nervous system (ATC level 1).",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "N02",
+        "Name": "Analgesics",
+        "Description": "Therapeutic subgroup of the analgesics, the drugs that relieve pain.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "N"
+      },
+      {
+        "Code": "N02B",
+        "Name": "Other analgesics and antipyretics",
+        "Description": "Pharmacological subgroup of the analgesics and antipyretics other than opioids.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "N02"
+      },
+      {
+        "Code": "N02BE",
+        "Name": "Anilides",
+        "Description": "Chemical subgroup of the anilides, analgesics and antipyretics such as paracetamol.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "N02B"
+      },
+      {
+        "Code": "N02BE01",
+        "Name": "paracetamol",
+        "Description": "Paracetamol (acetaminophen in the US), an analgesic and antipyretic for mild to moderate pain and fever.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "N02BE"
+      },
+      {
+        "Code": "R",
+        "Name": "Respiratory system",
+        "Description": "Anatomical main group of the drugs acting on the respiratory system (ATC level 1).",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "R03",
+        "Name": "Drugs for obstructive airway diseases",
+        "Description": "Therapeutic subgroup of the drugs for obstructive airway diseases such as asthma and COPD.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "R"
+      },
+      {
+        "Code": "R03A",
+        "Name": "Adrenergics, inhalants",
+        "Description": "Pharmacological subgroup of the inhaled adrenergic drugs that dilate the bronchi.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "R03"
+      },
+      {
+        "Code": "R03AC",
+        "Name": "Selective beta-2-adrenoreceptor agonists",
+        "Description": "Chemical subgroup of the inhaled selective beta-2-adrenoreceptor agonists.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "R03A"
+      },
+      {
+        "Code": "R03AC02",
+        "Name": "salbutamol",
+        "Description": "Salbutamol (albuterol in the US), a short-acting beta-2 agonist that relieves bronchospasm.",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "FID_Parent": "R03AC"
+      },
+      {
+        "Code": "N02BX",
+        "Name": "Other analgesics, new subgroup (proposed)",
+        "Description": "Proposed by the steward; waiting for the data owner's approval.",
+        "ValidFrom": "2020-01-01",
+        "Status": "PROPOSED",
+        "FID_Parent": "N02B"
+      }
+    ],
+    "DosageForm": [
+      {
+        "Code": "TABLET",
+        "Name": "Tablet",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "FILM_COATED_TABLET",
+        "Name": "Film-coated tablet",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "EFFERVESCENT_TABLET",
+        "Name": "Effervescent tablet",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "CAPSULE_HARD",
+        "Name": "Capsule, hard",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "CAPSULE_SOFT",
+        "Name": "Capsule, soft",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "ORAL_SUSPENSION",
+        "Name": "Oral suspension",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "ORAL_SOLUTION",
+        "Name": "Oral solution",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "SOLUTION_FOR_INJECTION",
+        "Name": "Solution for injection",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "INHALATION_POWDER",
+        "Name": "Inhalation powder",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "CREAM",
+        "Name": "Cream",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      }
+    ],
+    "RouteOfAdministration": [
+      {
+        "Code": "ORAL",
+        "Name": "Oral",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "INTRAVENOUS",
+        "Name": "Intravenous",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "SUBCUTANEOUS",
+        "Name": "Subcutaneous",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "INTRAMUSCULAR",
+        "Name": "Intramuscular",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "INHALATION",
+        "Name": "Inhalation",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "Code": "CUTANEOUS",
+        "Name": "Cutaneous",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      }
+    ],
+    "UnitOfMeasure": [
+      {
+        "Code": "MG",
+        "Name": "Milligram",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Symbol": "mg"
+      },
+      {
+        "Code": "G",
+        "Name": "Gram",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Symbol": "g"
+      },
+      {
+        "Code": "MCG",
+        "Name": "Microgram",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Symbol": "µg"
+      },
+      {
+        "Code": "ML",
+        "Name": "Millilitre",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Symbol": "ml"
+      },
+      {
+        "Code": "MG_ML",
+        "Name": "Milligram per millilitre",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Symbol": "mg/ml"
+      },
+      {
+        "Code": "IU",
+        "Name": "International unit",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Symbol": "IU",
+        "ValidTo": "2027-01-28"
+      },
+      {
+        "Code": "TABLET",
+        "Name": "Tablet",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Symbol": "tablet"
+      },
+      {
+        "Code": "CAPSULE",
+        "Name": "Capsule",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE",
+        "Symbol": "capsule"
+      }
+    ],
+    "CountryTranslation": [
+      {
+        "FID_Country": "AT",
+        "FID_Language": "fr",
+        "Label": "Autriche"
+      },
+      {
+        "FID_Country": "AT",
+        "FID_Language": "de",
+        "Label": "Österreich"
+      },
+      {
+        "FID_Country": "AT",
+        "FID_Language": "es",
+        "Label": "Austria"
+      },
+      {
+        "FID_Country": "AT",
+        "FID_Language": "it",
+        "Label": "Austria"
+      },
+      {
+        "FID_Country": "BE",
+        "FID_Language": "fr",
+        "Label": "Belgique"
+      },
+      {
+        "FID_Country": "BE",
+        "FID_Language": "de",
+        "Label": "Belgien"
+      },
+      {
+        "FID_Country": "BE",
+        "FID_Language": "es",
+        "Label": "Bélgica"
+      },
+      {
+        "FID_Country": "BE",
+        "FID_Language": "it",
+        "Label": "Belgio"
+      },
+      {
+        "FID_Country": "BG",
+        "FID_Language": "fr",
+        "Label": "Bulgarie"
+      },
+      {
+        "FID_Country": "BG",
+        "FID_Language": "de",
+        "Label": "Bulgarien"
+      },
+      {
+        "FID_Country": "BG",
+        "FID_Language": "es",
+        "Label": "Bulgaria"
+      },
+      {
+        "FID_Country": "BG",
+        "FID_Language": "it",
+        "Label": "Bulgaria"
+      },
+      {
+        "FID_Country": "CA",
+        "FID_Language": "fr",
+        "Label": "Canada"
+      },
+      {
+        "FID_Country": "CA",
+        "FID_Language": "de",
+        "Label": "Kanada"
+      },
+      {
+        "FID_Country": "CA",
+        "FID_Language": "es",
+        "Label": "Canadá"
+      },
+      {
+        "FID_Country": "CA",
+        "FID_Language": "it",
+        "Label": "Canada"
+      },
+      {
+        "FID_Country": "CH",
+        "FID_Language": "fr",
+        "Label": "Suisse"
+      },
+      {
+        "FID_Country": "CH",
+        "FID_Language": "de",
+        "Label": "Schweiz"
+      },
+      {
+        "FID_Country": "CH",
+        "FID_Language": "es",
+        "Label": "Suiza"
+      },
+      {
+        "FID_Country": "CH",
+        "FID_Language": "it",
+        "Label": "Svizzera"
+      },
+      {
+        "FID_Country": "CZ",
+        "FID_Language": "fr",
+        "Label": "Tchéquie"
+      },
+      {
+        "FID_Country": "CZ",
+        "FID_Language": "de",
+        "Label": "Tschechien"
+      },
+      {
+        "FID_Country": "CZ",
+        "FID_Language": "es",
+        "Label": "Chequia"
+      },
+      {
+        "FID_Country": "CZ",
+        "FID_Language": "it",
+        "Label": "Cechia"
+      },
+      {
+        "FID_Country": "DE",
+        "FID_Language": "fr",
+        "Label": "Allemagne"
+      },
+      {
+        "FID_Country": "DE",
+        "FID_Language": "de",
+        "Label": "Deutschland"
+      },
+      {
+        "FID_Country": "DE",
+        "FID_Language": "es",
+        "Label": "Alemania"
+      },
+      {
+        "FID_Country": "DE",
+        "FID_Language": "it",
+        "Label": "Germania"
+      },
+      {
+        "FID_Country": "DK",
+        "FID_Language": "fr",
+        "Label": "Danemark"
+      },
+      {
+        "FID_Country": "DK",
+        "FID_Language": "de",
+        "Label": "Dänemark"
+      },
+      {
+        "FID_Country": "DK",
+        "FID_Language": "es",
+        "Label": "Dinamarca"
+      },
+      {
+        "FID_Country": "DK",
+        "FID_Language": "it",
+        "Label": "Danimarca"
+      },
+      {
+        "FID_Country": "ES",
+        "FID_Language": "fr",
+        "Label": "Espagne"
+      },
+      {
+        "FID_Country": "ES",
+        "FID_Language": "de",
+        "Label": "Spanien"
+      },
+      {
+        "FID_Country": "ES",
+        "FID_Language": "es",
+        "Label": "España"
+      },
+      {
+        "FID_Country": "ES",
+        "FID_Language": "it",
+        "Label": "Spagna"
+      },
+      {
+        "FID_Country": "FI",
+        "FID_Language": "fr",
+        "Label": "Finlande"
+      },
+      {
+        "FID_Country": "FI",
+        "FID_Language": "de",
+        "Label": "Finnland"
+      },
+      {
+        "FID_Country": "FI",
+        "FID_Language": "es",
+        "Label": "Finlandia"
+      },
+      {
+        "FID_Country": "FI",
+        "FID_Language": "it",
+        "Label": "Finlandia"
+      },
+      {
+        "FID_Country": "FR",
+        "FID_Language": "fr",
+        "Label": "France"
+      },
+      {
+        "FID_Country": "FR",
+        "FID_Language": "de",
+        "Label": "Frankreich"
+      },
+      {
+        "FID_Country": "FR",
+        "FID_Language": "es",
+        "Label": "Francia"
+      },
+      {
+        "FID_Country": "FR",
+        "FID_Language": "it",
+        "Label": "Francia"
+      },
+      {
+        "FID_Country": "GB",
+        "FID_Language": "fr",
+        "Label": "Royaume-Uni"
+      },
+      {
+        "FID_Country": "GB",
+        "FID_Language": "de",
+        "Label": "Vereinigtes Königreich"
+      },
+      {
+        "FID_Country": "GB",
+        "FID_Language": "es",
+        "Label": "Reino Unido"
+      },
+      {
+        "FID_Country": "GB",
+        "FID_Language": "it",
+        "Label": "Regno Unito"
+      },
+      {
+        "FID_Country": "GR",
+        "FID_Language": "fr",
+        "Label": "Grèce"
+      },
+      {
+        "FID_Country": "GR",
+        "FID_Language": "de",
+        "Label": "Griechenland"
+      },
+      {
+        "FID_Country": "GR",
+        "FID_Language": "es",
+        "Label": "Grecia"
+      },
+      {
+        "FID_Country": "GR",
+        "FID_Language": "it",
+        "Label": "Grecia"
+      },
+      {
+        "FID_Country": "HU",
+        "FID_Language": "fr",
+        "Label": "Hongrie"
+      },
+      {
+        "FID_Country": "HU",
+        "FID_Language": "de",
+        "Label": "Ungarn"
+      },
+      {
+        "FID_Country": "HU",
+        "FID_Language": "es",
+        "Label": "Hungría"
+      },
+      {
+        "FID_Country": "HU",
+        "FID_Language": "it",
+        "Label": "Ungheria"
+      },
+      {
+        "FID_Country": "IE",
+        "FID_Language": "fr",
+        "Label": "Irlande"
+      },
+      {
+        "FID_Country": "IE",
+        "FID_Language": "de",
+        "Label": "Irland"
+      },
+      {
+        "FID_Country": "IE",
+        "FID_Language": "es",
+        "Label": "Irlanda"
+      },
+      {
+        "FID_Country": "IE",
+        "FID_Language": "it",
+        "Label": "Irlanda"
+      },
+      {
+        "FID_Country": "IT",
+        "FID_Language": "fr",
+        "Label": "Italie"
+      },
+      {
+        "FID_Country": "IT",
+        "FID_Language": "de",
+        "Label": "Italien"
+      },
+      {
+        "FID_Country": "IT",
+        "FID_Language": "es",
+        "Label": "Italia"
+      },
+      {
+        "FID_Country": "IT",
+        "FID_Language": "it",
+        "Label": "Italia"
+      },
+      {
+        "FID_Country": "JP",
+        "FID_Language": "fr",
+        "Label": "Japon"
+      },
+      {
+        "FID_Country": "JP",
+        "FID_Language": "de",
+        "Label": "Japan"
+      },
+      {
+        "FID_Country": "JP",
+        "FID_Language": "es",
+        "Label": "Japón"
+      },
+      {
+        "FID_Country": "JP",
+        "FID_Language": "it",
+        "Label": "Giappone"
+      },
+      {
+        "FID_Country": "LU",
+        "FID_Language": "fr",
+        "Label": "Luxembourg"
+      },
+      {
+        "FID_Country": "LU",
+        "FID_Language": "de",
+        "Label": "Luxemburg"
+      },
+      {
+        "FID_Country": "LU",
+        "FID_Language": "es",
+        "Label": "Luxemburgo"
+      },
+      {
+        "FID_Country": "LU",
+        "FID_Language": "it",
+        "Label": "Lussemburgo"
+      },
+      {
+        "FID_Country": "NL",
+        "FID_Language": "fr",
+        "Label": "Pays-Bas"
+      },
+      {
+        "FID_Country": "NL",
+        "FID_Language": "de",
+        "Label": "Niederlande"
+      },
+      {
+        "FID_Country": "NL",
+        "FID_Language": "es",
+        "Label": "Países Bajos"
+      },
+      {
+        "FID_Country": "NL",
+        "FID_Language": "it",
+        "Label": "Paesi Bassi"
+      },
+      {
+        "FID_Country": "NO",
+        "FID_Language": "fr",
+        "Label": "Norvège"
+      },
+      {
+        "FID_Country": "NO",
+        "FID_Language": "de",
+        "Label": "Norwegen"
+      },
+      {
+        "FID_Country": "NO",
+        "FID_Language": "es",
+        "Label": "Noruega"
+      },
+      {
+        "FID_Country": "NO",
+        "FID_Language": "it",
+        "Label": "Norvegia"
+      },
+      {
+        "FID_Country": "PL",
+        "FID_Language": "fr",
+        "Label": "Pologne"
+      },
+      {
+        "FID_Country": "PL",
+        "FID_Language": "de",
+        "Label": "Polen"
+      },
+      {
+        "FID_Country": "PL",
+        "FID_Language": "es",
+        "Label": "Polonia"
+      },
+      {
+        "FID_Country": "PL",
+        "FID_Language": "it",
+        "Label": "Polonia"
+      },
+      {
+        "FID_Country": "PT",
+        "FID_Language": "fr",
+        "Label": "Portugal"
+      },
+      {
+        "FID_Country": "PT",
+        "FID_Language": "de",
+        "Label": "Portugal"
+      },
+      {
+        "FID_Country": "PT",
+        "FID_Language": "es",
+        "Label": "Portugal"
+      },
+      {
+        "FID_Country": "PT",
+        "FID_Language": "it",
+        "Label": "Portogallo"
+      },
+      {
+        "FID_Country": "RO",
+        "FID_Language": "fr",
+        "Label": "Roumanie"
+      },
+      {
+        "FID_Country": "RO",
+        "FID_Language": "de",
+        "Label": "Rumänien"
+      },
+      {
+        "FID_Country": "RO",
+        "FID_Language": "es",
+        "Label": "Rumanía"
+      },
+      {
+        "FID_Country": "RO",
+        "FID_Language": "it",
+        "Label": "Romania"
+      },
+      {
+        "FID_Country": "SE",
+        "FID_Language": "fr",
+        "Label": "Suède"
+      },
+      {
+        "FID_Country": "SE",
+        "FID_Language": "de",
+        "Label": "Schweden"
+      },
+      {
+        "FID_Country": "SE",
+        "FID_Language": "es",
+        "Label": "Suecia"
+      },
+      {
+        "FID_Country": "SE",
+        "FID_Language": "it",
+        "Label": "Svezia"
+      },
+      {
+        "FID_Country": "SI",
+        "FID_Language": "fr",
+        "Label": "Slovénie"
+      },
+      {
+        "FID_Country": "SI",
+        "FID_Language": "de",
+        "Label": "Slowenien"
+      },
+      {
+        "FID_Country": "SI",
+        "FID_Language": "es",
+        "Label": "Eslovenia"
+      },
+      {
+        "FID_Country": "SI",
+        "FID_Language": "it",
+        "Label": "Slovenia"
+      },
+      {
+        "FID_Country": "SK",
+        "FID_Language": "fr",
+        "Label": "Slovaquie"
+      },
+      {
+        "FID_Country": "SK",
+        "FID_Language": "de",
+        "Label": "Slowakei"
+      },
+      {
+        "FID_Country": "SK",
+        "FID_Language": "es",
+        "Label": "Eslovaquia"
+      },
+      {
+        "FID_Country": "SK",
+        "FID_Language": "it",
+        "Label": "Slovacchia"
+      },
+      {
+        "FID_Country": "US",
+        "FID_Language": "fr",
+        "Label": "États-Unis"
+      },
+      {
+        "FID_Country": "US",
+        "FID_Language": "de",
+        "Label": "Vereinigte Staaten"
+      },
+      {
+        "FID_Country": "US",
+        "FID_Language": "es",
+        "Label": "Estados Unidos"
+      },
+      {
+        "FID_Country": "US",
+        "FID_Language": "it",
+        "Label": "Stati Uniti"
+      },
+      {
+        "FID_Country": "AU",
+        "FID_Language": "fr",
+        "Label": "Australie"
+      },
+      {
+        "FID_Country": "AU",
+        "FID_Language": "de",
+        "Label": "Australien"
+      },
+      {
+        "FID_Country": "AU",
+        "FID_Language": "es",
+        "Label": "Australia"
+      },
+      {
+        "FID_Country": "AU",
+        "FID_Language": "it",
+        "Label": "Australia"
+      },
+      {
+        "FID_Country": "BR",
+        "FID_Language": "fr",
+        "Label": "Brésil"
+      },
+      {
+        "FID_Country": "BR",
+        "FID_Language": "de",
+        "Label": "Brasilien"
+      },
+      {
+        "FID_Country": "BR",
+        "FID_Language": "es",
+        "Label": "Brasil"
+      },
+      {
+        "FID_Country": "BR",
+        "FID_Language": "it",
+        "Label": "Brasile"
+      },
+      {
+        "FID_Country": "CN",
+        "FID_Language": "fr",
+        "Label": "Chine"
+      },
+      {
+        "FID_Country": "CN",
+        "FID_Language": "de",
+        "Label": "China"
+      },
+      {
+        "FID_Country": "CN",
+        "FID_Language": "es",
+        "Label": "China"
+      },
+      {
+        "FID_Country": "CN",
+        "FID_Language": "it",
+        "Label": "Cina"
+      },
+      {
+        "FID_Country": "IN",
+        "FID_Language": "fr",
+        "Label": "Inde"
+      },
+      {
+        "FID_Country": "IN",
+        "FID_Language": "de",
+        "Label": "Indien"
+      },
+      {
+        "FID_Country": "IN",
+        "FID_Language": "es",
+        "Label": "India"
+      },
+      {
+        "FID_Country": "IN",
+        "FID_Language": "it",
+        "Label": "India"
+      }
+    ],
+    "ProductClassificationTranslation": [
+      {
+        "FID_ProductClassification": "A",
+        "FID_Language": "fr",
+        "Label": "Voies digestives et métabolisme"
+      },
+      {
+        "FID_ProductClassification": "A",
+        "FID_Language": "de",
+        "Label": "Alimentäres System und Stoffwechsel"
+      },
+      {
+        "FID_ProductClassification": "A",
+        "FID_Language": "es",
+        "Label": "Tracto alimentario y metabolismo"
+      },
+      {
+        "FID_ProductClassification": "A",
+        "FID_Language": "it",
+        "Label": "Apparato gastrointestinale e metabolismo"
+      },
+      {
+        "FID_ProductClassification": "A02",
+        "FID_Language": "fr",
+        "Label": "Médicaments pour les troubles de l'acidité"
+      },
+      {
+        "FID_ProductClassification": "A02",
+        "FID_Language": "de",
+        "Label": "Mittel bei säurebedingten Erkrankungen"
+      },
+      {
+        "FID_ProductClassification": "A02",
+        "FID_Language": "es",
+        "Label": "Agentes para alteraciones causadas por ácidos"
+      },
+      {
+        "FID_ProductClassification": "A02",
+        "FID_Language": "it",
+        "Label": "Farmaci per i disturbi correlati all'acidità"
+      },
+      {
+        "FID_ProductClassification": "A02B",
+        "FID_Language": "fr",
+        "Label": "Médicaments de l'ulcère et du reflux"
+      },
+      {
+        "FID_ProductClassification": "A02B",
+        "FID_Language": "de",
+        "Label": "Mittel bei Ulkus und Reflux"
+      },
+      {
+        "FID_ProductClassification": "A02B",
+        "FID_Language": "es",
+        "Label": "Agentes para la úlcera péptica y el reflujo"
+      },
+      {
+        "FID_ProductClassification": "A02B",
+        "FID_Language": "it",
+        "Label": "Farmaci per ulcera peptica e reflusso"
+      },
+      {
+        "FID_ProductClassification": "A02BC",
+        "FID_Language": "fr",
+        "Label": "Inhibiteurs de la pompe à protons"
+      },
+      {
+        "FID_ProductClassification": "A02BC",
+        "FID_Language": "de",
+        "Label": "Protonenpumpenhemmer"
+      },
+      {
+        "FID_ProductClassification": "A02BC",
+        "FID_Language": "es",
+        "Label": "Inhibidores de la bomba de protones"
+      },
+      {
+        "FID_ProductClassification": "A02BC",
+        "FID_Language": "it",
+        "Label": "Inibitori della pompa protonica"
+      },
+      {
+        "FID_ProductClassification": "A02BC01",
+        "FID_Language": "fr",
+        "Label": "oméprazole"
+      },
+      {
+        "FID_ProductClassification": "A02BC01",
+        "FID_Language": "de",
+        "Label": "Omeprazol"
+      },
+      {
+        "FID_ProductClassification": "A02BC01",
+        "FID_Language": "es",
+        "Label": "omeprazol"
+      },
+      {
+        "FID_ProductClassification": "A02BC01",
+        "FID_Language": "it",
+        "Label": "omeprazolo"
+      },
+      {
+        "FID_ProductClassification": "A02BC05",
+        "FID_Language": "fr",
+        "Label": "ésoméprazole"
+      },
+      {
+        "FID_ProductClassification": "A02BC05",
+        "FID_Language": "de",
+        "Label": "Esomeprazol"
+      },
+      {
+        "FID_ProductClassification": "A02BC05",
+        "FID_Language": "es",
+        "Label": "esomeprazol"
+      },
+      {
+        "FID_ProductClassification": "A02BC05",
+        "FID_Language": "it",
+        "Label": "esomeprazolo"
+      },
+      {
+        "FID_ProductClassification": "A10",
+        "FID_Language": "fr",
+        "Label": "Médicaments du diabète"
+      },
+      {
+        "FID_ProductClassification": "A10",
+        "FID_Language": "de",
+        "Label": "Antidiabetika"
+      },
+      {
+        "FID_ProductClassification": "A10",
+        "FID_Language": "es",
+        "Label": "Fármacos usados en diabetes"
+      },
+      {
+        "FID_ProductClassification": "A10",
+        "FID_Language": "it",
+        "Label": "Farmaci usati nel diabete"
+      },
+      {
+        "FID_ProductClassification": "A10B",
+        "FID_Language": "fr",
+        "Label": "Hypoglycémiants, insulines exclues"
+      },
+      {
+        "FID_ProductClassification": "A10B",
+        "FID_Language": "de",
+        "Label": "Antidiabetika, exkl. Insuline"
+      },
+      {
+        "FID_ProductClassification": "A10B",
+        "FID_Language": "es",
+        "Label": "Hipoglucemiantes, excl. insulinas"
+      },
+      {
+        "FID_ProductClassification": "A10B",
+        "FID_Language": "it",
+        "Label": "Ipoglicemizzanti, escluse le insuline"
+      },
+      {
+        "FID_ProductClassification": "A10BA",
+        "FID_Language": "fr",
+        "Label": "Biguanides"
+      },
+      {
+        "FID_ProductClassification": "A10BA",
+        "FID_Language": "de",
+        "Label": "Biguanide"
+      },
+      {
+        "FID_ProductClassification": "A10BA",
+        "FID_Language": "es",
+        "Label": "Biguanidas"
+      },
+      {
+        "FID_ProductClassification": "A10BA",
+        "FID_Language": "it",
+        "Label": "Biguanidi"
+      },
+      {
+        "FID_ProductClassification": "A10BA02",
+        "FID_Language": "fr",
+        "Label": "metformine"
+      },
+      {
+        "FID_ProductClassification": "A10BA02",
+        "FID_Language": "de",
+        "Label": "Metformin"
+      },
+      {
+        "FID_ProductClassification": "A10BA02",
+        "FID_Language": "es",
+        "Label": "metformina"
+      },
+      {
+        "FID_ProductClassification": "A10BA02",
+        "FID_Language": "it",
+        "Label": "metformina"
+      },
+      {
+        "FID_ProductClassification": "C",
+        "FID_Language": "fr",
+        "Label": "Système cardiovasculaire"
+      },
+      {
+        "FID_ProductClassification": "C",
+        "FID_Language": "de",
+        "Label": "Kardiovaskuläres System"
+      },
+      {
+        "FID_ProductClassification": "C",
+        "FID_Language": "es",
+        "Label": "Sistema cardiovascular"
+      },
+      {
+        "FID_ProductClassification": "C",
+        "FID_Language": "it",
+        "Label": "Sistema cardiovascolare"
+      },
+      {
+        "FID_ProductClassification": "C09",
+        "FID_Language": "fr",
+        "Label": "Médicaments agissant sur le système rénine-angiotensine"
+      },
+      {
+        "FID_ProductClassification": "C09",
+        "FID_Language": "de",
+        "Label": "Mittel mit Wirkung auf das Renin-Angiotensin-System"
+      },
+      {
+        "FID_ProductClassification": "C09",
+        "FID_Language": "es",
+        "Label": "Agentes que actúan sobre el sistema renina-angiotensina"
+      },
+      {
+        "FID_ProductClassification": "C09",
+        "FID_Language": "it",
+        "Label": "Sostanze ad azione sul sistema renina-angiotensina"
+      },
+      {
+        "FID_ProductClassification": "C09A",
+        "FID_Language": "fr",
+        "Label": "Inhibiteurs de l'enzyme de conversion"
+      },
+      {
+        "FID_ProductClassification": "C09A",
+        "FID_Language": "de",
+        "Label": "ACE-Hemmer, rein"
+      },
+      {
+        "FID_ProductClassification": "C09A",
+        "FID_Language": "es",
+        "Label": "Inhibidores de la ECA, monofármacos"
+      },
+      {
+        "FID_ProductClassification": "C09A",
+        "FID_Language": "it",
+        "Label": "ACE inibitori non associati"
+      },
+      {
+        "FID_ProductClassification": "C09AA",
+        "FID_Language": "fr",
+        "Label": "Inhibiteurs de l'enzyme de conversion non associés"
+      },
+      {
+        "FID_ProductClassification": "C09AA",
+        "FID_Language": "de",
+        "Label": "ACE-Hemmer, rein"
+      },
+      {
+        "FID_ProductClassification": "C09AA",
+        "FID_Language": "es",
+        "Label": "Inhibidores de la ECA, monofármacos"
+      },
+      {
+        "FID_ProductClassification": "C09AA",
+        "FID_Language": "it",
+        "Label": "ACE inibitori non associati"
+      },
+      {
+        "FID_ProductClassification": "C09AA03",
+        "FID_Language": "fr",
+        "Label": "lisinopril"
+      },
+      {
+        "FID_ProductClassification": "C09AA03",
+        "FID_Language": "de",
+        "Label": "Lisinopril"
+      },
+      {
+        "FID_ProductClassification": "C09AA03",
+        "FID_Language": "es",
+        "Label": "lisinopril"
+      },
+      {
+        "FID_ProductClassification": "C09AA03",
+        "FID_Language": "it",
+        "Label": "lisinopril"
+      },
+      {
+        "FID_ProductClassification": "C09AA05",
+        "FID_Language": "fr",
+        "Label": "ramipril"
+      },
+      {
+        "FID_ProductClassification": "C09AA05",
+        "FID_Language": "de",
+        "Label": "Ramipril"
+      },
+      {
+        "FID_ProductClassification": "C09AA05",
+        "FID_Language": "es",
+        "Label": "ramipril"
+      },
+      {
+        "FID_ProductClassification": "C09AA05",
+        "FID_Language": "it",
+        "Label": "ramipril"
+      },
+      {
+        "FID_ProductClassification": "C10",
+        "FID_Language": "fr",
+        "Label": "Hypolipémiants"
+      },
+      {
+        "FID_ProductClassification": "C10",
+        "FID_Language": "de",
+        "Label": "Mittel, die den Lipidstoffwechsel beeinflussen"
+      },
+      {
+        "FID_ProductClassification": "C10",
+        "FID_Language": "es",
+        "Label": "Agentes modificadores de los lípidos"
+      },
+      {
+        "FID_ProductClassification": "C10",
+        "FID_Language": "it",
+        "Label": "Sostanze modificatrici dei lipidi"
+      },
+      {
+        "FID_ProductClassification": "C10A",
+        "FID_Language": "fr",
+        "Label": "Hypolipémiants seuls"
+      },
+      {
+        "FID_ProductClassification": "C10A",
+        "FID_Language": "de",
+        "Label": "Lipidsenkende Mittel, rein"
+      },
+      {
+        "FID_ProductClassification": "C10A",
+        "FID_Language": "es",
+        "Label": "Agentes modificadores de los lípidos, monofármacos"
+      },
+      {
+        "FID_ProductClassification": "C10A",
+        "FID_Language": "it",
+        "Label": "Sostanze modificatrici dei lipidi, non associate"
+      },
+      {
+        "FID_ProductClassification": "C10AA",
+        "FID_Language": "fr",
+        "Label": "Inhibiteurs de l'HMG CoA réductase"
+      },
+      {
+        "FID_ProductClassification": "C10AA",
+        "FID_Language": "de",
+        "Label": "HMG-CoA-Reduktasehemmer"
+      },
+      {
+        "FID_ProductClassification": "C10AA",
+        "FID_Language": "es",
+        "Label": "Inhibidores de la HMG CoA reductasa"
+      },
+      {
+        "FID_ProductClassification": "C10AA",
+        "FID_Language": "it",
+        "Label": "Inibitori della HMG CoA reduttasi"
+      },
+      {
+        "FID_ProductClassification": "C10AA01",
+        "FID_Language": "fr",
+        "Label": "simvastatine"
+      },
+      {
+        "FID_ProductClassification": "C10AA01",
+        "FID_Language": "de",
+        "Label": "Simvastatin"
+      },
+      {
+        "FID_ProductClassification": "C10AA01",
+        "FID_Language": "es",
+        "Label": "simvastatina"
+      },
+      {
+        "FID_ProductClassification": "C10AA01",
+        "FID_Language": "it",
+        "Label": "simvastatina"
+      },
+      {
+        "FID_ProductClassification": "C10AA05",
+        "FID_Language": "fr",
+        "Label": "atorvastatine"
+      },
+      {
+        "FID_ProductClassification": "C10AA05",
+        "FID_Language": "de",
+        "Label": "Atorvastatin"
+      },
+      {
+        "FID_ProductClassification": "C10AA05",
+        "FID_Language": "es",
+        "Label": "atorvastatina"
+      },
+      {
+        "FID_ProductClassification": "C10AA05",
+        "FID_Language": "it",
+        "Label": "atorvastatina"
+      },
+      {
+        "FID_ProductClassification": "J",
+        "FID_Language": "fr",
+        "Label": "Anti-infectieux généraux à usage systémique"
+      },
+      {
+        "FID_ProductClassification": "J",
+        "FID_Language": "de",
+        "Label": "Antiinfektiva zur systemischen Anwendung"
+      },
+      {
+        "FID_ProductClassification": "J",
+        "FID_Language": "es",
+        "Label": "Antiinfecciosos para uso sistémico"
+      },
+      {
+        "FID_ProductClassification": "J",
+        "FID_Language": "it",
+        "Label": "Antimicrobici generali per uso sistemico"
+      },
+      {
+        "FID_ProductClassification": "J01",
+        "FID_Language": "fr",
+        "Label": "Antibactériens à usage systémique"
+      },
+      {
+        "FID_ProductClassification": "J01",
+        "FID_Language": "de",
+        "Label": "Antibiotika zur systemischen Anwendung"
+      },
+      {
+        "FID_ProductClassification": "J01",
+        "FID_Language": "es",
+        "Label": "Antibacterianos para uso sistémico"
+      },
+      {
+        "FID_ProductClassification": "J01",
+        "FID_Language": "it",
+        "Label": "Antibatterici per uso sistemico"
+      },
+      {
+        "FID_ProductClassification": "J01C",
+        "FID_Language": "fr",
+        "Label": "Bêta-lactamines, pénicillines"
+      },
+      {
+        "FID_ProductClassification": "J01C",
+        "FID_Language": "de",
+        "Label": "Beta-Lactam-Antibiotika, Penicilline"
+      },
+      {
+        "FID_ProductClassification": "J01C",
+        "FID_Language": "es",
+        "Label": "Antibacterianos betalactámicos, penicilinas"
+      },
+      {
+        "FID_ProductClassification": "J01C",
+        "FID_Language": "it",
+        "Label": "Antibatterici beta-lattamici, penicilline"
+      },
+      {
+        "FID_ProductClassification": "J01CA",
+        "FID_Language": "fr",
+        "Label": "Pénicillines à large spectre"
+      },
+      {
+        "FID_ProductClassification": "J01CA",
+        "FID_Language": "de",
+        "Label": "Penicilline mit erweitertem Wirkungsspektrum"
+      },
+      {
+        "FID_ProductClassification": "J01CA",
+        "FID_Language": "es",
+        "Label": "Penicilinas de amplio espectro"
+      },
+      {
+        "FID_ProductClassification": "J01CA",
+        "FID_Language": "it",
+        "Label": "Penicilline ad ampio spettro"
+      },
+      {
+        "FID_ProductClassification": "J01CA04",
+        "FID_Language": "fr",
+        "Label": "amoxicilline"
+      },
+      {
+        "FID_ProductClassification": "J01CA04",
+        "FID_Language": "de",
+        "Label": "Amoxicillin"
+      },
+      {
+        "FID_ProductClassification": "J01CA04",
+        "FID_Language": "es",
+        "Label": "amoxicilina"
+      },
+      {
+        "FID_ProductClassification": "J01CA04",
+        "FID_Language": "it",
+        "Label": "amoxicillina"
+      },
+      {
+        "FID_ProductClassification": "M",
+        "FID_Language": "fr",
+        "Label": "Muscle et squelette"
+      },
+      {
+        "FID_ProductClassification": "M",
+        "FID_Language": "de",
+        "Label": "Muskel- und Skelettsystem"
+      },
+      {
+        "FID_ProductClassification": "M",
+        "FID_Language": "es",
+        "Label": "Sistema musculoesquelético"
+      },
+      {
+        "FID_ProductClassification": "M",
+        "FID_Language": "it",
+        "Label": "Sistema muscolo-scheletrico"
+      },
+      {
+        "FID_ProductClassification": "M01",
+        "FID_Language": "fr",
+        "Label": "Anti-inflammatoires et antirhumatismaux"
+      },
+      {
+        "FID_ProductClassification": "M01",
+        "FID_Language": "de",
+        "Label": "Antiphlogistika und Antirheumatika"
+      },
+      {
+        "FID_ProductClassification": "M01",
+        "FID_Language": "es",
+        "Label": "Productos antiinflamatorios y antirreumáticos"
+      },
+      {
+        "FID_ProductClassification": "M01",
+        "FID_Language": "it",
+        "Label": "Farmaci antinfiammatori e antireumatici"
+      },
+      {
+        "FID_ProductClassification": "M01A",
+        "FID_Language": "fr",
+        "Label": "Anti-inflammatoires non stéroïdiens"
+      },
+      {
+        "FID_ProductClassification": "M01A",
+        "FID_Language": "de",
+        "Label": "Nichtsteroidale Antiphlogistika"
+      },
+      {
+        "FID_ProductClassification": "M01A",
+        "FID_Language": "es",
+        "Label": "Antiinflamatorios no esteroideos"
+      },
+      {
+        "FID_ProductClassification": "M01A",
+        "FID_Language": "it",
+        "Label": "Farmaci antinfiammatori non steroidei"
+      },
+      {
+        "FID_ProductClassification": "M01AE",
+        "FID_Language": "fr",
+        "Label": "Dérivés de l'acide propionique"
+      },
+      {
+        "FID_ProductClassification": "M01AE",
+        "FID_Language": "de",
+        "Label": "Propionsäure-Derivate"
+      },
+      {
+        "FID_ProductClassification": "M01AE",
+        "FID_Language": "es",
+        "Label": "Derivados del ácido propiónico"
+      },
+      {
+        "FID_ProductClassification": "M01AE",
+        "FID_Language": "it",
+        "Label": "Derivati dell'acido propionico"
+      },
+      {
+        "FID_ProductClassification": "M01AE01",
+        "FID_Language": "fr",
+        "Label": "ibuprofène"
+      },
+      {
+        "FID_ProductClassification": "M01AE01",
+        "FID_Language": "de",
+        "Label": "Ibuprofen"
+      },
+      {
+        "FID_ProductClassification": "M01AE01",
+        "FID_Language": "es",
+        "Label": "ibuprofeno"
+      },
+      {
+        "FID_ProductClassification": "M01AE01",
+        "FID_Language": "it",
+        "Label": "ibuprofene"
+      },
+      {
+        "FID_ProductClassification": "N",
+        "FID_Language": "fr",
+        "Label": "Système nerveux"
+      },
+      {
+        "FID_ProductClassification": "N",
+        "FID_Language": "de",
+        "Label": "Nervensystem"
+      },
+      {
+        "FID_ProductClassification": "N",
+        "FID_Language": "es",
+        "Label": "Sistema nervioso"
+      },
+      {
+        "FID_ProductClassification": "N",
+        "FID_Language": "it",
+        "Label": "Sistema nervoso"
+      },
+      {
+        "FID_ProductClassification": "N02",
+        "FID_Language": "fr",
+        "Label": "Analgésiques"
+      },
+      {
+        "FID_ProductClassification": "N02",
+        "FID_Language": "de",
+        "Label": "Analgetika"
+      },
+      {
+        "FID_ProductClassification": "N02",
+        "FID_Language": "es",
+        "Label": "Analgésicos"
+      },
+      {
+        "FID_ProductClassification": "N02",
+        "FID_Language": "it",
+        "Label": "Analgesici"
+      },
+      {
+        "FID_ProductClassification": "N02B",
+        "FID_Language": "fr",
+        "Label": "Autres analgésiques et antipyrétiques"
+      },
+      {
+        "FID_ProductClassification": "N02B",
+        "FID_Language": "de",
+        "Label": "Andere Analgetika und Antipyretika"
+      },
+      {
+        "FID_ProductClassification": "N02B",
+        "FID_Language": "es",
+        "Label": "Otros analgésicos y antipiréticos"
+      },
+      {
+        "FID_ProductClassification": "N02B",
+        "FID_Language": "it",
+        "Label": "Altri analgesici ed antipiretici"
+      },
+      {
+        "FID_ProductClassification": "N02BE",
+        "FID_Language": "fr",
+        "Label": "Anilides"
+      },
+      {
+        "FID_ProductClassification": "N02BE",
+        "FID_Language": "de",
+        "Label": "Anilide"
+      },
+      {
+        "FID_ProductClassification": "N02BE",
+        "FID_Language": "es",
+        "Label": "Anilidas"
+      },
+      {
+        "FID_ProductClassification": "N02BE",
+        "FID_Language": "it",
+        "Label": "Anilidi"
+      },
+      {
+        "FID_ProductClassification": "N02BE01",
+        "FID_Language": "fr",
+        "Label": "paracétamol"
+      },
+      {
+        "FID_ProductClassification": "N02BE01",
+        "FID_Language": "de",
+        "Label": "Paracetamol"
+      },
+      {
+        "FID_ProductClassification": "N02BE01",
+        "FID_Language": "es",
+        "Label": "paracetamol"
+      },
+      {
+        "FID_ProductClassification": "N02BE01",
+        "FID_Language": "it",
+        "Label": "paracetamolo"
+      },
+      {
+        "FID_ProductClassification": "R",
+        "FID_Language": "fr",
+        "Label": "Système respiratoire"
+      },
+      {
+        "FID_ProductClassification": "R",
+        "FID_Language": "de",
+        "Label": "Respirationstrakt"
+      },
+      {
+        "FID_ProductClassification": "R",
+        "FID_Language": "es",
+        "Label": "Sistema respiratorio"
+      },
+      {
+        "FID_ProductClassification": "R",
+        "FID_Language": "it",
+        "Label": "Sistema respiratorio"
+      },
+      {
+        "FID_ProductClassification": "R03",
+        "FID_Language": "fr",
+        "Label": "Médicaments pour les syndromes obstructifs des voies aériennes"
+      },
+      {
+        "FID_ProductClassification": "R03",
+        "FID_Language": "de",
+        "Label": "Mittel bei obstruktiven Atemwegserkrankungen"
+      },
+      {
+        "FID_ProductClassification": "R03",
+        "FID_Language": "es",
+        "Label": "Agentes contra padecimientos obstructivos de las vías respiratorias"
+      },
+      {
+        "FID_ProductClassification": "R03",
+        "FID_Language": "it",
+        "Label": "Farmaci per disturbi ostruttivi delle vie respiratorie"
+      },
+      {
+        "FID_ProductClassification": "R03A",
+        "FID_Language": "fr",
+        "Label": "Adrénergiques pour inhalation"
+      },
+      {
+        "FID_ProductClassification": "R03A",
+        "FID_Language": "de",
+        "Label": "Inhalative Sympathomimetika"
+      },
+      {
+        "FID_ProductClassification": "R03A",
+        "FID_Language": "es",
+        "Label": "Adrenérgicos inhalatorios"
+      },
+      {
+        "FID_ProductClassification": "R03A",
+        "FID_Language": "it",
+        "Label": "Adrenergici per aerosol"
+      },
+      {
+        "FID_ProductClassification": "R03AC",
+        "FID_Language": "fr",
+        "Label": "Agonistes sélectifs bêta-2 adrénergiques"
+      },
+      {
+        "FID_ProductClassification": "R03AC",
+        "FID_Language": "de",
+        "Label": "Selektive Beta2-Adrenozeptor-Agonisten"
+      },
+      {
+        "FID_ProductClassification": "R03AC",
+        "FID_Language": "es",
+        "Label": "Agonistas selectivos de receptores beta-2 adrenérgicos"
+      },
+      {
+        "FID_ProductClassification": "R03AC",
+        "FID_Language": "it",
+        "Label": "Agonisti selettivi dei recettori beta2-adrenergici"
+      },
+      {
+        "FID_ProductClassification": "R03AC02",
+        "FID_Language": "fr",
+        "Label": "salbutamol"
+      },
+      {
+        "FID_ProductClassification": "R03AC02",
+        "FID_Language": "de",
+        "Label": "Salbutamol"
+      },
+      {
+        "FID_ProductClassification": "R03AC02",
+        "FID_Language": "es",
+        "Label": "salbutamol"
+      },
+      {
+        "FID_ProductClassification": "R03AC02",
+        "FID_Language": "it",
+        "Label": "salbutamolo"
+      },
+      {
+        "FID_ProductClassification": "N02BX",
+        "FID_Language": "fr",
+        "Label": "Autres analgésiques, nouveau sous-groupe (proposé)"
+      },
+      {
+        "FID_ProductClassification": "N02BX",
+        "FID_Language": "de",
+        "Label": "Andere Analgetika, neue Untergruppe (vorgeschlagen)"
+      },
+      {
+        "FID_ProductClassification": "N02BX",
+        "FID_Language": "es",
+        "Label": "Otros analgésicos, nuevo subgrupo (propuesto)"
+      },
+      {
+        "FID_ProductClassification": "N02BX",
+        "FID_Language": "it",
+        "Label": "Altri analgesici, nuovo sottogruppo (proposto)"
+      }
+    ],
+    "DosageFormTranslation": [
+      {
+        "FID_DosageForm": "TABLET",
+        "FID_Language": "fr",
+        "Label": "Comprimé"
+      },
+      {
+        "FID_DosageForm": "TABLET",
+        "FID_Language": "de",
+        "Label": "Tablette"
+      },
+      {
+        "FID_DosageForm": "TABLET",
+        "FID_Language": "es",
+        "Label": "Comprimido"
+      },
+      {
+        "FID_DosageForm": "TABLET",
+        "FID_Language": "it",
+        "Label": "Compressa"
+      },
+      {
+        "FID_DosageForm": "FILM_COATED_TABLET",
+        "FID_Language": "fr",
+        "Label": "Comprimé pelliculé"
+      },
+      {
+        "FID_DosageForm": "FILM_COATED_TABLET",
+        "FID_Language": "de",
+        "Label": "Filmtablette"
+      },
+      {
+        "FID_DosageForm": "FILM_COATED_TABLET",
+        "FID_Language": "es",
+        "Label": "Comprimido recubierto con película"
+      },
+      {
+        "FID_DosageForm": "FILM_COATED_TABLET",
+        "FID_Language": "it",
+        "Label": "Compressa rivestita con film"
+      },
+      {
+        "FID_DosageForm": "EFFERVESCENT_TABLET",
+        "FID_Language": "fr",
+        "Label": "Comprimé effervescent"
+      },
+      {
+        "FID_DosageForm": "EFFERVESCENT_TABLET",
+        "FID_Language": "de",
+        "Label": "Brausetablette"
+      },
+      {
+        "FID_DosageForm": "EFFERVESCENT_TABLET",
+        "FID_Language": "es",
+        "Label": "Comprimido efervescente"
+      },
+      {
+        "FID_DosageForm": "EFFERVESCENT_TABLET",
+        "FID_Language": "it",
+        "Label": "Compressa effervescente"
+      },
+      {
+        "FID_DosageForm": "CAPSULE_HARD",
+        "FID_Language": "fr",
+        "Label": "Gélule"
+      },
+      {
+        "FID_DosageForm": "CAPSULE_HARD",
+        "FID_Language": "de",
+        "Label": "Hartkapsel"
+      },
+      {
+        "FID_DosageForm": "CAPSULE_HARD",
+        "FID_Language": "es",
+        "Label": "Cápsula dura"
+      },
+      {
+        "FID_DosageForm": "CAPSULE_HARD",
+        "FID_Language": "it",
+        "Label": "Capsula rigida"
+      },
+      {
+        "FID_DosageForm": "CAPSULE_SOFT",
+        "FID_Language": "fr",
+        "Label": "Capsule molle"
+      },
+      {
+        "FID_DosageForm": "CAPSULE_SOFT",
+        "FID_Language": "de",
+        "Label": "Weichkapsel"
+      },
+      {
+        "FID_DosageForm": "CAPSULE_SOFT",
+        "FID_Language": "es",
+        "Label": "Cápsula blanda"
+      },
+      {
+        "FID_DosageForm": "CAPSULE_SOFT",
+        "FID_Language": "it",
+        "Label": "Capsula molle"
+      },
+      {
+        "FID_DosageForm": "ORAL_SUSPENSION",
+        "FID_Language": "fr",
+        "Label": "Suspension buvable"
+      },
+      {
+        "FID_DosageForm": "ORAL_SUSPENSION",
+        "FID_Language": "de",
+        "Label": "Suspension zum Einnehmen"
+      },
+      {
+        "FID_DosageForm": "ORAL_SUSPENSION",
+        "FID_Language": "es",
+        "Label": "Suspensión oral"
+      },
+      {
+        "FID_DosageForm": "ORAL_SUSPENSION",
+        "FID_Language": "it",
+        "Label": "Sospensione orale"
+      },
+      {
+        "FID_DosageForm": "ORAL_SOLUTION",
+        "FID_Language": "fr",
+        "Label": "Solution buvable"
+      },
+      {
+        "FID_DosageForm": "ORAL_SOLUTION",
+        "FID_Language": "de",
+        "Label": "Lösung zum Einnehmen"
+      },
+      {
+        "FID_DosageForm": "ORAL_SOLUTION",
+        "FID_Language": "es",
+        "Label": "Solución oral"
+      },
+      {
+        "FID_DosageForm": "ORAL_SOLUTION",
+        "FID_Language": "it",
+        "Label": "Soluzione orale"
+      },
+      {
+        "FID_DosageForm": "SOLUTION_FOR_INJECTION",
+        "FID_Language": "fr",
+        "Label": "Solution injectable"
+      },
+      {
+        "FID_DosageForm": "SOLUTION_FOR_INJECTION",
+        "FID_Language": "de",
+        "Label": "Injektionslösung"
+      },
+      {
+        "FID_DosageForm": "SOLUTION_FOR_INJECTION",
+        "FID_Language": "es",
+        "Label": "Solución inyectable"
+      },
+      {
+        "FID_DosageForm": "SOLUTION_FOR_INJECTION",
+        "FID_Language": "it",
+        "Label": "Soluzione iniettabile"
+      },
+      {
+        "FID_DosageForm": "INHALATION_POWDER",
+        "FID_Language": "fr",
+        "Label": "Poudre pour inhalation"
+      },
+      {
+        "FID_DosageForm": "INHALATION_POWDER",
+        "FID_Language": "de",
+        "Label": "Pulver zur Inhalation"
+      },
+      {
+        "FID_DosageForm": "INHALATION_POWDER",
+        "FID_Language": "es",
+        "Label": "Polvo para inhalación"
+      },
+      {
+        "FID_DosageForm": "INHALATION_POWDER",
+        "FID_Language": "it",
+        "Label": "Polvere per inalazione"
+      },
+      {
+        "FID_DosageForm": "CREAM",
+        "FID_Language": "fr",
+        "Label": "Crème"
+      },
+      {
+        "FID_DosageForm": "CREAM",
+        "FID_Language": "de",
+        "Label": "Creme"
+      },
+      {
+        "FID_DosageForm": "CREAM",
+        "FID_Language": "es",
+        "Label": "Crema"
+      },
+      {
+        "FID_DosageForm": "CREAM",
+        "FID_Language": "it",
+        "Label": "Crema"
+      }
+    ],
+    "SpecialtyTranslation": [
+      {
+        "FID_Specialty": "GENERAL_PRACTICE",
+        "FID_Language": "fr",
+        "Label": "Médecine générale"
+      },
+      {
+        "FID_Specialty": "GENERAL_PRACTICE",
+        "FID_Language": "de",
+        "Label": "Allgemeinmedizin"
+      },
+      {
+        "FID_Specialty": "GENERAL_PRACTICE",
+        "FID_Language": "es",
+        "Label": "Medicina general"
+      },
+      {
+        "FID_Specialty": "GENERAL_PRACTICE",
+        "FID_Language": "it",
+        "Label": "Medicina generale"
+      },
+      {
+        "FID_Specialty": "CARDIOLOGY",
+        "FID_Language": "fr",
+        "Label": "Cardiologie"
+      },
+      {
+        "FID_Specialty": "CARDIOLOGY",
+        "FID_Language": "de",
+        "Label": "Kardiologie"
+      },
+      {
+        "FID_Specialty": "CARDIOLOGY",
+        "FID_Language": "es",
+        "Label": "Cardiología"
+      },
+      {
+        "FID_Specialty": "CARDIOLOGY",
+        "FID_Language": "it",
+        "Label": "Cardiologia"
+      },
+      {
+        "FID_Specialty": "ONCOLOGY",
+        "FID_Language": "fr",
+        "Label": "Oncologie"
+      },
+      {
+        "FID_Specialty": "ONCOLOGY",
+        "FID_Language": "de",
+        "Label": "Onkologie"
+      },
+      {
+        "FID_Specialty": "ONCOLOGY",
+        "FID_Language": "es",
+        "Label": "Oncología"
+      },
+      {
+        "FID_Specialty": "ONCOLOGY",
+        "FID_Language": "it",
+        "Label": "Oncologia"
+      },
+      {
+        "FID_Specialty": "ENDOCRINOLOGY",
+        "FID_Language": "fr",
+        "Label": "Endocrinologie"
+      },
+      {
+        "FID_Specialty": "ENDOCRINOLOGY",
+        "FID_Language": "de",
+        "Label": "Endokrinologie"
+      },
+      {
+        "FID_Specialty": "ENDOCRINOLOGY",
+        "FID_Language": "es",
+        "Label": "Endocrinología"
+      },
+      {
+        "FID_Specialty": "ENDOCRINOLOGY",
+        "FID_Language": "it",
+        "Label": "Endocrinologia"
+      },
+      {
+        "FID_Specialty": "PEDIATRICS",
+        "FID_Language": "fr",
+        "Label": "Pédiatrie"
+      },
+      {
+        "FID_Specialty": "PEDIATRICS",
+        "FID_Language": "de",
+        "Label": "Pädiatrie"
+      },
+      {
+        "FID_Specialty": "PEDIATRICS",
+        "FID_Language": "es",
+        "Label": "Pediatría"
+      },
+      {
+        "FID_Specialty": "PEDIATRICS",
+        "FID_Language": "it",
+        "Label": "Pediatria"
+      },
+      {
+        "FID_Specialty": "PNEUMOLOGY",
+        "FID_Language": "fr",
+        "Label": "Pneumologie"
+      },
+      {
+        "FID_Specialty": "PNEUMOLOGY",
+        "FID_Language": "de",
+        "Label": "Pneumologie"
+      },
+      {
+        "FID_Specialty": "PNEUMOLOGY",
+        "FID_Language": "es",
+        "Label": "Neumología"
+      },
+      {
+        "FID_Specialty": "PNEUMOLOGY",
+        "FID_Language": "it",
+        "Label": "Pneumologia"
+      },
+      {
+        "FID_Specialty": "RHEUMATOLOGY",
+        "FID_Language": "fr",
+        "Label": "Rhumatologie"
+      },
+      {
+        "FID_Specialty": "RHEUMATOLOGY",
+        "FID_Language": "de",
+        "Label": "Rheumatologie"
+      },
+      {
+        "FID_Specialty": "RHEUMATOLOGY",
+        "FID_Language": "es",
+        "Label": "Reumatología"
+      },
+      {
+        "FID_Specialty": "RHEUMATOLOGY",
+        "FID_Language": "it",
+        "Label": "Reumatologia"
+      },
+      {
+        "FID_Specialty": "NEUROLOGY",
+        "FID_Language": "fr",
+        "Label": "Neurologie"
+      },
+      {
+        "FID_Specialty": "NEUROLOGY",
+        "FID_Language": "de",
+        "Label": "Neurologie"
+      },
+      {
+        "FID_Specialty": "NEUROLOGY",
+        "FID_Language": "es",
+        "Label": "Neurología"
+      },
+      {
+        "FID_Specialty": "NEUROLOGY",
+        "FID_Language": "it",
+        "Label": "Neurologia"
+      },
+      {
+        "FID_Specialty": "INFECTIOUS_DISEASES",
+        "FID_Language": "fr",
+        "Label": "Maladies infectieuses"
+      },
+      {
+        "FID_Specialty": "INFECTIOUS_DISEASES",
+        "FID_Language": "de",
+        "Label": "Infektiologie"
+      },
+      {
+        "FID_Specialty": "INFECTIOUS_DISEASES",
+        "FID_Language": "es",
+        "Label": "Enfermedades infecciosas"
+      },
+      {
+        "FID_Specialty": "INFECTIOUS_DISEASES",
+        "FID_Language": "it",
+        "Label": "Malattie infettive"
+      },
+      {
+        "FID_Specialty": "HOSPITAL_PHARMACY",
+        "FID_Language": "fr",
+        "Label": "Pharmacie hospitalière"
+      },
+      {
+        "FID_Specialty": "HOSPITAL_PHARMACY",
+        "FID_Language": "de",
+        "Label": "Krankenhauspharmazie"
+      },
+      {
+        "FID_Specialty": "HOSPITAL_PHARMACY",
+        "FID_Language": "es",
+        "Label": "Farmacia hospitalaria"
+      },
+      {
+        "FID_Specialty": "HOSPITAL_PHARMACY",
+        "FID_Language": "it",
+        "Label": "Farmacia ospedaliera"
+      },
+      {
+        "FID_Specialty": "COMMUNITY_PHARMACY",
+        "FID_Language": "fr",
+        "Label": "Pharmacie d'officine"
+      },
+      {
+        "FID_Specialty": "COMMUNITY_PHARMACY",
+        "FID_Language": "de",
+        "Label": "Offizinpharmazie"
+      },
+      {
+        "FID_Specialty": "COMMUNITY_PHARMACY",
+        "FID_Language": "es",
+        "Label": "Farmacia comunitaria"
+      },
+      {
+        "FID_Specialty": "COMMUNITY_PHARMACY",
+        "FID_Language": "it",
+        "Label": "Farmacia territoriale"
+      },
+      {
+        "FID_Specialty": "INTERNAL_MEDICINE",
+        "FID_Language": "fr",
+        "Label": "Médecine interne"
+      },
+      {
+        "FID_Specialty": "INTERNAL_MEDICINE",
+        "FID_Language": "de",
+        "Label": "Innere Medizin"
+      },
+      {
+        "FID_Specialty": "INTERNAL_MEDICINE",
+        "FID_Language": "es",
+        "Label": "Medicina interna"
+      },
+      {
+        "FID_Specialty": "INTERNAL_MEDICINE",
+        "FID_Language": "it",
+        "Label": "Medicina interna"
+      }
+    ],
+    "SourceSystem": [
+      {
+        "Code": "ERP_FR",
+        "Name": "ERP France",
+        "Description": "SAP ERP of the French affiliate"
+      },
+      {
+        "Code": "ERP_DE",
+        "Name": "ERP Germany",
+        "Description": "SAP ERP of the German affiliate"
+      },
+      {
+        "Code": "REG",
+        "Name": "Regulatory system",
+        "Description": "Regulatory information management system"
+      },
+      {
+        "Code": "CRM",
+        "Name": "CRM",
+        "Description": "Field force CRM"
+      },
+      {
+        "Code": "DIST_MEDIPHAR",
+        "Name": "Distributor Medipharm",
+        "Description": "Catalog feed of the wholesaler Medipharm (fictitious)"
+      }
+    ],
+    "SourceCodeMapping": [
+      {
+        "FID_SourceSystem": "ERP_FR",
+        "CodeSet": "DOSAGE_FORM",
+        "SourceCode": "CPR",
+        "StandardCode": "TABLET",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_FR",
+        "CodeSet": "DOSAGE_FORM",
+        "SourceCode": "CPR PELL",
+        "StandardCode": "FILM_COATED_TABLET",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_FR",
+        "CodeSet": "DOSAGE_FORM",
+        "SourceCode": "GELU",
+        "StandardCode": "CAPSULE_HARD",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_FR",
+        "CodeSet": "DOSAGE_FORM",
+        "SourceCode": "SUSP BUV",
+        "StandardCode": "ORAL_SUSPENSION",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_FR",
+        "CodeSet": "DOSAGE_FORM",
+        "SourceCode": "SOL INJ",
+        "StandardCode": "SOLUTION_FOR_INJECTION",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_DE",
+        "CodeSet": "DOSAGE_FORM",
+        "SourceCode": "TABL",
+        "StandardCode": "TABLET",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_DE",
+        "CodeSet": "DOSAGE_FORM",
+        "SourceCode": "FTBL",
+        "StandardCode": "FILM_COATED_TABLET",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_DE",
+        "CodeSet": "DOSAGE_FORM",
+        "SourceCode": "HKP",
+        "StandardCode": "CAPSULE_HARD",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_DE",
+        "CodeSet": "DOSAGE_FORM",
+        "SourceCode": "SUSP",
+        "StandardCode": "ORAL_SUSPENSION",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_DE",
+        "CodeSet": "DOSAGE_FORM",
+        "SourceCode": "INJ-LSG",
+        "StandardCode": "SOLUTION_FOR_INJECTION",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "DIST_MEDIPHAR",
+        "CodeSet": "DOSAGE_FORM",
+        "SourceCode": "TAB",
+        "StandardCode": "TABLET",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "DIST_MEDIPHAR",
+        "CodeSet": "DOSAGE_FORM",
+        "SourceCode": "CAPS",
+        "StandardCode": "CAPSULE_HARD",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_FR",
+        "CodeSet": "COUNTRY",
+        "SourceCode": "FRA",
+        "StandardCode": "FR",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_FR",
+        "CodeSet": "COUNTRY",
+        "SourceCode": "BEL",
+        "StandardCode": "BE",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_DE",
+        "CodeSet": "COUNTRY",
+        "SourceCode": "D",
+        "StandardCode": "DE",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_DE",
+        "CodeSet": "COUNTRY",
+        "SourceCode": "A",
+        "StandardCode": "AT",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_DE",
+        "CodeSet": "COUNTRY",
+        "SourceCode": "CH",
+        "StandardCode": "CH",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "CRM",
+        "CodeSet": "SPECIALTY",
+        "SourceCode": "CARDIO",
+        "StandardCode": "CARDIOLOGY",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "CRM",
+        "CodeSet": "SPECIALTY",
+        "SourceCode": "MG",
+        "StandardCode": "GENERAL_PRACTICE",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "CRM",
+        "CodeSet": "SPECIALTY",
+        "SourceCode": "ONCO",
+        "StandardCode": "ONCOLOGY",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "CRM",
+        "CodeSet": "SPECIALTY",
+        "SourceCode": "PHARM_HOSP",
+        "StandardCode": "HOSPITAL_PHARMACY",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "CRM",
+        "CodeSet": "HCO_TYPE",
+        "SourceCode": "HOSP",
+        "StandardCode": "HOSPITAL",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "CRM",
+        "CodeSet": "HCO_TYPE",
+        "SourceCode": "PHIE",
+        "StandardCode": "PHARMACY",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "CRM",
+        "CodeSet": "HCO_TYPE",
+        "SourceCode": "GROSS",
+        "StandardCode": "WHOLESALER",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_FR",
+        "CodeSet": "UNIT",
+        "SourceCode": "MG",
+        "StandardCode": "MG",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_FR",
+        "CodeSet": "UNIT",
+        "SourceCode": "ML",
+        "StandardCode": "ML",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_DE",
+        "CodeSet": "UNIT",
+        "SourceCode": "MG",
+        "StandardCode": "MG",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "ERP_DE",
+        "CodeSet": "UNIT",
+        "SourceCode": "ML",
+        "StandardCode": "ML",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "REG",
+        "CodeSet": "PRODUCT_CLASSIFICATION",
+        "SourceCode": "N02BE",
+        "StandardCode": "N02BE",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "REG",
+        "CodeSet": "ROUTE",
+        "SourceCode": "PO",
+        "StandardCode": "ORAL",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "REG",
+        "CodeSet": "ROUTE",
+        "SourceCode": "IV",
+        "StandardCode": "INTRAVENOUS",
+        "ValidFrom": "2020-01-01",
+        "Status": "ACTIVE"
+      },
+      {
+        "FID_SourceSystem": "DIST_MEDIPHAR",
+        "CodeSet": "DOSAGE_FORM",
+        "SourceCode": "SOL BUV",
+        "StandardCode": "ORAL_SOLUTION",
+        "ValidFrom": "2026-12-14",
+        "Status": "PROPOSED"
+      }
+    ]
+  }
+}

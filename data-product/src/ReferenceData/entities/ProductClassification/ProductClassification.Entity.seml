@@ -1,0 +1,191 @@
+# ProductClassification: entity of the ReferenceData data product. Node of the therapeutic product classification, following the 5 levels of the WHO ATC system (an illustrative subset, down to their chemical substances; not the full index).
+_package: ReferenceData.entities.ProductClassification
+_type: Entity
+_name: ProductClassification
+label: Product classification
+pluralLabel: Product classifications
+physicalTableName: RD_PRODUCT_CLASS
+entityType: BASIC
+description: "Node of the therapeutic product classification, following the 5 levels of the WHO ATC system (an illustrative subset, down to their chemical substances; not the full index). Changes go through the data owner's approval. Owner: data owner (ReferenceDataOwner). Steward: data steward (ReferenceDataSteward). Rules: META-005, REF-005, REF-006."
+documentation: |
+  **Definition.** Node of the therapeutic product classification, following the 5 levels of the WHO ATC system (an illustrative subset, down to their chemical substances; not the full index). Changes go through the data owner's approval.
+
+  **Sources and certification.** Basic entity (no match and merge): each record is its own golden record. Key: [Code](doc://Entity:ProductClassification/Attribute:Code), entered by the source or the steward, never changed. Publishers: Reference data app (`RDM`), Standard content load (`STD`). Records are not deleted (retired instead). Changes go through the *Reference change* workflow.
+
+  - Enricher [Approve change](doc://Entity:ProductClassification/Enricher:ApproveChange): Approval task only (data owner): sets the status of the classification node to RETIRED when its valid to date is reached, ACTIVE otherwise. Sets [Status](doc://Entity:ProductClassification/Attribute:Status).
+  - Enricher [Compute level](doc://Entity:ProductClassification/Enricher:ComputeLevel): Sets the level from the length of the code, in the style of ATC: 1 character = level 1 (anatomical main group), 3 = level 2 (therapeutic subgroup), 4 = level 3 (pharmacological subgroup), 5 = level 4 (chemical subgroup), 7 = level 5 (chemical substance). Sets [Level](doc://Entity:ProductClassification/Attribute:Level).
+  - Enricher [Default status](doc://Entity:ProductClassification/Enricher:DefaultStatus): Sets the status to PROPOSED when it is empty. Sets [Status](doc://Entity:ProductClassification/Attribute:Status).
+  - Validation [Parent is a prefix of the code](doc://Entity:ProductClassification/Validation:SemQL.ParentIsPrefix): A level-1 node has no parent; any other node has a parent whose code is a shorter prefix of its own code.
+  - Validation [Valid to after valid from](doc://Entity:ProductClassification/Validation:SemQL.ValidToAfterValidFrom): The end of validity, when set, is after the start of validity.
+
+  **Owner / steward.** Data owner (`ReferenceDataOwner`) / data steward (`ReferenceDataSteward`).
+
+  **Access.** Read and write: `ReferenceDataOwner`, `ReferenceDataSteward`, `semarchyAdmin`; read only: `ReferenceDataAgent`, `ReferenceDataReader`. Row filter (only part of the records visible) for `ReferenceDataAgent`.
+
+  **Classification and retention.** Highest classification held: INTERNAL. Every change of a golden record is historized. Retention policy ReferenceRetention: golden history 10 years, deleted records 2 years, source records 1 year, errors 6 months.
+
+  **Governance rules.**
+
+  - [META-005: Business owner and steward named for each entity](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/META-005)
+  - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+  - [REF-006: Changes to shared reference data are approved and historized](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-006)
+
+  **Related entities.**
+
+  - [Parent node](doc://Reference:ProductClassificationHasParent): one [Product classification](doc://Entity:ProductClassification).
+  - [Child nodes](doc://Reference:ProductClassificationHasParent): the [Product classifications](doc://Entity:ProductClassification) that point to it.
+  - [Translations](doc://Reference:ProductClassificationTranslationHasProductClassification): the [Product classification translations](doc://Entity:ProductClassificationTranslation) that point to it.
+historizeGolden: true
+historizeMaster: false
+enableDelete: false
+primaryKey: ReferenceData.entities.ProductClassification.ProductClassification.Code
+sourceIdGeneration:
+  mode: MANUAL
+attributes:
+- _type: EntityAttribute
+  _name: Code
+  label: Code
+  physicalName: PC_CODE
+  dataType: String
+  length: 10
+  mandatory: true
+  description: "Classification code (for example N02BE), the natural key, never changed. Classification: PUBLIC. Rules: PRIV-001."
+  documentation: |
+    **Definition.** Classification code (for example N02BE), the natural key, never changed.
+
+    **Format / type.** String(10); primary key, entered by the source and never changed; mandatory (checked before consolidation).
+
+    **Classification.** PUBLIC.
+
+    **Source / transformation.** Checked by the validation [Parent is a prefix of the code](doc://Entity:ProductClassification/Validation:SemQL.ParentIsPrefix).
+
+    **Governance rules.**
+
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Name
+  label: Name
+  physicalName: PC_NAME
+  dataType: String
+  length: 200
+  mandatory: true
+  description: "English name of the classification node. Classification: PUBLIC. Rules: PRIV-001."
+  documentation: |
+    **Definition.** English name of the classification node.
+
+    **Format / type.** String(200); mandatory (checked before consolidation).
+
+    **Classification.** PUBLIC.
+
+    **Governance rules.**
+
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Description
+  label: Description
+  physicalName: PC_DESC
+  dataType: String
+  length: 2000
+  mandatory: false
+  description: "Definition of the classification node. Classification: PUBLIC. Rules: PRIV-001."
+  documentation: |
+    **Definition.** Definition of the classification node.
+
+    **Format / type.** String(2000); optional.
+
+    **Classification.** PUBLIC.
+
+    **Governance rules.**
+
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+- _type: EntityAttribute
+  _name: ValidFrom
+  label: Valid from
+  physicalName: PC_VALID_FROM
+  dataType: Date
+  mandatory: false
+  description: "Date from which the code can be used. Attribute type: DATE. Classification: PUBLIC. Rules: MOD-004, PRIV-001, DQ-008."
+  documentation: |
+    **Definition.** Date from which the code can be used.
+
+    **Format / type.** Date; optional; business attribute type `DATE`.
+
+    **Classification.** PUBLIC.
+
+    **Source / transformation.** Checked by the validation [Valid to after valid from](doc://Entity:ProductClassification/Validation:SemQL.ValidToAfterValidFrom).
+
+    **Governance rules.**
+
+    - [MOD-004: New attributes bound to a business attribute type](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/MOD-004)
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+    - [DQ-008: Dates and timestamps exchanged in ISO 8601](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/DQ-008)
+- _type: EntityAttribute
+  _name: ValidTo
+  label: Valid to
+  physicalName: PC_VALID_TO
+  dataType: Date
+  mandatory: false
+  description: "Date after which the code must no longer be used (retirement). A code is retired, never deleted. Attribute type: DATE. Classification: PUBLIC. Rules: MOD-004, PRIV-001, DQ-008."
+  documentation: |
+    **Definition.** Date after which the code must no longer be used (retirement). A code is retired, never deleted.
+
+    **Format / type.** Date; optional; business attribute type `DATE`.
+
+    **Classification.** PUBLIC.
+
+    **Source / transformation.** Checked by the validation [Valid to after valid from](doc://Entity:ProductClassification/Validation:SemQL.ValidToAfterValidFrom).
+
+    **Governance rules.**
+
+    - [MOD-004: New attributes bound to a business attribute type](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/MOD-004)
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+    - [DQ-008: Dates and timestamps exchanged in ISO 8601](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/DQ-008)
+- _type: EntityAttribute
+  _name: Status
+  label: Status
+  physicalName: PC_STATUS
+  dataType: ReferenceData.list_of_values.CodeStatus
+  mandatory: true
+  description: "Status of the code: PROPOSED (Proposed, waiting for approval), ACTIVE (Active) or RETIRED (Retired). Classification: PUBLIC. Rules: PRIV-001."
+  documentation: |
+    **Definition.** Status of the code: PROPOSED (Proposed, waiting for approval), ACTIVE (Active) or RETIRED (Retired).
+
+    **Format / type.** List of values [Code status](doc://Lov:CodeStatus); mandatory (checked before consolidation).
+
+    **Allowed values.**
+
+    - `PROPOSED` Proposed: Proposed by the steward, waiting for the data owner's approval; not usable yet.
+    - `ACTIVE` Active: Approved and usable within its validity dates.
+    - `RETIRED` Retired: No longer usable; kept for history.
+
+    **Classification.** PUBLIC.
+
+    **Source / transformation.** Computed by the enricher [Approve change](doc://Entity:ProductClassification/Enricher:ApproveChange) (in workflow or stepper tasks only); computed by the enricher [Default status](doc://Entity:ProductClassification/Enricher:DefaultStatus) (before consolidation); value checked against the list of values.
+
+    **Governance rules.**
+
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+  lovValidationScope: PRE_CONSO
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Level
+  label: Level
+  physicalName: PC_LEVEL
+  dataType: Integer
+  precision: 10
+  mandatory: false
+  description: "ATC level in the hierarchy, from 1 (anatomical main group) to 5 (chemical substance). Computed from the length of the code. Classification: INTERNAL. Rules: PRIV-001."
+  documentation: |
+    **Definition.** ATC level in the hierarchy, from 1 (anatomical main group) to 5 (chemical substance). Computed from the length of the code.
+
+    **Format / type.** Integer; optional.
+
+    **Classification.** INTERNAL.
+
+    **Source / transformation.** Computed by the enricher [Compute level](doc://Entity:ProductClassification/Enricher:ComputeLevel) (before consolidation).
+
+    **Governance rules.**
+
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)

@@ -1,0 +1,43 @@
+# ApproveRouteOfAdministration: stepper on RouteOfAdministration of the ReferenceData data product. Approval task of the data owner; the ApproveChange enricher activates the code.
+_package: ReferenceData.entities.RouteOfAdministration.steppers
+_type: Stepper
+_name: ApproveRouteOfAdministration
+entity: ReferenceData.entities.RouteOfAdministration.RouteOfAdministration
+label: Approve routes of administration
+rootStep:
+  _type: CollectionStep
+  _name: RouteOfAdministrations
+  label: Routes of administration
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.RouteOfAdministration.collection_views.RouteOfAdministrationCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: RouteOfAdministration
+      label: Route of administration
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.RouteOfAdministration.forms.RouteOfAdministrationForm.RouteOfAdministration
+      formStepEnrichers:
+        - enricher: ReferenceData.entities.RouteOfAdministration.enrichers.ApproveChange
+          executedOnFormOpen: true
+      stepTriggers:
+        - _type: StepEnricherTrigger
+          _name: PrepareApproval
+          description: Runs the ApproveChange enricher when the data owner enters the step.
+          enricher: ReferenceData.entities.RouteOfAdministration.enrichers.ApproveChange
+          event: ON_STEP_ENTER

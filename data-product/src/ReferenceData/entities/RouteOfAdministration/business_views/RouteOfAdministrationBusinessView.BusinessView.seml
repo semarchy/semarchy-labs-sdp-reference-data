@@ -1,0 +1,43 @@
+# RouteOfAdministrationBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.RouteOfAdministration.business_views
+_type: BusinessView
+_name: RouteOfAdministrationBusinessView
+entity: ReferenceData.entities.RouteOfAdministration.RouteOfAdministration
+rootLabel: Routes of administration
+rootPluralLabel: Routes of administration
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: RouteOfAdministration
+  entity: ReferenceData.entities.RouteOfAdministration.RouteOfAdministration
+  actionSet: ReferenceData.entities.RouteOfAdministration.action_sets.RouteOfAdministrationActionSet
+  collection: ReferenceData.entities.RouteOfAdministration.collection_views.RouteOfAdministrationCollectionView
+  form: ReferenceData.entities.RouteOfAdministration.forms.RouteOfAdministrationForm
+  displayCard: ReferenceData.entities.RouteOfAdministration.display_cards.RouteOfAdministrationDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.RouteOfAdministration.search_forms.RouteOfAdministrationSearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: ValidFrom desc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+enableHierarchyView: false
+useHierarchyOnOpen: false

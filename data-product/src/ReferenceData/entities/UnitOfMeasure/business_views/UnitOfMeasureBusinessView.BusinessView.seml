@@ -1,0 +1,43 @@
+# UnitOfMeasureBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.UnitOfMeasure.business_views
+_type: BusinessView
+_name: UnitOfMeasureBusinessView
+entity: ReferenceData.entities.UnitOfMeasure.UnitOfMeasure
+rootLabel: Units of measure
+rootPluralLabel: Units of measure
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: UnitOfMeasure
+  entity: ReferenceData.entities.UnitOfMeasure.UnitOfMeasure
+  actionSet: ReferenceData.entities.UnitOfMeasure.action_sets.UnitOfMeasureActionSet
+  collection: ReferenceData.entities.UnitOfMeasure.collection_views.UnitOfMeasureCollectionView
+  form: ReferenceData.entities.UnitOfMeasure.forms.UnitOfMeasureForm
+  displayCard: ReferenceData.entities.UnitOfMeasure.display_cards.UnitOfMeasureDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.UnitOfMeasure.search_forms.UnitOfMeasureSearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: ValidFrom desc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+enableHierarchyView: false
+useHierarchyOnOpen: false

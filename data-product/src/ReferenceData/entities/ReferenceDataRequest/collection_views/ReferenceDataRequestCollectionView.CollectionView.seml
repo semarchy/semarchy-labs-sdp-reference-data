@@ -1,0 +1,153 @@
+# ReferenceDataRequestCollectionView: collection view of the ReferenceData data product.
+_package: ReferenceData.entities.ReferenceDataRequest.collection_views
+_type: CollectionView
+_name: ReferenceDataRequestCollectionView
+entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+default: true
+displayCard: ReferenceData.entities.ReferenceDataRequest.display_cards.ReferenceDataRequestDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 2
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: false
+listShowDivider: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Contribution request
+tableRowLines: 2
+tableShowDisplayCard: true
+tableColumns:
+  - _type: IdColumn
+    _name: RequestKey
+    value: RequestKey
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: TextColumn
+    _name: SourceSystemCode
+    value: SourceSystemCode
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: TextColumn
+    _name: ProposedCode
+    value: ProposedCode
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: DateColumn
+    _name: RequestedOn
+    value: RequestedOn
+    useCustomLabel: false
+    dataType: DATE
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: MenuColumn
+    _name: Status
+    value: Status
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    componentProperties:
+      displayFormat: label
+      displayFormatValueInterpreter: LITERAL
+  - _type: MenuColumn
+    _name: Kind
+    value: Kind
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+    componentProperties:
+      displayFormat: label
+      displayFormatValueInterpreter: LITERAL
+  - _type: TextColumn
+    _name: Subject
+    value: Subject
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: SourceValue
+    value: SourceValue
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: ProposedLabel
+    value: ProposedLabel
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: ProposedText
+    value: ProposedText
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: RequestingDataProduct
+    value: RequestingDataProduct
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: FindingId
+    value: FindingId
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: RecordCount
+    value: RecordCount
+    useCustomLabel: false
+    dataType: INTEGER
+    columnAlign: RIGHT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: Examples
+    value: Examples
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: Evidence
+    value: Evidence
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: ReportLink
+    value: ReportLink
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: RequestedBy
+    value: RequestedBy
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: ReviewNote
+    value: ReviewNote
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false

@@ -1,0 +1,43 @@
+# ApproveUnitOfMeasure: stepper on UnitOfMeasure of the ReferenceData data product. Approval task of the data owner; the ApproveChange enricher activates the code.
+_package: ReferenceData.entities.UnitOfMeasure.steppers
+_type: Stepper
+_name: ApproveUnitOfMeasure
+entity: ReferenceData.entities.UnitOfMeasure.UnitOfMeasure
+label: Approve units of measure
+rootStep:
+  _type: CollectionStep
+  _name: UnitOfMeasures
+  label: Units of measure
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.UnitOfMeasure.collection_views.UnitOfMeasureCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: UnitOfMeasure
+      label: Unit of measure
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.UnitOfMeasure.forms.UnitOfMeasureForm.UnitOfMeasure
+      formStepEnrichers:
+        - enricher: ReferenceData.entities.UnitOfMeasure.enrichers.ApproveChange
+          executedOnFormOpen: true
+      stepTriggers:
+        - _type: StepEnricherTrigger
+          _name: PrepareApproval
+          description: Runs the ApproveChange enricher when the data owner enters the step.
+          enricher: ReferenceData.entities.UnitOfMeasure.enrichers.ApproveChange
+          event: ON_STEP_ENTER

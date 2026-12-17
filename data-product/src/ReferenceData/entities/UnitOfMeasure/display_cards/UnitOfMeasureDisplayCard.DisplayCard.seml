@@ -1,0 +1,19 @@
+# UnitOfMeasureDisplayCard: display card of the ReferenceData data product.
+_package: ReferenceData.entities.UnitOfMeasure.display_cards
+_type: DisplayCard
+_name: UnitOfMeasureDisplayCard
+entity: ReferenceData.entities.UnitOfMeasure.UnitOfMeasure
+default: true
+primaryTextExpression: Name
+secondaryTextExpression: Code || COALESCE(' · ' || Symbol, '')
+primaryImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: LITERAL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+avatarImageValue: images://mdi/ruler.svg

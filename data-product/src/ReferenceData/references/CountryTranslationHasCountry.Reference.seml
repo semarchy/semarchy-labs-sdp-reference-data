@@ -1,0 +1,46 @@
+# CountryTranslationHasCountry: reference of the ReferenceData data product.
+_package: ReferenceData.references
+_type: Reference
+_name: CountryTranslationHasCountry
+label: Country of the translation
+physicalName: FK_CT_PARENT
+deletePropagation: CASCADE
+validationScope: PRE_CONSO
+oneToMany: true
+fromEntity: ReferenceData.entities.CountryTranslation.CountryTranslation
+fromRoleName: Translations
+fromRoleLabel: Translation
+fromRolePluralLabel: Translations
+toEntity: ReferenceData.entities.Country.Country
+toRoleName: Country
+toRoleLabel: Country
+toRolePhysicalName: CT_PARENT
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Country
+  label: Country
+  entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+  physicalName: CT_PARENT
+  description: The country that this row translates.
+  documentation: |
+    **Definition.** The country that this row translates.
+
+    **Format / type.** Reference to one [Country](doc://Entity:Country), through the relationship [Country of the translation](doc://Reference:CountryTranslationHasCountry); mandatory.
+
+    **Governance rules.**
+
+    - [REF-001: Country codes validated against the managed ISO 3166-1 reference](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-001)
+    - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+description: "The country that this row translates. Rules: REF-001, REF-005."
+documentation: |
+  **Definition.** The country that this row translates.
+
+  **Cardinality.** Each [Country translation](doc://Entity:CountryTranslation) points to at most one [Country](doc://Entity:Country) (role *Country*); a country has any number of translations.
+
+  **Integrity.** The reference is mandatory and checked before consolidation; deletion CASCADE: deleting a country deletes the country translations that point to it.
+
+  **Governance rules.**
+
+  - [REF-001: Country codes validated against the managed ISO 3166-1 reference](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-001)
+  - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+mandatoryValidationLabel: A CountryTranslation needs a country.

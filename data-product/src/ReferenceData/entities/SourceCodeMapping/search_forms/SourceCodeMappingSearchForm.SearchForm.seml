@@ -1,0 +1,43 @@
+# SourceCodeMappingSearchForm: search form of the ReferenceData data product.
+_package: ReferenceData.entities.SourceCodeMapping.search_forms
+_type: SearchForm
+_name: SourceCodeMappingSearchForm
+entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+label: Find source code mappings
+searchTip: Every criterion is optional.
+semQlCondition: (:SEARCH_TEXT IS NULL OR UPPER(SourceCode) LIKE '%' || UPPER(:SEARCH_TEXT) || '%' OR UPPER(StandardCode) LIKE '%' || UPPER(:SEARCH_TEXT) || '%') AND (:CODESET IS NULL OR CodeSet = :CODESET) AND (:STATUS IS NULL OR Status = :STATUS) AND (:SOURCESYSTEM_ID IS NULL OR FID_SourceSystem = :SOURCESYSTEM_ID)
+searchParameters:
+  - _type: SearchParameter
+    _name: SearchText
+    label: Search text
+    bindVariableName: SEARCH_TEXT
+    dataType: String
+    length: 200
+    displayType: TEXT_FIELD
+  - _type: SearchParameter
+    _name: CodeSet
+    label: Code set
+    bindVariableName: CODESET
+    dataType: ReferenceData.list_of_values.CodeSet
+    displayType: DROP_DOWN
+    lovDisplayMode: LABEL
+    lovSortMode: LABEL
+  - _type: SearchParameter
+    _name: Status
+    label: Status
+    bindVariableName: STATUS
+    dataType: ReferenceData.list_of_values.CodeStatus
+    displayType: DROP_DOWN
+    lovDisplayMode: LABEL
+    lovSortMode: LABEL
+  - _type: SearchParameter
+    _name: SourceSystem
+    label: Source system
+    bindVariableName: SOURCESYSTEM_ID
+    dataType: String
+    length: 20
+    displayType: VALUE_PICKER
+    lookupEntity: ReferenceData.entities.SourceSystem.SourceSystem
+    boundSelectExpression: Code
+    primaryTextExpression: Name
+    sortExpression: Name

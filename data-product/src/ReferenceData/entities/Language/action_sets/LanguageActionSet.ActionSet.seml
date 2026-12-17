@@ -1,0 +1,61 @@
+# LanguageActionSet: action set of the ReferenceData data product.
+_package: ReferenceData.entities.Language.action_sets
+_type: ActionSet
+_name: LanguageActionSet
+entity: ReferenceData.entities.Language.Language
+label: Language
+defaultActionSet: true
+actions:
+  - _type: CreateAction
+    _name: CreateAuthorLanguages
+    label: Create
+    useCustomLabel: true
+    stepper: ReferenceData.entities.Language.steppers.AuthorLanguages
+    createMultiple: false
+    createdRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: EditAction
+    _name: EditAuthorLanguages
+    label: Edit
+    useCustomLabel: true
+    stepper: ReferenceData.entities.Language.steppers.AuthorLanguages
+    multipleSelectionAllowed: true
+    availableForGoldenData: true
+    availableForMasterData: false
+    availableForErrorData: false
+    waitDialogEnabled: false
+  - _type: MassUpdateAction
+    _name: MassUpdateAuthorLanguages
+    label: Mass update
+    useCustomLabel: true
+    stepper: ReferenceData.entities.Language.steppers.AuthorLanguages
+    availableForGoldenData: true
+    availableForErrorData: false
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: StartWorkflowEntityAction
+    _name: StartLanguageChange
+    label: Request approval
+    useCustomLabel: true
+    startEvent: ReferenceData.workflows.LanguageChange.Start
+    waitDialogEnabled: false
+  - _type: ExportAction
+    _name: Export
+    label: Export
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: ImportAction
+    _name: ImportAuthorLanguages
+    label: Import
+    useCustomLabel: true
+    importMode: CREATE_AND_UPDATE
+    stepper: ReferenceData.entities.Language.steppers.AuthorLanguages
+    importedRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: BrowseGraphAction
+    _name: BrowseGraph
+    label: Browse graph
+    useCustomLabel: true
+    waitDialogEnabled: false

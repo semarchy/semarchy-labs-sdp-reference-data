@@ -1,0 +1,188 @@
+# CurrencyForm: form of the ReferenceData data product.
+_package: ReferenceData.entities.Currency.forms
+_type: Form
+_name: CurrencyForm
+entity: ReferenceData.entities.Currency.Currency
+default: true
+formTabs:
+  - _type: FormTab
+    _name: Currency
+    label: Currency
+    documentationInterpreter: LITERAL
+    visibleValue: '1'
+    visibleValueInterpreter: LITERAL
+    displayFormTabAs: ICON_LABEL
+    content:
+      - _type: FormContainer
+        _name: Columns
+        layoutDirection: ROW
+        content:
+          - _type: FormContainer
+            _name: LeftColumn
+            layoutDirection: COLUMN
+            relativeWidth: 50
+            content:
+              - _type: FormSection
+                _name: Identity
+                label: Identification
+                layoutDirection: COLUMN
+                content:
+                  - _type: IdField
+                    _name: Code
+                    value: Code
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: ISO 4217 code (for example EUR), the natural key, never changed.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: TextField
+                    _name: Name
+                    value: Name
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: English name of the currency.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: TextField
+                    _name: Symbol
+                    value: Symbol
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: Currency symbol shown with amounts and as the currency icon (for example €, $, £, ¥, CHF, kr).
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: TextField
+                    _name: Description
+                    value: Description
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: Definition of the currency.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: DateField
+                    _name: ValidFrom
+                    value: ValidFrom
+                    useCustomLabel: false
+                    dataType: DATE
+                    helperText: Date from which the code can be used.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: DateField
+                    _name: ValidTo
+                    value: ValidTo
+                    useCustomLabel: false
+                    dataType: DATE
+                    helperText: Date after which the code must no longer be used (retirement). A code is retired, never deleted.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+          - _type: FormContainer
+            _name: RightColumn
+            layoutDirection: COLUMN
+            relativeWidth: 50
+            content:
+              - _type: FormSection
+                _name: CurrencyIcon
+                label: Icon
+                layoutDirection: COLUMN
+                content:
+                  - _type: ImageField
+                    _name: SymbolIcon
+                    documentation: |
+                      **Shown here.** Icon computed from [Code](doc://Entity:Currency/Attribute:Code).
+
+                      **Definition.** ISO 4217 code (for example EUR), the natural key, never changed.
+
+                      **Format / type.** String(3); primary key, entered by the source and never changed; mandatory (checked before consolidation); business attribute type `CURRENCY_CODE`.
+
+                      **Classification.** PUBLIC.
+
+                      **Source / transformation.** Checked by the validation [ISO 4217 format](doc://Entity:Currency/Validation:SemQL.IsoCurrencyFormat).
+
+                      **Governance rules.**
+
+                      - [MOD-004: New attributes bound to a business attribute type](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/MOD-004)
+                      - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+                      - [REF-002: Currencies as ISO 4217 codes](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-002)
+                    documentationInterpreter: LITERAL
+                    value: CASE WHEN Code IN ('CAD','CHF','CZK','DKK','EUR','GBP','HUF','JPY','NOK','PLN','SEK','USD') THEN 'images://ReferenceDataIcons/' || LOWER(Code) || '.svg' ELSE 'images://mdi/cash.svg' END
+                    useCustomLabel: true
+                    label: Symbol
+                    dataType: STRING
+                    authoringMode: force-browsing
+                    componentProperties:
+                      imageSourceType: url
+                      imageSourceTypeValueInterpreter: LITERAL
+                      imageHeight: '72'
+                      imageHeightValueInterpreter: LITERAL
+                      imageMode: fit
+                      imageModeValueInterpreter: LITERAL
+                      imageAlign: middle-left
+                      imageAlignValueInterpreter: LITERAL
+              - _type: FormSection
+                _name: Details
+                label: Details
+                layoutDirection: COLUMN
+                content:
+                  - _type: TextField
+                    _name: MinorUnits
+                    value: MinorUnits
+                    useCustomLabel: false
+                    dataType: INTEGER
+                    helperText: Number of decimals (ISO 4217).
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+              - _type: FormSection
+                _name: Compliance
+                label: Status and compliance
+                layoutDirection: COLUMN
+                content:
+                  - _type: MenuField
+                    _name: Status
+                    value: Status
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: 'Status of the code: PROPOSED (Proposed, waiting for approval), ACTIVE (Active) or RETIRED (Retired).'
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                    componentProperties:
+                      displayFormat: label
+                      displayFormatValueInterpreter: LITERAL
+                      textColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #1E7B4F'' WHEN Status = ''PROPOSED'' THEN ''css: #8A5300'' ELSE ''css: #5F6B76'' END'
+                      textColorValueInterpreter: SEMQL
+                      contentBackgroundColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #E3F4EA'' WHEN Status = ''PROPOSED'' THEN ''css: #FFF1D6'' ELSE ''css: #ECEFF1'' END'
+                      contentBackgroundColorValueInterpreter: SEMQL
+                      textTypography: subtitle-2
+                      textTypographyValueInterpreter: LITERAL
+    iconUrl: images://mdi/cash-multiple.svg

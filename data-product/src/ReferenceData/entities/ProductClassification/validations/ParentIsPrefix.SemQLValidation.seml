@@ -1,0 +1,10 @@
+# ParentIsPrefix: SemQL validation on ProductClassification of the ReferenceData data product. A level-1 node has no parent; any other node has a parent whose code is a shorter prefix of its own code. This also makes cycles impossible.
+_package: ReferenceData.entities.ProductClassification.validations
+_type: SemQLValidation
+_name: ParentIsPrefix
+entity: ReferenceData.entities.ProductClassification.ProductClassification
+label: Parent is a prefix of the code
+description: "A level-1 node has no parent; any other node has a parent whose code is a shorter prefix of its own code. This also makes cycles impossible."
+validationScope: PRE_CONSO
+validationLabel: "A level-1 node has no parent; any other node needs a parent whose code starts its own code (for example N02 for N02B)."
+condition: "(LENGTH(Code) = 1 AND FID_Parent IS NULL) OR (LENGTH(Code) > 1 AND FID_Parent IS NOT NULL AND LENGTH(FID_Parent) < LENGTH(Code) AND SUBSTR(Code, 1, LENGTH(FID_Parent)) = FID_Parent)"

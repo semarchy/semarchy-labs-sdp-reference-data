@@ -1,0 +1,70 @@
+# SalesChannelCollectionView: collection view of the ReferenceData data product.
+_package: ReferenceData.entities.SalesChannel.collection_views
+_type: CollectionView
+_name: SalesChannelCollectionView
+entity: ReferenceData.entities.SalesChannel.SalesChannel
+default: true
+displayCard: ReferenceData.entities.SalesChannel.display_cards.SalesChannelDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 2
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+listShowDivider: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Sales channel
+tableRowLines: 2
+tableShowDisplayCard: true
+tableColumns:
+  - _type: IdColumn
+    _name: Code
+    value: Code
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: DateColumn
+    _name: ValidFrom
+    value: ValidFrom
+    useCustomLabel: false
+    dataType: DATE
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: DateColumn
+    _name: ValidTo
+    value: ValidTo
+    useCustomLabel: false
+    dataType: DATE
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: MenuColumn
+    _name: Status
+    value: Status
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    componentProperties:
+      displayFormat: label
+      displayFormatValueInterpreter: LITERAL
+      textColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #1E7B4F'' WHEN Status = ''PROPOSED'' THEN ''css: #8A5300'' ELSE ''css: #5F6B76'' END'
+      textColorValueInterpreter: SEMQL
+      cellBackgroundColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #E3F4EA'' WHEN Status = ''PROPOSED'' THEN ''css: #FFF1D6'' ELSE ''css: #ECEFF1'' END'
+      cellBackgroundColorValueInterpreter: SEMQL
+  - _type: TextColumn
+    _name: Name
+    value: Name
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: Description
+    value: Description
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false

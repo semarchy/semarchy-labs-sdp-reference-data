@@ -1,0 +1,13 @@
+title: Reference Data - Analytics
+palette:
+  type: MD_COLORFUL
+  shade: "500"
+navigationDrawer:
+  groups:
+  - label: Dashboards
+    items:
+    - dashboard: ReferenceOverview
+      label: Reference data overview
+      dashboardArguments: []
+requiredRole: ""
+visible: true

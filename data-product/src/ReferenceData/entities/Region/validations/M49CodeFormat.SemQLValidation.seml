@@ -1,0 +1,10 @@
+# M49CodeFormat: SemQL validation on Region of the ReferenceData data product. The code is the M49 numeric code on three digits.
+_package: ReferenceData.entities.Region.validations
+_type: SemQLValidation
+_name: M49CodeFormat
+entity: ReferenceData.entities.Region.Region
+label: UN M49 format
+description: "The code is the UN M49 numeric code on three digits, with its leading zeros (for example 039). Rules: DQ-003."
+validationScope: PRE_CONSO
+validationLabel: The region code must be three digits (UN M49), for example 039.
+condition: "LENGTH(Code) = 3 AND LENGTH(TRANSLATE(Code, '0123456789', '')) = 0"

@@ -1,0 +1,130 @@
+# RegionBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.Region.business_views
+_type: BusinessView
+_name: RegionBusinessView
+entity: ReferenceData.entities.Region.Region
+rootLabel: Geography
+rootPluralLabel: Geography
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Region
+  entity: ReferenceData.entities.Region.Region
+  actionSet: ReferenceData.entities.Region.action_sets.RegionActionSet
+  collection: ReferenceData.entities.Region.collection_views.RegionCollectionView
+  form: ReferenceData.entities.Region.forms.RegionForm
+  displayCard: ReferenceData.entities.Region.display_cards.RegionDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.Region.search_forms.RegionSearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: Code
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+  transitions:
+    - _type: BusinessViewTransition
+      _name: CountriesTab
+      label: Countries
+      pluralLabel: Countries
+      useCustomLabel: true
+      transitionPath: Countries
+      transitionType: FULLY_QUALIFIED
+      displayFormTabAs: ICON_LABEL
+      displayTransitionNodeAs: ICON_LABEL
+      businessViewEntity:
+        _type: BusinessViewEntity
+        _name: RegionCountries
+        entity: ReferenceData.entities.Country.Country
+        actionSet: ReferenceData.entities.Country.action_sets.CountryActionSet
+        collection: ReferenceData.entities.Country.collection_views.CountryCollectionView
+        form: ReferenceData.entities.Country.forms.CountryForm
+        displayCard: ReferenceData.entities.Country.display_cards.CountryDisplayCard
+        outlineVisible: false
+        displayRecordCount: ALWAYS
+        enableUserDefinedSort: true
+        overrideDefaultSort: true
+        sortExpression: Name
+        listAllowed: true
+        tableAllowed: true
+        gridAllowed: false
+        businessEntitySearchConfigs:
+          - _name: TextConfig
+            _type: BusinessEntitySearchTypeConfig
+            searchType: TEXT
+        transitions:
+          - _type: BusinessViewTransition
+            _name: TranslationsTab
+            label: Translations
+            pluralLabel: Translations
+            useCustomLabel: true
+            iconUrl: images://mdi/translate.svg
+            transitionPath: Translations
+            transitionType: FULLY_QUALIFIED
+            displayFormTabAs: ICON_LABEL
+            displayTransitionNodeAs: ICON_LABEL
+            businessViewEntity:
+              _type: BusinessViewEntity
+              _name: RegionCountryTranslations
+              entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+              actionSet: ReferenceData.entities.CountryTranslation.action_sets.CountryTranslationActionSet
+              collection: ReferenceData.entities.CountryTranslation.collection_views.CountryTranslationByCountryCollectionView
+              form: ReferenceData.entities.CountryTranslation.forms.CountryTranslationForm
+              displayCard: ReferenceData.entities.CountryTranslation.display_cards.CountryTranslationDisplayCard
+              outlineVisible: false
+              displayRecordCount: ALWAYS
+              enableUserDefinedSort: true
+              listAllowed: true
+              tableAllowed: true
+              gridAllowed: false
+              businessEntitySearchConfigs:
+                - _name: TextConfig
+                  _type: BusinessEntitySearchTypeConfig
+                  searchType: TEXT
+              overrideDefaultSort: true
+              sortExpression: Language.Code
+      iconUrl: images://mdi/earth.svg
+      visibleInFormTabCondition: any Countries has (1=1)
+      enableHierarchy: any Countries has (1=1)
+      enableHierarchyInterpreter: SEMQL
+      expandHierarchyByDefault: false
+      transitionVisible: '0'
+      transitionVisibleInterpreter: LITERAL
+    - _type: BusinessViewTransition
+      _name: ChildrenTree
+      label: Sub-regions
+      pluralLabel: Sub-regions
+      useCustomLabel: true
+      iconUrl: images://mdi/map-outline.svg
+      transitionPath: Children
+      transitionType: FULLY_QUALIFIED
+      displayFormTabAs: ICON_LABEL
+      displayTransitionNodeAs: ICON_LABEL
+      enableHierarchy: any Children has (1=1)
+      enableHierarchyInterpreter: SEMQL
+      expandHierarchyByDefault: true
+      transitionVisible: '0'
+      transitionVisibleInterpreter: LITERAL
+      businessViewEntity:
+        _type: BusinessViewEntityReference
+        ref: ReferenceData.entities.Region.business_views.RegionBusinessView.Region
+enableHierarchyView: true
+useHierarchyOnOpen: true
+rootFilter: Parent.Code IS NULL

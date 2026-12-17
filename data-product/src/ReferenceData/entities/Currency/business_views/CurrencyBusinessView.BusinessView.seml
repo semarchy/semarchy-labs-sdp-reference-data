@@ -1,0 +1,43 @@
+# CurrencyBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.Currency.business_views
+_type: BusinessView
+_name: CurrencyBusinessView
+entity: ReferenceData.entities.Currency.Currency
+rootLabel: Currencies
+rootPluralLabel: Currencies
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Currency
+  entity: ReferenceData.entities.Currency.Currency
+  actionSet: ReferenceData.entities.Currency.action_sets.CurrencyActionSet
+  collection: ReferenceData.entities.Currency.collection_views.CurrencyCollectionView
+  form: ReferenceData.entities.Currency.forms.CurrencyForm
+  displayCard: ReferenceData.entities.Currency.display_cards.CurrencyDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.Currency.search_forms.CurrencySearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: ValidFrom desc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: true
+enableHierarchyView: false
+useHierarchyOnOpen: false

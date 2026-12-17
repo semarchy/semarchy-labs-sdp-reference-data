@@ -1,0 +1,74 @@
+# CountryBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.Country.business_views
+_type: BusinessView
+_name: CountryBusinessView
+entity: ReferenceData.entities.Country.Country
+rootLabel: Countries
+rootPluralLabel: Countries
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Country
+  entity: ReferenceData.entities.Country.Country
+  actionSet: ReferenceData.entities.Country.action_sets.CountryActionSet
+  collection: ReferenceData.entities.Country.collection_views.CountryCollectionView
+  form: ReferenceData.entities.Country.forms.CountryForm
+  displayCard: ReferenceData.entities.Country.display_cards.CountryDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.Country.search_forms.CountrySearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: ValidFrom desc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: true
+  transitions:
+    - _type: BusinessViewTransition
+      _name: TranslationsTab
+      label: Translations
+      pluralLabel: Translations
+      useCustomLabel: true
+      iconUrl: images://mdi/translate.svg
+      transitionPath: Translations
+      transitionType: FULLY_QUALIFIED
+      displayFormTabAs: ICON_LABEL
+      displayTransitionNodeAs: ICON_LABEL
+      businessViewEntity:
+        _type: BusinessViewEntity
+        _name: CountryTranslations
+        entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+        actionSet: ReferenceData.entities.CountryTranslation.action_sets.CountryTranslationActionSet
+        collection: ReferenceData.entities.CountryTranslation.collection_views.CountryTranslationByCountryCollectionView
+        form: ReferenceData.entities.CountryTranslation.forms.CountryTranslationForm
+        displayCard: ReferenceData.entities.CountryTranslation.display_cards.CountryTranslationDisplayCard
+        outlineVisible: false
+        displayRecordCount: ALWAYS
+        enableUserDefinedSort: true
+        listAllowed: true
+        tableAllowed: true
+        gridAllowed: false
+        businessEntitySearchConfigs:
+          - _name: TextConfig
+            _type: BusinessEntitySearchTypeConfig
+            searchType: TEXT
+        overrideDefaultSort: true
+        sortExpression: Language.Code
+enableHierarchyView: false
+useHierarchyOnOpen: false

@@ -1,0 +1,32 @@
+# ReferenceDataRequestSearchForm: search form of the ReferenceData data product.
+_package: ReferenceData.entities.ReferenceDataRequest.search_forms
+_type: SearchForm
+_name: ReferenceDataRequestSearchForm
+entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+label: Find contribution requests
+searchTip: Every criterion is optional.
+semQlCondition: (:SEARCH_TEXT IS NULL OR UPPER(RequestKey) LIKE '%' || UPPER(:SEARCH_TEXT) || '%' OR UPPER(Subject) LIKE '%' || UPPER(:SEARCH_TEXT) || '%' OR UPPER(SourceSystemCode) LIKE '%' || UPPER(:SEARCH_TEXT) || '%') AND (:KIND IS NULL OR Kind = :KIND) AND (:STATUS IS NULL OR Status = :STATUS)
+searchParameters:
+  - _type: SearchParameter
+    _name: SearchText
+    label: Search text
+    bindVariableName: SEARCH_TEXT
+    dataType: String
+    length: 200
+    displayType: TEXT_FIELD
+  - _type: SearchParameter
+    _name: Kind
+    label: Kind
+    bindVariableName: KIND
+    dataType: ReferenceData.list_of_values.ContributionKind
+    displayType: DROP_DOWN
+    lovDisplayMode: LABEL
+    lovSortMode: LABEL
+  - _type: SearchParameter
+    _name: Status
+    label: Status
+    bindVariableName: STATUS
+    dataType: ReferenceData.list_of_values.ContributionStatus
+    displayType: DROP_DOWN
+    lovDisplayMode: LABEL
+    lovSortMode: LABEL

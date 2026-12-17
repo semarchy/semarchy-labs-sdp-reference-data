@@ -1,0 +1,43 @@
+# ApproveSalesChannel: stepper on SalesChannel of the ReferenceData data product. Approval task of the data owner; the ApproveChange enricher activates the code.
+_package: ReferenceData.entities.SalesChannel.steppers
+_type: Stepper
+_name: ApproveSalesChannel
+entity: ReferenceData.entities.SalesChannel.SalesChannel
+label: Approve sales channels
+rootStep:
+  _type: CollectionStep
+  _name: SalesChannels
+  label: Sales channels
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.SalesChannel.collection_views.SalesChannelCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: SalesChannel
+      label: Sales channel
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.SalesChannel.forms.SalesChannelForm.SalesChannel
+      formStepEnrichers:
+        - enricher: ReferenceData.entities.SalesChannel.enrichers.ApproveChange
+          executedOnFormOpen: true
+      stepTriggers:
+        - _type: StepEnricherTrigger
+          _name: PrepareApproval
+          description: Runs the ApproveChange enricher when the data owner enters the step.
+          enricher: ReferenceData.entities.SalesChannel.enrichers.ApproveChange
+          event: ON_STEP_ENTER

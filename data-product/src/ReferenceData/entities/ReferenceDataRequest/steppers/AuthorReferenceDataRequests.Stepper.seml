@@ -1,0 +1,65 @@
+# AuthorReferenceDataRequests: stepper of the ReferenceData data product. Four steps: request, what is missing, evidence, decision (edit only).
+_package: ReferenceData.entities.ReferenceDataRequest.steppers
+_type: Stepper
+_name: AuthorReferenceDataRequests
+entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+label: Submit a contribution request
+rootStep:
+  _type: CollectionStep
+  _name: ReferenceDataRequests
+  label: Contribution requests
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.ReferenceDataRequest.collection_views.ReferenceDataRequestCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+  - _type: FormStep
+    _name: RequestStep
+    label: Request
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: ReferenceData.entities.ReferenceDataRequest.forms.ReferenceDataRequestForm.Request
+    formStepEnrichers:
+      - enricher: ReferenceData.entities.ReferenceDataRequest.enrichers.StartReview
+        executedOnFormOpen: true
+  - _type: FormStep
+    _name: MissingStep
+    label: What is missing
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: ReferenceData.entities.ReferenceDataRequest.forms.ReferenceDataRequestForm.Missing
+  - _type: FormStep
+    _name: EvidenceStep
+    label: Evidence
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: ReferenceData.entities.ReferenceDataRequest.forms.ReferenceDataRequestForm.Evidence
+  - _type: FormStep
+    _name: DecisionStep
+    label: Decision
+    canFinishSubLevel: true
+    enabledOnParentCreate: false
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: ReferenceData.entities.ReferenceDataRequest.forms.ReferenceDataRequestForm.Decision
+description: 'A person reports a gap by hand: what is asked, what is missing, the evidence. In the Contribution review workflow, the steward and the data owner record the status and the review note in the Decision step.'

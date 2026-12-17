@@ -1,0 +1,161 @@
+# SourceCodeMappingForm: form of the ReferenceData data product.
+_package: ReferenceData.entities.SourceCodeMapping.forms
+_type: Form
+_name: SourceCodeMappingForm
+entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+default: true
+formTabs:
+  - _type: FormTab
+    _name: SourceCodeMapping
+    label: Source code mapping
+    documentationInterpreter: LITERAL
+    visibleValue: '1'
+    visibleValueInterpreter: LITERAL
+    displayFormTabAs: ICON_LABEL
+    content:
+      - _type: FormContainer
+        _name: Columns
+        layoutDirection: ROW
+        content:
+          - _type: FormContainer
+            _name: LeftColumn
+            layoutDirection: COLUMN
+            relativeWidth: 50
+            content:
+              - _type: FormSection
+                _name: Identity
+                label: Identification
+                layoutDirection: COLUMN
+                content:
+                  - _type: TextField
+                    _name: SourceCode
+                    value: SourceCode
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: Code as sent by the source system.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: TextField
+                    _name: StandardCode
+                    value: StandardCode
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: Standard code of the code set that the source code means.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: DateField
+                    _name: ValidFrom
+                    value: ValidFrom
+                    useCustomLabel: false
+                    dataType: DATE
+                    helperText: Date from which the mapping applies.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: DateField
+                    _name: ValidTo
+                    value: ValidTo
+                    useCustomLabel: false
+                    dataType: DATE
+                    helperText: Date after which the mapping no longer applies.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: IdField
+                    _name: ID
+                    value: ID
+                    useCustomLabel: false
+                    dataType: LONG_INTEGER
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+          - _type: FormContainer
+            _name: RightColumn
+            layoutDirection: COLUMN
+            relativeWidth: 50
+            content:
+              - _type: FormSection
+                _name: Preferences
+                label: Classification
+                layoutDirection: COLUMN
+                content:
+                  - _type: MenuField
+                    _name: CodeSet
+                    value: CodeSet
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: Code set of the standard code.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+              - _type: FormSection
+                _name: Compliance
+                label: Status and compliance
+                layoutDirection: COLUMN
+                content:
+                  - _type: MenuField
+                    _name: Status
+                    value: Status
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: PROPOSED until approved by the data owner, then ACTIVE; RETIRED when no longer used.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                    componentProperties:
+                      displayFormat: label
+                      displayFormatValueInterpreter: LITERAL
+                      textColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #1E7B4F'' WHEN Status = ''PROPOSED'' THEN ''css: #8A5300'' ELSE ''css: #5F6B76'' END'
+                      textColorValueInterpreter: SEMQL
+                      contentBackgroundColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #E3F4EA'' WHEN Status = ''PROPOSED'' THEN ''css: #FFF1D6'' ELSE ''css: #ECEFF1'' END'
+                      contentBackgroundColorValueInterpreter: SEMQL
+                      textTypography: subtitle-2
+                      textTypographyValueInterpreter: LITERAL
+              - _type: FormSection
+                _name: Links
+                label: Relationships
+                layoutDirection: COLUMN
+                content:
+                  - _type: ReferenceField
+                    _name: FDN_SourceSystem
+                    documentation: |
+                      **Definition.** The source system that sends the source code.
+
+                      **Format / type.** Reference to one [Source system](doc://Entity:SourceSystem), through the relationship [Source system of the mapping](doc://Reference:SourceCodeMappingHasSourceSystem); mandatory.
+                    documentationInterpreter: LITERAL
+                    value: FDN_SourceSystem
+                    useCustomLabel: true
+                    label: Source system
+                    dataType: STRING
+                    referencedEntity: ReferenceData.entities.SourceSystem.SourceSystem
+                    displayCard: ReferenceData.entities.SourceSystem.display_cards.SourceSystemDisplayCard
+                    helperText: The source system that sends the source code.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+    iconUrl: images://mdi/swap-horizontal.svg

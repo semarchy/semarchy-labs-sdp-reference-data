@@ -1,0 +1,19 @@
+# LanguageDisplayCard: display card of the ReferenceData data product.
+_package: ReferenceData.entities.Language.display_cards
+_type: DisplayCard
+_name: LanguageDisplayCard
+entity: ReferenceData.entities.Language.Language
+default: true
+primaryTextExpression: Name
+secondaryTextExpression: '''ISO 639-1 '' || Code'
+primaryImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: SEMQL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+avatarImageValue: CASE WHEN Code = 'en' THEN 'images://ReferenceDataIcons/gb-sq.svg' WHEN Code = 'fr' THEN 'images://ReferenceDataIcons/fr-sq.svg' WHEN Code = 'de' THEN 'images://ReferenceDataIcons/de-sq.svg' WHEN Code = 'es' THEN 'images://ReferenceDataIcons/es-sq.svg' WHEN Code = 'it' THEN 'images://ReferenceDataIcons/it-sq.svg' WHEN Code = 'nl' THEN 'images://ReferenceDataIcons/nl-sq.svg' WHEN Code = 'pt' THEN 'images://ReferenceDataIcons/pt-sq.svg' WHEN Code = 'pl' THEN 'images://ReferenceDataIcons/pl-sq.svg' WHEN Code = 'sv' THEN 'images://ReferenceDataIcons/se-sq.svg' WHEN Code = 'da' THEN 'images://ReferenceDataIcons/dk-sq.svg' WHEN Code = 'nb' THEN 'images://ReferenceDataIcons/no-sq.svg' WHEN Code = 'no' THEN 'images://ReferenceDataIcons/no-sq.svg' WHEN Code = 'fi' THEN 'images://ReferenceDataIcons/fi-sq.svg' WHEN Code = 'cs' THEN 'images://ReferenceDataIcons/cz-sq.svg' WHEN Code = 'sk' THEN 'images://ReferenceDataIcons/sk-sq.svg' WHEN Code = 'sl' THEN 'images://ReferenceDataIcons/si-sq.svg' WHEN Code = 'hu' THEN 'images://ReferenceDataIcons/hu-sq.svg' WHEN Code = 'ro' THEN 'images://ReferenceDataIcons/ro-sq.svg' WHEN Code = 'bg' THEN 'images://ReferenceDataIcons/bg-sq.svg' WHEN Code = 'el' THEN 'images://ReferenceDataIcons/gr-sq.svg' WHEN Code = 'ja' THEN 'images://ReferenceDataIcons/jp-sq.svg' WHEN Code = 'zh' THEN 'images://ReferenceDataIcons/cn-sq.svg' ELSE 'images://mdi/translate.svg' END

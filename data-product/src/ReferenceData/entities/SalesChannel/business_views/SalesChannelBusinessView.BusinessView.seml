@@ -1,0 +1,43 @@
+# SalesChannelBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.SalesChannel.business_views
+_type: BusinessView
+_name: SalesChannelBusinessView
+entity: ReferenceData.entities.SalesChannel.SalesChannel
+rootLabel: Sales channels
+rootPluralLabel: Sales channels
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: SalesChannel
+  entity: ReferenceData.entities.SalesChannel.SalesChannel
+  actionSet: ReferenceData.entities.SalesChannel.action_sets.SalesChannelActionSet
+  collection: ReferenceData.entities.SalesChannel.collection_views.SalesChannelCollectionView
+  form: ReferenceData.entities.SalesChannel.forms.SalesChannelForm
+  displayCard: ReferenceData.entities.SalesChannel.display_cards.SalesChannelDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.SalesChannel.search_forms.SalesChannelSearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: ValidFrom desc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+enableHierarchyView: false
+useHierarchyOnOpen: false

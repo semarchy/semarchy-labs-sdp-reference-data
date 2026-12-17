@@ -1,0 +1,31 @@
+label: Reference data overview
+parameters: []
+tabs:
+- name: Overview
+  label: Overview
+  displayAs: LABEL
+  content:
+  - type: CHART
+    name: Active
+    chart: KpiActiveCodes
+    label: null
+    cells: 4
+    height: 180
+  - type: CHART
+    name: Expiring
+    chart: KpiExpiringSoon
+    label: null
+    cells: 4
+    height: 180
+  - type: CHART
+    name: Unmapped
+    chart: KpiUnmapped
+    label: null
+    cells: 4
+    height: 180
+  - type: CHART
+    name: BySet
+    chart: CodesBySetStatus
+    label: null
+    cells: 12
+    height: 420

@@ -1,0 +1,24 @@
+{
+  "name": "semarchy-labs-sdp-reference-data",
+  "owner": {
+    "name": "Semarchy"
+  },
+  "metadata": {
+    "description": "Semarchy Labs (experimental, not supported): governed reference data for Semarchy data products: lookups, source code mappings, proposals for review.",
+    "version": "0.4.0"
+  },
+  "plugins": [
+    {
+      "name": "sdp-reference-data",
+      "source": "./",
+      "description": "Use the governed reference data of a Semarchy tenant (ReferenceData data product): look up code sets, resolve source values through the source code mappings, and propose missing mappings or codes for review.",
+      "version": "0.4.0",
+      "keywords": [
+        "semarchy",
+        "reference-data",
+        "mdm",
+        "code-sets"
+      ]
+    }
+  ]
+}

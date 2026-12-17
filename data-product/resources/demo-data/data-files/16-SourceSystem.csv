@@ -1,0 +1,6 @@
+Code,Name,Description
+ERP_FR,ERP France,SAP ERP of the French affiliate
+ERP_DE,ERP Germany,SAP ERP of the German affiliate
+REG,Regulatory system,Regulatory information management system
+CRM,CRM,Field force CRM
+DIST_MEDIPHAR,Distributor Medipharm,Catalog feed of the wholesaler Medipharm (fictitious)

@@ -1,0 +1,10 @@
+# IsoLanguageFormat: SemQL validation on Language of the ReferenceData data product. Language codes are two lowercase letters (ISO 639-1).
+_package: ReferenceData.entities.Language.validations
+_type: SemQLValidation
+_name: IsoLanguageFormat
+entity: ReferenceData.entities.Language.Language
+label: ISO 639-1 format
+description: "Language codes are two lowercase letters (ISO 639-1). Rules: DQ-003, REF-003."
+validationScope: PRE_CONSO
+validationLabel: The language code must be two lowercase letters (ISO 639-1).
+condition: "LENGTH(Code) = 2 AND Code = LOWER(Code)"

@@ -1,0 +1,71 @@
+# CountryTranslationActionSet: action set of the ReferenceData data product.
+_package: ReferenceData.entities.CountryTranslation.action_sets
+_type: ActionSet
+_name: CountryTranslationActionSet
+entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+label: Country translation
+defaultActionSet: true
+actions:
+  - _type: CreateAction
+    _name: CreateAuthorCountryTranslations
+    label: Create
+    useCustomLabel: true
+    stepper: ReferenceData.entities.CountryTranslation.steppers.AuthorCountryTranslations
+    createMultiple: false
+    createdRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: EditAction
+    _name: EditAuthorCountryTranslations
+    label: Edit
+    useCustomLabel: true
+    stepper: ReferenceData.entities.CountryTranslation.steppers.AuthorCountryTranslations
+    multipleSelectionAllowed: true
+    availableForGoldenData: true
+    availableForMasterData: false
+    availableForErrorData: false
+    waitDialogEnabled: false
+  - _type: MassUpdateAction
+    _name: MassUpdateAuthorCountryTranslations
+    label: Mass update
+    useCustomLabel: true
+    stepper: ReferenceData.entities.CountryTranslation.steppers.AuthorCountryTranslations
+    availableForGoldenData: true
+    availableForErrorData: false
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: DeleteAction
+    _name: Delete
+    label: Delete
+    useCustomLabel: true
+    multipleSelectionAllowed: true
+    deleteType: HARD_DELETE
+    availableForGoldenData: true
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: ExportAction
+    _name: Export
+    label: Export
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: ImportAction
+    _name: ImportAuthorCountryTranslations
+    label: Import
+    useCustomLabel: true
+    importMode: CREATE_AND_UPDATE
+    stepper: ReferenceData.entities.CountryTranslation.steppers.AuthorCountryTranslations
+    importedRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: BrowseGraphAction
+    _name: BrowseGraph
+    label: Browse graph
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: CopyAction
+    _name: CopyAuthorCountryTranslations
+    label: Copy
+    useCustomLabel: true
+    stepper: ReferenceData.entities.CountryTranslation.steppers.AuthorCountryTranslations
+    multipleSelectionAllowed: true
+    waitDialogEnabled: false

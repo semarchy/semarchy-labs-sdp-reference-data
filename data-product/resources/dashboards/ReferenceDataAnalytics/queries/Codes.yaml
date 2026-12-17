@@ -1,0 +1,51 @@
+# Codes: one row per code of every code set of ReferenceData (golden data), with its status, expiry and whether an active mapping points to it.
+dataSource: ReferenceData
+sql: "select 'Country' as \"Code set\", co.co_code as \"Code\",\n       case co.co_status when 'ACTIVE' then 'Active' when 'PROPOSED' then 'Proposed' when 'RETIRED' then 'Retired' else '(not set)' end as \"Status\",\n       case when co.co_valid_to is not null and co.co_valid_to > current_date and co.co_valid_to <= current_date + 90 then 'Yes' else 'No' end as \"Expires within 90 days\",\n       case when exists (select 1 from gd_rd_code_mapping m where m.cm_code_set = 'COUNTRY' and m.cm_std_code = co.co_code and m.cm_status = 'ACTIVE') then 'Yes' else 'No' end as \"Mapped\",\n       1 as \"Codes\"\n  from gd_rd_country co\nunion all\nselect 'Currency' as \"Code set\", cu.cu_code as \"Code\",\n       case cu.cu_status when 'ACTIVE' then 'Active' when 'PROPOSED' then 'Proposed' when 'RETIRED' then 'Retired' else '(not set)' end as \"Status\",\n       case when cu.cu_valid_to is not null and cu.cu_valid_to > current_date and cu.cu_valid_to <= current_date + 90 then 'Yes' else 'No' end as \"Expires within 90 days\",\n       case when exists (select 1 from gd_rd_code_mapping m where m.cm_code_set = 'CURRENCY' and m.cm_std_code = cu.cu_code and m.cm_status = 'ACTIVE') then 'Yes' else 'No' end as \"Mapped\",\n       1 as \"Codes\"\n  from gd_rd_currency cu\nunion all\nselect 'Language' as \"Code set\", la.la_code as \"Code\",\n       case la.la_status when 'ACTIVE' then 'Active' when 'PROPOSED' then 'Proposed' when 'RETIRED' then 'Retired' else '(not set)' end as \"Status\",\n       case when la.la_valid_to is not null and la.la_valid_to > current_date and la.la_valid_to <= current_date + 90 then 'Yes' else 'No' end as \"Expires within 90 days\",\n       case when exists (select 1 from gd_rd_code_mapping m where m.cm_code_set = 'LANGUAGE' and m.cm_std_code = la.la_code and m.cm_status = 'ACTIVE') then 'Yes' else 'No' end as \"Mapped\",\n       1 as \"Codes\"\n  from gd_rd_language la\nunion all\nselect 'Sales channel' as \"Code set\", sc.sc_code as \"Code\",\n       case sc.sc_status when 'ACTIVE' then 'Active' when 'PROPOSED' then 'Proposed' when 'RETIRED' then 'Retired' else '(not set)' end as \"Status\",\n       case when sc.sc_valid_to is not null and sc.sc_valid_to > current_date and sc.sc_valid_to <= current_date + 90 then 'Yes' else 'No' end as \"Expires within 90 days\",\n       case when exists (select 1 from gd_rd_code_mapping m where m.cm_code_set = 'SALES_CHANNEL' and m.cm_std_code = sc.sc_code and m.cm_status = 'ACTIVE') then 'Yes' else 'No' end as \"Mapped\",\n       1 as \"Codes\"\n  from gd_rd_sales_channel sc\nunion all\nselect 'Specialty' as \"Code set\", sp.sp_code as \"Code\",\n       case sp.sp_status when 'ACTIVE' then 'Active' when 'PROPOSED' then 'Proposed' when 'RETIRED' then 'Retired' else '(not set)' end as \"Status\",\n       case when sp.sp_valid_to is not null and sp.sp_valid_to > current_date and sp.sp_valid_to <= current_date + 90 then 'Yes' else 'No' end as \"Expires within 90 days\",\n       case when exists (select 1 from gd_rd_code_mapping m where m.cm_code_set = 'SPECIALTY' and m.cm_std_code = sp.sp_code and m.cm_status = 'ACTIVE') then 'Yes' else 'No' end as \"Mapped\",\n       1 as \"Codes\"\n  from gd_rd_specialty sp\nunion all\nselect 'Healthcare organisation type' as \"Code set\", ht.ht_code as \"Code\",\n       case ht.ht_status when 'ACTIVE' then 'Active' when 'PROPOSED' then 'Proposed' when 'RETIRED' then 'Retired' else '(not set)' end as \"Status\",\n       case when ht.ht_valid_to is not null and ht.ht_valid_to > current_date and ht.ht_valid_to <= current_date + 90 then 'Yes' else 'No' end as \"Expires within 90 days\",\n       case when exists (select 1 from gd_rd_code_mapping m where m.cm_code_set = 'HCO_TYPE' and m.cm_std_code = ht.ht_code and m.cm_status = 'ACTIVE') then 'Yes' else 'No' end as \"Mapped\",\n       1 as \"Codes\"\n  from gd_rd_hco_type ht\nunion all\nselect 'Product classification' as \"Code set\", pc.pc_code as \"Code\",\n       case pc.pc_status when 'ACTIVE' then 'Active' when 'PROPOSED' then 'Proposed' when 'RETIRED' then 'Retired' else '(not set)' end as \"Status\",\n       case when pc.pc_valid_to is not null and pc.pc_valid_to > current_date and pc.pc_valid_to <= current_date + 90 then 'Yes' else 'No' end as \"Expires within 90 days\",\n       case when exists (select 1 from gd_rd_code_mapping m where m.cm_code_set = 'PRODUCT_CLASSIFICATION' and m.cm_std_code = pc.pc_code and m.cm_status = 'ACTIVE') then 'Yes' else 'No' end as \"Mapped\",\n       1 as \"Codes\"\n  from gd_rd_product_class pc\nunion all\nselect 'Dosage form' as \"Code set\", df.df_code as \"Code\",\n       case df.df_status when 'ACTIVE' then 'Active' when 'PROPOSED' then 'Proposed' when 'RETIRED' then 'Retired' else '(not set)' end as \"Status\",\n       case when df.df_valid_to is not null and df.df_valid_to > current_date and df.df_valid_to <= current_date + 90 then 'Yes' else 'No' end as \"Expires within 90 days\",\n       case when exists (select 1 from gd_rd_code_mapping m where m.cm_code_set = 'DOSAGE_FORM' and m.cm_std_code = df.df_code and m.cm_status = 'ACTIVE') then 'Yes' else 'No' end as \"Mapped\",\n       1 as \"Codes\"\n  from gd_rd_dosage_form df\nunion all\nselect 'Route of administration' as \"Code set\", ro.ro_code as \"Code\",\n       case ro.ro_status when 'ACTIVE' then 'Active' when 'PROPOSED' then 'Proposed' when 'RETIRED' then 'Retired' else '(not set)' end as \"Status\",\n       case when ro.ro_valid_to is not null and ro.ro_valid_to > current_date and ro.ro_valid_to <= current_date + 90 then 'Yes' else 'No' end as \"Expires within 90 days\",\n       case when exists (select 1 from gd_rd_code_mapping m where m.cm_code_set = 'ROUTE' and m.cm_std_code = ro.ro_code and m.cm_status = 'ACTIVE') then 'Yes' else 'No' end as \"Mapped\",\n       1 as \"Codes\"\n  from gd_rd_route ro\nunion all\nselect 'Unit of measure' as \"Code set\", un.un_code as \"Code\",\n       case un.un_status when 'ACTIVE' then 'Active' when 'PROPOSED' then 'Proposed' when 'RETIRED' then 'Retired' else '(not set)' end as \"Status\",\n       case when un.un_valid_to is not null and un.un_valid_to > current_date and un.un_valid_to <= current_date + 90 then 'Yes' else 'No' end as \"Expires within 90 days\",\n       case when exists (select 1 from gd_rd_code_mapping m where m.cm_code_set = 'UNIT' and m.cm_std_code = un.un_code and m.cm_status = 'ACTIVE') then 'Yes' else 'No' end as \"Mapped\",\n       1 as \"Codes\"\n  from gd_rd_unit un"
+attributes:
+  Code set:
+    dataType: TEXT
+    usableAsMeasure: false
+    usableAsDimension: true
+    usableAsTimeDimension: false
+    showInDrilldown: true
+    sortable: true
+  Code:
+    dataType: TEXT
+    usableAsMeasure: false
+    usableAsDimension: true
+    usableAsTimeDimension: false
+    showInDrilldown: true
+    sortable: true
+  Status:
+    dataType: TEXT
+    usableAsMeasure: false
+    usableAsDimension: true
+    usableAsTimeDimension: false
+    showInDrilldown: true
+    sortable: true
+  Expires within 90 days:
+    dataType: TEXT
+    usableAsMeasure: false
+    usableAsDimension: true
+    usableAsTimeDimension: false
+    showInDrilldown: true
+    sortable: true
+  Mapped:
+    dataType: TEXT
+    usableAsMeasure: false
+    usableAsDimension: true
+    usableAsTimeDimension: false
+    showInDrilldown: true
+    sortable: true
+  Codes:
+    dataType: NUMBER
+    usableAsMeasure: true
+    usableAsDimension: false
+    usableAsTimeDimension: false
+    showInDrilldown: false
+    sortable: true
+    format:
+      decimalPlaces: 0
+      showThousandsSeparator: true
+queryActions: []
+exportEnabled: true

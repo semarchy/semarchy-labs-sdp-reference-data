@@ -1,0 +1,7 @@
+# RDM: publisher of the ReferenceData data product.
+_package: ReferenceData.publishers
+_type: Publisher
+_name: RDM
+label: Reference data app
+active: true
+code: RDM

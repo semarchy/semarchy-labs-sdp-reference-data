@@ -1,0 +1,231 @@
+# ClassificationTree: named query of the ReferenceData data product. Returns the active product classification as a tree: level-1 nodes with their children down to level 5 (chemical substance), each with its translations.
+_package: ReferenceData.named_queries
+_type: NamedQuery
+_name: ClassificationTree
+active: true
+description: "Returns the active product classification as a tree: level-1 nodes with their children down to level 5 (chemical substance), each with its translations. Rules: AI-001, META-001.\n\nAI agent instructions: use it to place a product in the classification or to roll products up by therapeutic group; join with a product data product on the classification code."
+defaultLimit: 500
+rootQueryObject: ReferenceData.named_queries.ClassificationTree.Level1
+filter: "Level = 1 AND Status = 'ACTIVE' AND (ValidFrom IS NULL OR ValidFrom <= CURRENT_DATE()) AND (ValidTo IS NULL OR ValidTo > CURRENT_DATE())"
+sort: Code
+queryObjects:
+- _type: QueryObject
+  _name: Level1
+  entity: ReferenceData.entities.ProductClassification.ProductClassification
+  description: Classification node of level 1.
+  objectProperties:
+  - _type: ObjectProperty
+    _name: Code
+    type: VALUE
+    semQlExpression: Code
+  - _type: ObjectProperty
+    _name: Name
+    type: VALUE
+    semQlExpression: Name
+  - _type: ObjectProperty
+    _name: Description
+    type: VALUE
+    semQlExpression: Description
+  - _type: ObjectProperty
+    _name: Level
+    type: VALUE
+    semQlExpression: Level
+  - _type: ObjectProperty
+    _name: ValidFrom
+    type: VALUE
+    semQlExpression: ValidFrom
+  - _type: ObjectProperty
+    _name: ValidTo
+    type: VALUE
+    semQlExpression: ValidTo
+  - _type: ObjectProperty
+    _name: Translations
+    type: MULTI_RECORDS
+    semQlExpression: Translations
+    targetObject: ReferenceData.named_queries.ClassificationTree.Translation
+    sort: Language.Code
+  - _type: ObjectProperty
+    _name: Children
+    type: MULTI_RECORDS
+    semQlExpression: Children
+    targetObject: ReferenceData.named_queries.ClassificationTree.Level2
+    sort: Code
+    filter: "Status = 'ACTIVE' AND (ValidFrom IS NULL OR ValidFrom <= CURRENT_DATE()) AND (ValidTo IS NULL OR ValidTo > CURRENT_DATE())"
+- _type: QueryObject
+  _name: Level2
+  entity: ReferenceData.entities.ProductClassification.ProductClassification
+  description: Classification node of level 2.
+  objectProperties:
+  - _type: ObjectProperty
+    _name: Code
+    type: VALUE
+    semQlExpression: Code
+  - _type: ObjectProperty
+    _name: Name
+    type: VALUE
+    semQlExpression: Name
+  - _type: ObjectProperty
+    _name: Description
+    type: VALUE
+    semQlExpression: Description
+  - _type: ObjectProperty
+    _name: Level
+    type: VALUE
+    semQlExpression: Level
+  - _type: ObjectProperty
+    _name: ValidFrom
+    type: VALUE
+    semQlExpression: ValidFrom
+  - _type: ObjectProperty
+    _name: ValidTo
+    type: VALUE
+    semQlExpression: ValidTo
+  - _type: ObjectProperty
+    _name: Translations
+    type: MULTI_RECORDS
+    semQlExpression: Translations
+    targetObject: ReferenceData.named_queries.ClassificationTree.Translation
+    sort: Language.Code
+  - _type: ObjectProperty
+    _name: Children
+    type: MULTI_RECORDS
+    semQlExpression: Children
+    targetObject: ReferenceData.named_queries.ClassificationTree.Level3
+    sort: Code
+    filter: "Status = 'ACTIVE' AND (ValidFrom IS NULL OR ValidFrom <= CURRENT_DATE()) AND (ValidTo IS NULL OR ValidTo > CURRENT_DATE())"
+- _type: QueryObject
+  _name: Level3
+  entity: ReferenceData.entities.ProductClassification.ProductClassification
+  description: Classification node of level 3 (pharmacological subgroup).
+  objectProperties:
+  - _type: ObjectProperty
+    _name: Code
+    type: VALUE
+    semQlExpression: Code
+  - _type: ObjectProperty
+    _name: Name
+    type: VALUE
+    semQlExpression: Name
+  - _type: ObjectProperty
+    _name: Description
+    type: VALUE
+    semQlExpression: Description
+  - _type: ObjectProperty
+    _name: Level
+    type: VALUE
+    semQlExpression: Level
+  - _type: ObjectProperty
+    _name: ValidFrom
+    type: VALUE
+    semQlExpression: ValidFrom
+  - _type: ObjectProperty
+    _name: ValidTo
+    type: VALUE
+    semQlExpression: ValidTo
+  - _type: ObjectProperty
+    _name: Translations
+    type: MULTI_RECORDS
+    semQlExpression: Translations
+    targetObject: ReferenceData.named_queries.ClassificationTree.Translation
+    sort: Language.Code
+  - _type: ObjectProperty
+    _name: Children
+    type: MULTI_RECORDS
+    semQlExpression: Children
+    targetObject: ReferenceData.named_queries.ClassificationTree.Level4
+    sort: Code
+    filter: "Status = 'ACTIVE' AND (ValidFrom IS NULL OR ValidFrom <= CURRENT_DATE()) AND (ValidTo IS NULL OR ValidTo > CURRENT_DATE())"
+- _type: QueryObject
+  _name: Level4
+  entity: ReferenceData.entities.ProductClassification.ProductClassification
+  description: Classification node of level 4 (chemical subgroup).
+  objectProperties:
+  - _type: ObjectProperty
+    _name: Code
+    type: VALUE
+    semQlExpression: Code
+  - _type: ObjectProperty
+    _name: Name
+    type: VALUE
+    semQlExpression: Name
+  - _type: ObjectProperty
+    _name: Description
+    type: VALUE
+    semQlExpression: Description
+  - _type: ObjectProperty
+    _name: Level
+    type: VALUE
+    semQlExpression: Level
+  - _type: ObjectProperty
+    _name: ValidFrom
+    type: VALUE
+    semQlExpression: ValidFrom
+  - _type: ObjectProperty
+    _name: ValidTo
+    type: VALUE
+    semQlExpression: ValidTo
+  - _type: ObjectProperty
+    _name: Translations
+    type: MULTI_RECORDS
+    semQlExpression: Translations
+    targetObject: ReferenceData.named_queries.ClassificationTree.Translation
+    sort: Language.Code
+  - _type: ObjectProperty
+    _name: Children
+    type: MULTI_RECORDS
+    semQlExpression: Children
+    targetObject: ReferenceData.named_queries.ClassificationTree.Level5
+    sort: Code
+    filter: "Status = 'ACTIVE' AND (ValidFrom IS NULL OR ValidFrom <= CURRENT_DATE()) AND (ValidTo IS NULL OR ValidTo > CURRENT_DATE())"
+- _type: QueryObject
+  _name: Level5
+  entity: ReferenceData.entities.ProductClassification.ProductClassification
+  description: Classification node of level 5 (chemical substance).
+  objectProperties:
+  - _type: ObjectProperty
+    _name: Code
+    type: VALUE
+    semQlExpression: Code
+  - _type: ObjectProperty
+    _name: Name
+    type: VALUE
+    semQlExpression: Name
+  - _type: ObjectProperty
+    _name: Description
+    type: VALUE
+    semQlExpression: Description
+  - _type: ObjectProperty
+    _name: Level
+    type: VALUE
+    semQlExpression: Level
+  - _type: ObjectProperty
+    _name: ValidFrom
+    type: VALUE
+    semQlExpression: ValidFrom
+  - _type: ObjectProperty
+    _name: ValidTo
+    type: VALUE
+    semQlExpression: ValidTo
+  - _type: ObjectProperty
+    _name: Translations
+    type: MULTI_RECORDS
+    semQlExpression: Translations
+    targetObject: ReferenceData.named_queries.ClassificationTree.Translation
+    sort: Language.Code
+- _type: QueryObject
+  _name: Translation
+  entity: ReferenceData.entities.ProductClassificationTranslation.ProductClassificationTranslation
+  description: Name in one language.
+  objectProperties:
+  - _type: ObjectProperty
+    _name: LanguageCode
+    type: VALUE
+    semQlExpression: Language.Code
+  - _type: ObjectProperty
+    _name: Label
+    type: VALUE
+    semQlExpression: Label
+  - _type: ObjectProperty
+    _name: Description
+    type: VALUE
+    semQlExpression: Description

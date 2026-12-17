@@ -1,0 +1,170 @@
+# INTEGRATE_ALL: certification job of the ReferenceData data product. Certifies every entity, languages first, then code sets, translations and mappings.
+_package: ReferenceData.jobs
+_type: CertificationJob
+_name: INTEGRATE_ALL
+jobType: INTEGRATION
+queueName: ReferenceData
+description: 'Certifies every entity of Reference Data: languages first, then code sets, translations and mappings. Used by REST loads, steppers and workflows.'
+modelTasks:
+  - _type: ModelJobTask
+    _name: Language
+    entity: ReferenceData.entities.Language.Language
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: Region
+    entity: ReferenceData.entities.Region.Region
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: Country
+    entity: ReferenceData.entities.Country.Country
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: Currency
+    entity: ReferenceData.entities.Currency.Currency
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: SalesChannel
+    entity: ReferenceData.entities.SalesChannel.SalesChannel
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: Specialty
+    entity: ReferenceData.entities.Specialty.Specialty
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: HcoType
+    entity: ReferenceData.entities.HcoType.HcoType
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: ProductClassification
+    entity: ReferenceData.entities.ProductClassification.ProductClassification
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: DosageForm
+    entity: ReferenceData.entities.DosageForm.DosageForm
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: RouteOfAdministration
+    entity: ReferenceData.entities.RouteOfAdministration.RouteOfAdministration
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: UnitOfMeasure
+    entity: ReferenceData.entities.UnitOfMeasure.UnitOfMeasure
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: CountryTranslation
+    entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: ProductClassificationTranslation
+    entity: ReferenceData.entities.ProductClassificationTranslation.ProductClassificationTranslation
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: DosageFormTranslation
+    entity: ReferenceData.entities.DosageFormTranslation.DosageFormTranslation
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: SpecialtyTranslation
+    entity: ReferenceData.entities.SpecialtyTranslation.SpecialtyTranslation
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: SourceSystem
+    entity: ReferenceData.entities.SourceSystem.SourceSystem
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: SourceCodeMapping
+    entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true
+  - _type: ModelJobTask
+    _name: ReferenceDataRequest
+    entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+    sourceDataEnrichmentEnabled: true
+    sourceValidationEnabled: true
+    matchEnabled: true
+    consolidationEnabled: true
+    consolidatedDataEnrichmentEnabled: true
+    postConsoValidationEnabled: true

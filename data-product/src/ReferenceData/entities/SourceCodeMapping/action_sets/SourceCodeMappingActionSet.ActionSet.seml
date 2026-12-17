@@ -1,0 +1,68 @@
+# SourceCodeMappingActionSet: action set of the ReferenceData data product.
+_package: ReferenceData.entities.SourceCodeMapping.action_sets
+_type: ActionSet
+_name: SourceCodeMappingActionSet
+entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+label: Source code mapping
+defaultActionSet: true
+actions:
+  - _type: CreateAction
+    _name: CreateAuthorSourceCodeMappings
+    label: Create
+    useCustomLabel: true
+    stepper: ReferenceData.entities.SourceCodeMapping.steppers.AuthorSourceCodeMappings
+    createMultiple: false
+    createdRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: EditAction
+    _name: EditAuthorSourceCodeMappings
+    label: Edit
+    useCustomLabel: true
+    stepper: ReferenceData.entities.SourceCodeMapping.steppers.AuthorSourceCodeMappings
+    multipleSelectionAllowed: true
+    availableForGoldenData: true
+    availableForMasterData: false
+    availableForErrorData: false
+    waitDialogEnabled: false
+  - _type: MassUpdateAction
+    _name: MassUpdateAuthorSourceCodeMappings
+    label: Mass update
+    useCustomLabel: true
+    stepper: ReferenceData.entities.SourceCodeMapping.steppers.AuthorSourceCodeMappings
+    availableForGoldenData: true
+    availableForErrorData: false
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: StartWorkflowEntityAction
+    _name: StartMappingReview
+    label: Request approval
+    useCustomLabel: true
+    startEvent: ReferenceData.workflows.MappingReview.Start
+    waitDialogEnabled: false
+  - _type: ExportAction
+    _name: Export
+    label: Export
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: ImportAction
+    _name: ImportAuthorSourceCodeMappings
+    label: Import
+    useCustomLabel: true
+    importMode: CREATE_AND_UPDATE
+    stepper: ReferenceData.entities.SourceCodeMapping.steppers.AuthorSourceCodeMappings
+    importedRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: BrowseGraphAction
+    _name: BrowseGraph
+    label: Browse graph
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: CopyAction
+    _name: CopyAuthorSourceCodeMappings
+    label: Copy
+    useCustomLabel: true
+    stepper: ReferenceData.entities.SourceCodeMapping.steppers.AuthorSourceCodeMappings
+    multipleSelectionAllowed: true
+    waitDialogEnabled: false

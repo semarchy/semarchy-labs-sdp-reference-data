@@ -1,0 +1,10 @@
+# DecisionApplied: SemQL validation on SourceCodeMapping of the ReferenceData data product. Checked on the Approve transition of its review workflow only.
+_package: ReferenceData.entities.SourceCodeMapping.validations
+_type: SemQLValidation
+_name: DecisionApplied
+entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+label: Decision applied
+description: "Approval transitions only: the record was opened in the approval step, so the ApproveChange enricher set it to ACTIVE (or RETIRED) before the workflow certifies it."
+condition: "Status IN ('ACTIVE', 'RETIRED')"
+validationScope: NONE
+validationLabel: "Open each record in the approval step before approving: opening it activates the record. A record approved from the list stays Proposed."

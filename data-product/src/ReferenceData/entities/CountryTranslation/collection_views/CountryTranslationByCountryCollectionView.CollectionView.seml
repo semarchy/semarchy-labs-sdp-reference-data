@@ -1,0 +1,47 @@
+# CountryTranslationByCountryCollectionView: translations shown under their Country
+_package: ReferenceData.entities.CountryTranslation.collection_views
+_type: CollectionView
+_name: CountryTranslationByCountryCollectionView
+entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+default: false
+displayCard: ReferenceData.entities.CountryTranslation.display_cards.CountryTranslationDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 2
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+listShowDivider: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Translation
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+  - _type: ReferenceColumn
+    _name: FDN_Language
+    documentation: |
+      **Definition.** Language of the translation.
+
+      **Format / type.** Reference to one [Language](doc://Entity:Language), through the relationship [Language of the translation](doc://Reference:CountryTranslationHasLanguage); mandatory.
+
+      **Governance rules.**
+
+      - [REF-003: Languages as ISO 639 codes](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-003)
+      - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+    documentationInterpreter: LITERAL
+    value: FDN_Language
+    useCustomLabel: true
+    label: Language
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    referencedEntity: ReferenceData.entities.Language.Language
+  - _type: TextColumn
+    _name: Description
+    value: Description
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true

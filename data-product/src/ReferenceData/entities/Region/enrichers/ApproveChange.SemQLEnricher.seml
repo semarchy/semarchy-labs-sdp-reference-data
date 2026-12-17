@@ -1,0 +1,11 @@
+# ApproveChange: SemQL enricher on Region of the ReferenceData data product. Approval task only: activates the approved code.
+_package: ReferenceData.entities.Region.enrichers
+_type: SemQLEnricher
+_name: ApproveChange
+entity: ReferenceData.entities.Region.Region
+label: Approve change
+description: "Approval task only (data owner): sets the status of the region to RETIRED when its valid to date is reached, ACTIVE otherwise. Kept only when the owner approves: the Reject transition reverts the data. Rules: REF-006."
+enricherExecutionScope: NONE
+semQlEnricherExpressions:
+- attributeName: Status
+  expression: "CASE WHEN ValidTo IS NOT NULL AND ValidTo <= CURRENT_DATE() THEN 'RETIRED' ELSE 'ACTIVE' END"

@@ -1,0 +1,42 @@
+# SourceSystemForm: form of the ReferenceData data product.
+_package: ReferenceData.entities.SourceSystem.forms
+_type: Form
+_name: SourceSystemForm
+entity: ReferenceData.entities.SourceSystem.SourceSystem
+default: true
+formTabs:
+  - _type: FormTab
+    _name: SourceSystem
+    label: Source system
+    documentationInterpreter: LITERAL
+    visibleValue: '1'
+    visibleValueInterpreter: LITERAL
+    displayFormTabAs: ICON_LABEL
+    content:
+      - _type: FormSection
+        _name: Identity
+        label: Identification
+        layoutDirection: COLUMN
+        content:
+          - _type: IdField
+            _name: Code
+            value: Code
+            useCustomLabel: false
+            dataType: STRING
+            helperText: Code of the source system (for example ERP_FR).
+            helperTextValueInterpreter: LITERAL
+          - _type: TextField
+            _name: Name
+            value: Name
+            useCustomLabel: false
+            dataType: STRING
+            helperText: Name of the source system.
+            helperTextValueInterpreter: LITERAL
+          - _type: TextField
+            _name: Description
+            value: Description
+            useCustomLabel: false
+            dataType: STRING
+            helperText: What the system is and which data products it feeds.
+            helperTextValueInterpreter: LITERAL
+    iconUrl: images://mdi/server-outline.svg

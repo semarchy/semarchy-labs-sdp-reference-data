@@ -1,0 +1,34 @@
+# AuthorLanguages: stepper of the ReferenceData data product.
+_package: ReferenceData.entities.Language.steppers
+_type: Stepper
+_name: AuthorLanguages
+entity: ReferenceData.entities.Language.Language
+label: Enter languages
+rootStep:
+  _type: CollectionStep
+  _name: Languages
+  label: Languages
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.Language.collection_views.LanguageCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: Language
+      label: Language
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.Language.forms.LanguageForm.Language

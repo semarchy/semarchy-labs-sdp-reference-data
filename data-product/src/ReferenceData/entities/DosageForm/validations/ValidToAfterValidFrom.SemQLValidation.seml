@@ -1,0 +1,10 @@
+# ValidToAfterValidFrom: SemQL validation on DosageForm of the ReferenceData data product. The end of validity, when set, is after the start of validity.
+_package: ReferenceData.entities.DosageForm.validations
+_type: SemQLValidation
+_name: ValidToAfterValidFrom
+entity: ReferenceData.entities.DosageForm.DosageForm
+label: Valid to after valid from
+description: The end of validity, when set, is after the start of validity.
+validationScope: PRE_CONSO
+validationLabel: The valid to date must be after the valid from date.
+condition: "ValidTo IS NULL OR ValidFrom IS NULL OR ValidTo > ValidFrom"

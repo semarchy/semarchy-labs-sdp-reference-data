@@ -1,0 +1,48 @@
+# ApproveProductClassification: stepper on ProductClassification of the ReferenceData data product. Approval task of the data owner; the ApproveChange enricher activates the code.
+_package: ReferenceData.entities.ProductClassification.steppers
+_type: Stepper
+_name: ApproveProductClassification
+entity: ReferenceData.entities.ProductClassification.ProductClassification
+label: Approve product classifications
+rootStep:
+  _type: CollectionStep
+  _name: ProductClassifications
+  label: Product classifications
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.ProductClassification.collection_views.ProductClassificationCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: ProductClassification
+      label: Product classification
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.ProductClassification.forms.ProductClassificationForm.ProductClassification
+      formStepEnrichers:
+        - enricher: ReferenceData.entities.ProductClassification.enrichers.ApproveChange
+          executedOnFormOpen: true
+      stepTriggers:
+        - _type: StepEnricherTrigger
+          _name: PrepareApproval
+          description: Runs the ApproveChange enricher when the data owner enters the step.
+          enricher: ReferenceData.entities.ProductClassification.enrichers.ApproveChange
+          event: ON_STEP_ENTER
+      referenceFormFieldConfigs:
+        - fdnFormField: ReferenceData.entities.ProductClassification.forms.ProductClassificationForm.ProductClassification.Columns.RightColumn.Links.FDN_Parent
+          referencePickerType: AUTO_COMPLETE
+          enableUserSort: true
+          sortExpression: Name

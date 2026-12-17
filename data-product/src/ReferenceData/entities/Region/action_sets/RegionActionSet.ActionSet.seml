@@ -1,0 +1,61 @@
+# RegionActionSet: action set of the ReferenceData data product.
+_package: ReferenceData.entities.Region.action_sets
+_type: ActionSet
+_name: RegionActionSet
+entity: ReferenceData.entities.Region.Region
+label: Region
+defaultActionSet: true
+actions:
+  - _type: CreateAction
+    _name: CreateAuthorRegions
+    label: Create
+    useCustomLabel: true
+    stepper: ReferenceData.entities.Region.steppers.AuthorRegions
+    createMultiple: false
+    createdRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: EditAction
+    _name: EditAuthorRegions
+    label: Edit
+    useCustomLabel: true
+    stepper: ReferenceData.entities.Region.steppers.AuthorRegions
+    multipleSelectionAllowed: true
+    availableForGoldenData: true
+    availableForMasterData: false
+    availableForErrorData: false
+    waitDialogEnabled: false
+  - _type: MassUpdateAction
+    _name: MassUpdateAuthorRegions
+    label: Mass update
+    useCustomLabel: true
+    stepper: ReferenceData.entities.Region.steppers.AuthorRegions
+    availableForGoldenData: true
+    availableForErrorData: false
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: StartWorkflowEntityAction
+    _name: StartRegionChange
+    label: Request approval
+    useCustomLabel: true
+    startEvent: ReferenceData.workflows.RegionChange.Start
+    waitDialogEnabled: false
+  - _type: ExportAction
+    _name: Export
+    label: Export
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: ImportAction
+    _name: ImportAuthorRegions
+    label: Import
+    useCustomLabel: true
+    importMode: CREATE_AND_UPDATE
+    stepper: ReferenceData.entities.Region.steppers.AuthorRegions
+    importedRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: BrowseGraphAction
+    _name: BrowseGraph
+    label: Browse graph
+    useCustomLabel: true
+    waitDialogEnabled: false

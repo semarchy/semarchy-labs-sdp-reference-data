@@ -1,0 +1,18 @@
+# ReferenceDataRequestDisplayCard: display card of the ReferenceData data product.
+_package: ReferenceData.entities.ReferenceDataRequest.display_cards
+_type: DisplayCard
+_name: ReferenceDataRequestDisplayCard
+entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+default: true
+primaryTextExpression: RequestingDataProduct
+secondaryTextExpression: Subject
+primaryImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: LITERAL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT

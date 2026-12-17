@@ -1,0 +1,13 @@
+Code,Name,ValidFrom,Status,MinorUnits,Symbol
+EUR,Euro,2020-01-01,ACTIVE,2,€
+USD,US Dollar,2020-01-01,ACTIVE,2,$
+GBP,Pound Sterling,2020-01-01,ACTIVE,2,£
+CHF,Swiss Franc,2020-01-01,ACTIVE,2,CHF
+CAD,Canadian Dollar,2020-01-01,ACTIVE,2,C$
+JPY,Yen,2020-01-01,ACTIVE,0,¥
+SEK,Swedish Krona,2020-01-01,ACTIVE,2,kr
+DKK,Danish Krone,2020-01-01,ACTIVE,2,kr
+NOK,Norwegian Krone,2020-01-01,ACTIVE,2,kr
+PLN,Zloty,2020-01-01,ACTIVE,2,zł
+CZK,Czech Koruna,2020-01-01,ACTIVE,2,Kč
+HUF,Forint,2020-01-01,ACTIVE,2,Ft

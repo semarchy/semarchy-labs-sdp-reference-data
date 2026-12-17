@@ -1,0 +1,167 @@
+# RegionForm: form of the ReferenceData data product.
+_package: ReferenceData.entities.Region.forms
+_type: Form
+_name: RegionForm
+entity: ReferenceData.entities.Region.Region
+default: true
+formTabs:
+  - _type: FormTab
+    _name: Region
+    label: Region
+    documentationInterpreter: LITERAL
+    visibleValue: '1'
+    visibleValueInterpreter: LITERAL
+    displayFormTabAs: ICON_LABEL
+    content:
+      - _type: FormContainer
+        _name: Columns
+        layoutDirection: ROW
+        content:
+          - _type: FormContainer
+            _name: LeftColumn
+            layoutDirection: COLUMN
+            relativeWidth: 50
+            content:
+              - _type: FormSection
+                _name: Identity
+                label: Identification
+                layoutDirection: COLUMN
+                content:
+                  - _type: IdField
+                    _name: Code
+                    value: Code
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: UN M49 numeric code on three digits, kept as text with its leading zeros (for example 150 Europe, 039 Southern Europe), the natural key, never changed.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: TextField
+                    _name: Name
+                    value: Name
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: 'English name of the region (UN M49). Classification: PUBLIC. Rules: PRIV-001.'
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: TextField
+                    _name: Description
+                    value: Description
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: 'Definition of the region. Classification: PUBLIC. Rules: PRIV-001.'
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: DateField
+                    _name: ValidFrom
+                    value: ValidFrom
+                    useCustomLabel: false
+                    dataType: DATE
+                    helperText: 'Date from which the code can be used. Attribute type: DATE. Classification: PUBLIC. Rules: MOD-004, PRIV-001, DQ-008.'
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: DateField
+                    _name: ValidTo
+                    value: ValidTo
+                    useCustomLabel: false
+                    dataType: DATE
+                    helperText: Date after which the code must no longer be used (retirement).
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+          - _type: FormContainer
+            _name: RightColumn
+            layoutDirection: COLUMN
+            relativeWidth: 50
+            content:
+              - _type: FormSection
+                _name: Details
+                label: Details
+                layoutDirection: COLUMN
+                content:
+                  - _type: TextField
+                    _name: Level
+                    value: Level
+                    useCustomLabel: false
+                    dataType: INTEGER
+                    helperText: 'Level in the M49 hierarchy: 1 world, 2 continent, 3 sub-region. Classification: PUBLIC. Rules: PRIV-001.'
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+              - _type: FormSection
+                _name: Compliance
+                label: Status and compliance
+                layoutDirection: COLUMN
+                content:
+                  - _type: MenuField
+                    _name: Status
+                    value: Status
+                    useCustomLabel: false
+                    dataType: STRING
+                    authoringMode: force-browsing
+                    authoringModeValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                    componentProperties:
+                      displayFormat: label
+                      displayFormatValueInterpreter: LITERAL
+                      textColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #1E7B4F'' WHEN Status = ''PROPOSED'' THEN ''css: #8A5300'' ELSE ''css: #5F6B76'' END'
+                      textColorValueInterpreter: SEMQL
+                      contentBackgroundColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #E3F4EA'' WHEN Status = ''PROPOSED'' THEN ''css: #FFF1D6'' ELSE ''css: #ECEFF1'' END'
+                      contentBackgroundColorValueInterpreter: SEMQL
+                      textTypography: subtitle-2
+                      textTypographyValueInterpreter: LITERAL
+              - _type: FormSection
+                _name: Links
+                label: Relationships
+                layoutDirection: COLUMN
+                content:
+                  - _type: ReferenceField
+                    _name: FDN_Parent
+                    documentation: |
+                      **Definition.** Parent region in the UN M49 hierarchy; empty for the world.
+
+                      **Format / type.** Reference to one [Region](doc://Entity:Region), through the relationship [Parent region](doc://Reference:RegionHasParent); optional.
+
+                      **Governance rules.**
+
+                      - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+                    documentationInterpreter: LITERAL
+                    value: FDN_Parent
+                    useCustomLabel: true
+                    label: Parent region
+                    dataType: STRING
+                    referencedEntity: ReferenceData.entities.Region.Region
+                    displayCard: ReferenceData.entities.Region.display_cards.RegionDisplayCard
+                    helperText: 'Parent region in the UN M49 hierarchy (sub-region to continent, continent to world); empty for the world. Rules: REF-005.'
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+    iconUrl: images://mdi/map-outline.svg

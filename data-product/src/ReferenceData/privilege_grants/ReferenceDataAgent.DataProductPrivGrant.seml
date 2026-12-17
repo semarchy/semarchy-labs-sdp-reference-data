@@ -1,0 +1,115 @@
+# ReferenceDataAgent: privilege grant of the ReferenceData data product.
+_package: ReferenceData.privilege_grants
+_type: DataProductPrivGrant
+_name: ReferenceDataAgent
+roleName: ReferenceDataAgent
+description: 'AI agent (MCP client) with its own technical user: reads every code set, translation and mapping in force; read only, no export, no data change (AI data changes go through people). Rules: SEC-002, AI-001, AI-002, AI-003, SEC-001.'
+allowDataQualityDocumentation: true
+allowEnrichmentDocumentation: true
+entityPrivGrants:
+- _type: EntityPrivGrant
+  _name: Country
+  entity: ReferenceData.entities.Country.Country
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: Region
+  entity: ReferenceData.entities.Region.Region
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: Currency
+  entity: ReferenceData.entities.Currency.Currency
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: Language
+  entity: ReferenceData.entities.Language.Language
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: SalesChannel
+  entity: ReferenceData.entities.SalesChannel.SalesChannel
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: Specialty
+  entity: ReferenceData.entities.Specialty.Specialty
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: HcoType
+  entity: ReferenceData.entities.HcoType.HcoType
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: ProductClassification
+  entity: ReferenceData.entities.ProductClassification.ProductClassification
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: DosageForm
+  entity: ReferenceData.entities.DosageForm.DosageForm
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: RouteOfAdministration
+  entity: ReferenceData.entities.RouteOfAdministration.RouteOfAdministration
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: UnitOfMeasure
+  entity: ReferenceData.entities.UnitOfMeasure.UnitOfMeasure
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: CountryTranslation
+  entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: Country.Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: ProductClassificationTranslation
+  entity: ReferenceData.entities.ProductClassificationTranslation.ProductClassificationTranslation
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: ProductClassification.Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: DosageFormTranslation
+  entity: ReferenceData.entities.DosageFormTranslation.DosageFormTranslation
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: DosageForm.Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: SpecialtyTranslation
+  entity: ReferenceData.entities.SpecialtyTranslation.SpecialtyTranslation
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: Specialty.Status = 'ACTIVE'
+- _type: EntityPrivGrant
+  _name: SourceSystem
+  entity: ReferenceData.entities.SourceSystem.SourceSystem
+  exportAllowed: true
+  defaultAccessType: READ
+- _type: EntityPrivGrant
+  _name: ReferenceDataRequest
+  entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+  exportAllowed: true
+  defaultAccessType: READ
+- _type: EntityPrivGrant
+  _name: SourceCodeMapping
+  entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+  exportAllowed: true
+  defaultAccessType: READ
+  filter: Status = 'ACTIVE'

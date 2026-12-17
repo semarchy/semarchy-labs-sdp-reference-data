@@ -1,0 +1,48 @@
+# ApproveSourceCodeMapping: stepper on SourceCodeMapping of the ReferenceData data product. Approval task of the data owner; the ApproveChange enricher activates the code.
+_package: ReferenceData.entities.SourceCodeMapping.steppers
+_type: Stepper
+_name: ApproveSourceCodeMapping
+entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+label: Approve source code mappings
+rootStep:
+  _type: CollectionStep
+  _name: SourceCodeMappings
+  label: Source code mappings
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.SourceCodeMapping.collection_views.SourceCodeMappingCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: SourceCodeMapping
+      label: Source code mapping
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.SourceCodeMapping.forms.SourceCodeMappingForm.SourceCodeMapping
+      formStepEnrichers:
+        - enricher: ReferenceData.entities.SourceCodeMapping.enrichers.ApproveChange
+          executedOnFormOpen: true
+      stepTriggers:
+        - _type: StepEnricherTrigger
+          _name: PrepareApproval
+          description: Runs the ApproveChange enricher when the data owner enters the step.
+          enricher: ReferenceData.entities.SourceCodeMapping.enrichers.ApproveChange
+          event: ON_STEP_ENTER
+      referenceFormFieldConfigs:
+        - fdnFormField: ReferenceData.entities.SourceCodeMapping.forms.SourceCodeMappingForm.SourceCodeMapping.Columns.RightColumn.Links.FDN_SourceSystem
+          referencePickerType: AUTO_COMPLETE
+          enableUserSort: true
+          sortExpression: Name

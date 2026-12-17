@@ -1,0 +1,51 @@
+# MappingsBySource: named query of the ReferenceData data product. Returns the active mappings of one source system (parameter source, the source system code, mandatory), optionally for one code set (parameter codeSet, a code of the CodeSet list such as COUNTRY or DOSAGE_FORM).
+_package: ReferenceData.named_queries
+_type: NamedQuery
+_name: MappingsBySource
+active: true
+description: "Returns the active mappings of one source system (parameter source, the source system code, mandatory), optionally for one code set (parameter codeSet, a code of the CodeSet list such as COUNTRY or DOSAGE_FORM). Rules: AI-001, META-001.\n\nAI agent instructions: use it to translate a code sent by a source system into the standard code before joining with another data product."
+defaultLimit: 1000
+rootQueryObject: ReferenceData.named_queries.MappingsBySource.Mapping
+filter: "SourceSystem.Code = :SOURCE AND (:CODE_SET IS NULL OR CodeSet = :CODE_SET) AND Status = 'ACTIVE' AND (ValidFrom IS NULL OR ValidFrom <= CURRENT_DATE()) AND (ValidTo IS NULL OR ValidTo > CURRENT_DATE())"
+sort: CodeSet, SourceCode
+queryParameters:
+- _type: QueryParameter
+  _name: source
+  bindingName: SOURCE
+  dataType: STRING
+  mandatory: true
+- _type: QueryParameter
+  _name: codeSet
+  bindingName: CODE_SET
+  dataType: STRING
+  mandatory: false
+queryObjects:
+- _type: QueryObject
+  _name: Mapping
+  entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+  description: One source code and the standard code it means.
+  objectProperties:
+  - _type: ObjectProperty
+    _name: SourceSystem
+    type: VALUE
+    semQlExpression: SourceSystem.Code
+  - _type: ObjectProperty
+    _name: CodeSet
+    type: VALUE
+    semQlExpression: CodeSet
+  - _type: ObjectProperty
+    _name: SourceCode
+    type: VALUE
+    semQlExpression: SourceCode
+  - _type: ObjectProperty
+    _name: StandardCode
+    type: VALUE
+    semQlExpression: StandardCode
+  - _type: ObjectProperty
+    _name: ValidFrom
+    type: VALUE
+    semQlExpression: ValidFrom
+  - _type: ObjectProperty
+    _name: ValidTo
+    type: VALUE
+    semQlExpression: ValidTo

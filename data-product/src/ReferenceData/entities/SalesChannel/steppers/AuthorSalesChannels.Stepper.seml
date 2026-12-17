@@ -1,0 +1,34 @@
+# AuthorSalesChannels: stepper of the ReferenceData data product.
+_package: ReferenceData.entities.SalesChannel.steppers
+_type: Stepper
+_name: AuthorSalesChannels
+entity: ReferenceData.entities.SalesChannel.SalesChannel
+label: Enter sales channels
+rootStep:
+  _type: CollectionStep
+  _name: SalesChannels
+  label: Sales channels
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.SalesChannel.collection_views.SalesChannelCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: SalesChannel
+      label: Sales channel
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.SalesChannel.forms.SalesChannelForm.SalesChannel

@@ -1,0 +1,28 @@
+# CodeSet: list of values of the ReferenceData data product. The code sets a source code can be mapped in.
+_package: ReferenceData.list_of_values
+_type: LOVType
+_name: CodeSet
+label: Code set
+description: The code sets of the ReferenceData data product, used by source code mappings.
+length: 30
+lovValues:
+- code: COUNTRY
+  label: Country
+- code: CURRENCY
+  label: Currency
+- code: LANGUAGE
+  label: Language
+- code: SALES_CHANNEL
+  label: Sales channel
+- code: SPECIALTY
+  label: Specialty
+- code: HCO_TYPE
+  label: Healthcare organisation type
+- code: PRODUCT_CLASSIFICATION
+  label: Product classification
+- code: DOSAGE_FORM
+  label: Dosage form
+- code: ROUTE
+  label: Route of administration
+- code: UNIT
+  label: Unit of measure

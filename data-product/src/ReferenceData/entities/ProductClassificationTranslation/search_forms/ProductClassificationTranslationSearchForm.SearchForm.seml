@@ -1,0 +1,38 @@
+# ProductClassificationTranslationSearchForm: search form of the ReferenceData data product.
+_package: ReferenceData.entities.ProductClassificationTranslation.search_forms
+_type: SearchForm
+_name: ProductClassificationTranslationSearchForm
+entity: ReferenceData.entities.ProductClassificationTranslation.ProductClassificationTranslation
+label: Find product classification translations
+searchTip: Every criterion is optional.
+semQlCondition: (:SEARCH_TEXT IS NULL OR UPPER(Label) LIKE '%' || UPPER(:SEARCH_TEXT) || '%' OR UPPER(Description) LIKE '%' || UPPER(:SEARCH_TEXT) || '%') AND (:LANGUAGE_ID IS NULL OR FID_Language = :LANGUAGE_ID) AND (:PRODUCTCLASSIFICATION_ID IS NULL OR FID_ProductClassification = :PRODUCTCLASSIFICATION_ID)
+searchParameters:
+  - _type: SearchParameter
+    _name: SearchText
+    label: Search text
+    bindVariableName: SEARCH_TEXT
+    dataType: String
+    length: 200
+    displayType: TEXT_FIELD
+  - _type: SearchParameter
+    _name: Language
+    label: Language
+    bindVariableName: LANGUAGE_ID
+    dataType: String
+    length: 2
+    displayType: VALUE_PICKER
+    lookupEntity: ReferenceData.entities.Language.Language
+    boundSelectExpression: Code
+    primaryTextExpression: Name
+    sortExpression: Name
+  - _type: SearchParameter
+    _name: ProductClassification
+    label: Product classification
+    bindVariableName: PRODUCTCLASSIFICATION_ID
+    dataType: String
+    length: 10
+    displayType: VALUE_PICKER
+    lookupEntity: ReferenceData.entities.ProductClassification.ProductClassification
+    boundSelectExpression: Code
+    primaryTextExpression: Name
+    sortExpression: Name

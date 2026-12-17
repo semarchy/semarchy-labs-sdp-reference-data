@@ -1,0 +1,38 @@
+# CountryTranslationSearchForm: search form of the ReferenceData data product.
+_package: ReferenceData.entities.CountryTranslation.search_forms
+_type: SearchForm
+_name: CountryTranslationSearchForm
+entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+label: Find country translations
+searchTip: Every criterion is optional.
+semQlCondition: (:SEARCH_TEXT IS NULL OR UPPER(Label) LIKE '%' || UPPER(:SEARCH_TEXT) || '%' OR UPPER(Description) LIKE '%' || UPPER(:SEARCH_TEXT) || '%') AND (:COUNTRY_ID IS NULL OR FID_Country = :COUNTRY_ID) AND (:LANGUAGE_ID IS NULL OR FID_Language = :LANGUAGE_ID)
+searchParameters:
+  - _type: SearchParameter
+    _name: SearchText
+    label: Search text
+    bindVariableName: SEARCH_TEXT
+    dataType: String
+    length: 200
+    displayType: TEXT_FIELD
+  - _type: SearchParameter
+    _name: Country
+    label: Country
+    bindVariableName: COUNTRY_ID
+    dataType: String
+    length: 2
+    displayType: VALUE_PICKER
+    lookupEntity: ReferenceData.entities.Country.Country
+    boundSelectExpression: Code
+    primaryTextExpression: Name
+    sortExpression: Name
+  - _type: SearchParameter
+    _name: Language
+    label: Language
+    bindVariableName: LANGUAGE_ID
+    dataType: String
+    length: 2
+    displayType: VALUE_PICKER
+    lookupEntity: ReferenceData.entities.Language.Language
+    boundSelectExpression: Code
+    primaryTextExpression: Name
+    sortExpression: Name

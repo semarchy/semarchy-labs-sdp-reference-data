@@ -1,0 +1,167 @@
+# ProductClassificationForm: form of the ReferenceData data product.
+_package: ReferenceData.entities.ProductClassification.forms
+_type: Form
+_name: ProductClassificationForm
+entity: ReferenceData.entities.ProductClassification.ProductClassification
+default: true
+formTabs:
+  - _type: FormTab
+    _name: ProductClassification
+    label: Product classification
+    documentationInterpreter: LITERAL
+    visibleValue: '1'
+    visibleValueInterpreter: LITERAL
+    displayFormTabAs: ICON_LABEL
+    content:
+      - _type: FormContainer
+        _name: Columns
+        layoutDirection: ROW
+        content:
+          - _type: FormContainer
+            _name: LeftColumn
+            layoutDirection: COLUMN
+            relativeWidth: 50
+            content:
+              - _type: FormSection
+                _name: Identity
+                label: Identification
+                layoutDirection: COLUMN
+                content:
+                  - _type: IdField
+                    _name: Code
+                    value: Code
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: Classification code (for example N02BE), the natural key, never changed.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: TextField
+                    _name: Name
+                    value: Name
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: English name of the classification node.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: TextField
+                    _name: Description
+                    value: Description
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: Definition of the classification node.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: DateField
+                    _name: ValidFrom
+                    value: ValidFrom
+                    useCustomLabel: false
+                    dataType: DATE
+                    helperText: Date from which the code can be used.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                  - _type: DateField
+                    _name: ValidTo
+                    value: ValidTo
+                    useCustomLabel: false
+                    dataType: DATE
+                    helperText: Date after which the code must no longer be used (retirement). A code is retired, never deleted.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+          - _type: FormContainer
+            _name: RightColumn
+            layoutDirection: COLUMN
+            relativeWidth: 50
+            content:
+              - _type: FormSection
+                _name: Details
+                label: Details
+                layoutDirection: COLUMN
+                content:
+                  - _type: TextField
+                    _name: Level
+                    value: Level
+                    useCustomLabel: false
+                    dataType: INTEGER
+                    helperText: ATC level, from 1 (anatomical main group) to 5 (chemical substance). Computed from the length of the code.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+              - _type: FormSection
+                _name: Compliance
+                label: Status and compliance
+                layoutDirection: COLUMN
+                content:
+                  - _type: MenuField
+                    _name: Status
+                    value: Status
+                    useCustomLabel: false
+                    dataType: STRING
+                    helperText: 'Status of the code: PROPOSED (Proposed, waiting for approval), ACTIVE (Active) or RETIRED (Retired).'
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+                    componentProperties:
+                      displayFormat: label
+                      displayFormatValueInterpreter: LITERAL
+                      textColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #1E7B4F'' WHEN Status = ''PROPOSED'' THEN ''css: #8A5300'' ELSE ''css: #5F6B76'' END'
+                      textColorValueInterpreter: SEMQL
+                      contentBackgroundColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #E3F4EA'' WHEN Status = ''PROPOSED'' THEN ''css: #FFF1D6'' ELSE ''css: #ECEFF1'' END'
+                      contentBackgroundColorValueInterpreter: SEMQL
+                      textTypography: subtitle-2
+                      textTypographyValueInterpreter: LITERAL
+              - _type: FormSection
+                _name: Links
+                label: Relationships
+                layoutDirection: COLUMN
+                content:
+                  - _type: ReferenceField
+                    _name: FDN_Parent
+                    documentation: |
+                      **Definition.** Parent node in the classification; empty for a level-1 node.
+
+                      **Format / type.** Reference to one [Product classification](doc://Entity:ProductClassification), through the relationship [Parent classification node](doc://Reference:ProductClassificationHasParent); optional.
+
+                      **Governance rules.**
+
+                      - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+                    documentationInterpreter: LITERAL
+                    value: FDN_Parent
+                    useCustomLabel: true
+                    label: Parent node
+                    dataType: STRING
+                    referencedEntity: ReferenceData.entities.ProductClassification.ProductClassification
+                    displayCard: ReferenceData.entities.ProductClassification.display_cards.ProductClassificationDisplayCard
+                    helperText: Parent node in the classification; empty for a level-1 node.
+                    helperTextValueInterpreter: LITERAL
+                    labelProperties:
+                      position: top
+                      positionValueInterpreter: LITERAL
+                      alignment: left
+                      alignmentValueInterpreter: LITERAL
+    iconUrl: images://mdi/file-tree-outline.svg

@@ -1,0 +1,13 @@
+# DefaultContributionStatus: SemQL enricher on ReferenceDataRequest of the ReferenceData data product. Sets the status to SUBMITTED and the request date to today when they are empty.
+_package: ReferenceData.entities.ReferenceDataRequest.enrichers
+_type: SemQLEnricher
+_name: DefaultContributionStatus
+entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+label: Default contribution status
+description: "Sets the status to SUBMITTED and the request date to today when they are empty, so a loaded request always enters the review."
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: Status
+  expression: "COALESCE(Status, 'SUBMITTED')"
+- attributeName: RequestedOn
+  expression: "COALESCE(RequestedOn, CURRENT_DATE())"

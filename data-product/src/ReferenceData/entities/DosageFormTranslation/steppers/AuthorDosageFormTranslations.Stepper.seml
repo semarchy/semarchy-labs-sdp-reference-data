@@ -1,0 +1,43 @@
+# AuthorDosageFormTranslations: stepper of the ReferenceData data product.
+_package: ReferenceData.entities.DosageFormTranslation.steppers
+_type: Stepper
+_name: AuthorDosageFormTranslations
+entity: ReferenceData.entities.DosageFormTranslation.DosageFormTranslation
+label: Enter dosage form translations
+rootStep:
+  _type: CollectionStep
+  _name: DosageFormTranslations
+  label: Dosage form translations
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.DosageFormTranslation.collection_views.DosageFormTranslationCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: DosageFormTranslation
+      label: Dosage form translation
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.DosageFormTranslation.forms.DosageFormTranslationForm.DosageFormTranslation
+      referenceFormFieldConfigs:
+        - fdnFormField: ReferenceData.entities.DosageFormTranslation.forms.DosageFormTranslationForm.DosageFormTranslation.Links.FDN_DosageForm
+          referencePickerType: AUTO_COMPLETE
+          enableUserSort: true
+          sortExpression: Name
+        - fdnFormField: ReferenceData.entities.DosageFormTranslation.forms.DosageFormTranslationForm.DosageFormTranslation.Links.FDN_Language
+          referencePickerType: AUTO_COMPLETE
+          enableUserSort: true
+          sortExpression: Name

@@ -1,0 +1,84 @@
+# DosageFormTranslationForm: form of the ReferenceData data product.
+_package: ReferenceData.entities.DosageFormTranslation.forms
+_type: Form
+_name: DosageFormTranslationForm
+entity: ReferenceData.entities.DosageFormTranslation.DosageFormTranslation
+default: true
+formTabs:
+  - _type: FormTab
+    _name: DosageFormTranslation
+    label: Dosage form translation
+    documentationInterpreter: LITERAL
+    visibleValue: '1'
+    visibleValueInterpreter: LITERAL
+    displayFormTabAs: ICON_LABEL
+    content:
+      - _type: FormSection
+        _name: Identity
+        label: Identification
+        layoutDirection: COLUMN
+        content:
+          - _type: TextField
+            _name: Label
+            value: Label
+            useCustomLabel: false
+            dataType: STRING
+            helperText: Translated name.
+            helperTextValueInterpreter: LITERAL
+          - _type: TextField
+            _name: Description
+            value: Description
+            useCustomLabel: false
+            dataType: STRING
+            helperText: Translated description.
+            helperTextValueInterpreter: LITERAL
+          - _type: IdField
+            _name: ID
+            value: ID
+            useCustomLabel: false
+            dataType: LONG_INTEGER
+      - _type: FormSection
+        _name: Links
+        label: Relationships
+        layoutDirection: COLUMN
+        content:
+          - _type: ReferenceField
+            _name: FDN_DosageForm
+            documentation: |
+              **Definition.** The dosage form that this row translates.
+
+              **Format / type.** Reference to one [Dosage form](doc://Entity:DosageForm), through the relationship [Dosage form of the translation](doc://Reference:DosageFormTranslationHasDosageForm); mandatory.
+
+              **Governance rules.**
+
+              - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+            documentationInterpreter: LITERAL
+            value: FDN_DosageForm
+            useCustomLabel: true
+            label: Dosage form
+            dataType: STRING
+            referencedEntity: ReferenceData.entities.DosageForm.DosageForm
+            displayCard: ReferenceData.entities.DosageForm.display_cards.DosageFormDisplayCard
+            helperText: The dosage form that this row translates.
+            helperTextValueInterpreter: LITERAL
+          - _type: ReferenceField
+            _name: FDN_Language
+            documentation: |
+              **Definition.** Language of the translation.
+
+              **Format / type.** Reference to one [Language](doc://Entity:Language), through the relationship [Language of the translation](doc://Reference:DosageFormTranslationHasLanguage); mandatory.
+
+              **Governance rules.**
+
+              - [REF-003: Languages as ISO 639 codes](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-003)
+              - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+            documentationInterpreter: LITERAL
+            value: FDN_Language
+            useCustomLabel: true
+            label: Language
+            dataType: STRING
+            referencedEntity: ReferenceData.entities.Language.Language
+            displayCard: ReferenceData.entities.Language.display_cards.LanguageDisplayCard
+            helperText: Language of the translation.
+            helperTextValueInterpreter: LITERAL
+    iconUrl: images://mdi/translate.svg

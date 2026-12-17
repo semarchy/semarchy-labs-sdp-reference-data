@@ -1,0 +1,11 @@
+# ReferenceData: data product profile. Reference data management: the code sets shared by the business data products.
+_package: ReferenceData
+_type: DataProductProfile
+_name: ReferenceData
+label: Reference Data
+description: |-
+  Reference data management for the company's data products: country, currency, language, sales channel, healthcare professional specialty, healthcare organisation type, and the pharma code sets (product classification hierarchy, dosage form, route of administration, unit of measure), with translations, validity dates and mappings from source-system codes to the standard codes. The reference data steward proposes changes; the data owner approves new classification nodes and mappings. Approved codes are pushed to the business data products that consume them.
+
+  AI agent instructions: join with other data products on the code, never on the name; a code is usable when its status is ACTIVE and today is within its validity dates; use the ClassificationTree, MappingsBySource and Countries named queries, and the code set entities for the other lists.
+modelConfiguration:
+  type: POSTGRESQL

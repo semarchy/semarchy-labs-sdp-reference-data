@@ -1,0 +1,26 @@
+# ContributionKind: list of values of the ReferenceData data product. What a contribution request asks for.
+_package: ReferenceData.list_of_values
+_type: LOVType
+_name: ContributionKind
+label: Contribution kind
+description: What a contribution request asks for.
+length: 30
+lovValues:
+- code: NEW_CODE_SET
+  label: New code set
+  description: "A data product needs a list of codes that ReferenceData does not hold yet (for example a Country list): until it exists, the records that carry such a value are rejected."
+- code: MISSING_CODE
+  label: Missing code
+  description: "A value found in the source data that matches no code of the code set and that looks like a real, new code."
+- code: UNRESOLVED_VALUE
+  label: Unresolved value
+  description: "A source value that maps to no code and for which no standard code could be suggested: the steward decides whether it is a new code, a mapping or bad data."
+- code: MISSING_MAPPING
+  label: Missing mapping
+  description: "A source value with no source code mapping (normally loaded directly as a proposed mapping; a request when the mapping needs a discussion)."
+- code: CODE_CHANGE
+  label: Code change
+  description: "A change asked on an existing code: label, translation, validity, approval flag."
+- code: OTHER
+  label: Other
+  description: "Anything else about the reference data."

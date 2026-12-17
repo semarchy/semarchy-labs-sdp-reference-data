@@ -1,0 +1,98 @@
+# RegionCollectionView: collection view of the ReferenceData data product.
+_package: ReferenceData.entities.Region.collection_views
+_type: CollectionView
+_name: RegionCollectionView
+entity: ReferenceData.entities.Region.Region
+default: true
+displayCard: ReferenceData.entities.Region.display_cards.RegionDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 2
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+listShowDivider: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Region
+tableRowLines: 2
+tableShowDisplayCard: true
+tableColumns:
+  - _type: IdColumn
+    _name: Code
+    value: Code
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: DateColumn
+    _name: ValidFrom
+    value: ValidFrom
+    useCustomLabel: false
+    dataType: DATE
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: DateColumn
+    _name: ValidTo
+    value: ValidTo
+    useCustomLabel: false
+    dataType: DATE
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: MenuColumn
+    _name: Status
+    value: Status
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    componentProperties:
+      displayFormat: label
+      displayFormatValueInterpreter: LITERAL
+      textColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #1E7B4F'' WHEN Status = ''PROPOSED'' THEN ''css: #8A5300'' ELSE ''css: #5F6B76'' END'
+      textColorValueInterpreter: SEMQL
+      cellBackgroundColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #E3F4EA'' WHEN Status = ''PROPOSED'' THEN ''css: #FFF1D6'' ELSE ''css: #ECEFF1'' END'
+      cellBackgroundColorValueInterpreter: SEMQL
+  - _type: ReferenceColumn
+    _name: FDN_Parent
+    documentation: |
+      **Definition.** Parent region in the UN M49 hierarchy; empty for the world.
+
+      **Format / type.** Reference to one [Region](doc://Entity:Region), through the relationship [Parent region](doc://Reference:RegionHasParent); optional.
+
+      **Governance rules.**
+
+      - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+    documentationInterpreter: LITERAL
+    value: FDN_Parent
+    useCustomLabel: true
+    label: Parent region
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    referencedEntity: ReferenceData.entities.Region.Region
+    componentProperties:
+      hideIfReferenceToParent: '1'
+      hideIfReferenceToParentValueInterpreter: LITERAL
+  - _type: TextColumn
+    _name: Name
+    value: Name
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: Description
+    value: Description
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: Level
+    value: Level
+    useCustomLabel: false
+    dataType: INTEGER
+    columnAlign: RIGHT
+    visibleByDefault: false

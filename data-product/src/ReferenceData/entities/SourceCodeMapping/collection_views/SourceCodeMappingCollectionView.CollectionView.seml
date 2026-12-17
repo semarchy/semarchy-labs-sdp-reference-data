@@ -1,0 +1,97 @@
+# SourceCodeMappingCollectionView: collection view of the ReferenceData data product.
+_package: ReferenceData.entities.SourceCodeMapping.collection_views
+_type: CollectionView
+_name: SourceCodeMappingCollectionView
+entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+default: true
+displayCard: ReferenceData.entities.SourceCodeMapping.display_cards.SourceCodeMappingDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 2
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+listShowDivider: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Source code mapping
+tableRowLines: 2
+tableShowDisplayCard: true
+tableColumns:
+  - _type: MenuColumn
+    _name: CodeSet
+    value: CodeSet
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    componentProperties:
+      displayFormat: label
+      displayFormatValueInterpreter: LITERAL
+  - _type: DateColumn
+    _name: ValidFrom
+    value: ValidFrom
+    useCustomLabel: false
+    dataType: DATE
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: DateColumn
+    _name: ValidTo
+    value: ValidTo
+    useCustomLabel: false
+    dataType: DATE
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: MenuColumn
+    _name: Status
+    value: Status
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    componentProperties:
+      displayFormat: label
+      displayFormatValueInterpreter: LITERAL
+      textColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #1E7B4F'' WHEN Status = ''PROPOSED'' THEN ''css: #8A5300'' ELSE ''css: #5F6B76'' END'
+      textColorValueInterpreter: SEMQL
+      cellBackgroundColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #E3F4EA'' WHEN Status = ''PROPOSED'' THEN ''css: #FFF1D6'' ELSE ''css: #ECEFF1'' END'
+      cellBackgroundColorValueInterpreter: SEMQL
+  - _type: ReferenceColumn
+    _name: FDN_SourceSystem
+    documentation: |
+      **Definition.** The source system that sends the source code.
+
+      **Format / type.** Reference to one [Source system](doc://Entity:SourceSystem), through the relationship [Source system of the mapping](doc://Reference:SourceCodeMappingHasSourceSystem); mandatory.
+    documentationInterpreter: LITERAL
+    value: FDN_SourceSystem
+    useCustomLabel: true
+    label: Source system
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    referencedEntity: ReferenceData.entities.SourceSystem.SourceSystem
+    componentProperties:
+      hideIfReferenceToParent: '1'
+      hideIfReferenceToParentValueInterpreter: LITERAL
+  - _type: IdColumn
+    _name: ID
+    value: ID
+    useCustomLabel: false
+    dataType: LONG_INTEGER
+    columnAlign: RIGHT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: SourceCode
+    value: SourceCode
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: StandardCode
+    value: StandardCode
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false

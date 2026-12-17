@@ -1,0 +1,43 @@
+# AuthorProductClassificationTranslations: stepper of the ReferenceData data product.
+_package: ReferenceData.entities.ProductClassificationTranslation.steppers
+_type: Stepper
+_name: AuthorProductClassificationTranslations
+entity: ReferenceData.entities.ProductClassificationTranslation.ProductClassificationTranslation
+label: Enter product classification translations
+rootStep:
+  _type: CollectionStep
+  _name: ProductClassificationTranslations
+  label: Product classification translations
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.ProductClassificationTranslation.collection_views.ProductClassificationTranslationCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: ProductClassificationTranslation
+      label: Product classification translation
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.ProductClassificationTranslation.forms.ProductClassificationTranslationForm.ProductClassificationTranslation
+      referenceFormFieldConfigs:
+        - fdnFormField: ReferenceData.entities.ProductClassificationTranslation.forms.ProductClassificationTranslationForm.ProductClassificationTranslation.Links.FDN_Language
+          referencePickerType: AUTO_COMPLETE
+          enableUserSort: true
+          sortExpression: Name
+        - fdnFormField: ReferenceData.entities.ProductClassificationTranslation.forms.ProductClassificationTranslationForm.ProductClassificationTranslation.Links.FDN_ProductClassification
+          referencePickerType: AUTO_COMPLETE
+          enableUserSort: true
+          sortExpression: Name

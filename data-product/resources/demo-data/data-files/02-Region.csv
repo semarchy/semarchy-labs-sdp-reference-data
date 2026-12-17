@@ -1,0 +1,15 @@
+Code,Name,ValidFrom,Status,Level,FID_Parent
+001,World,2020-01-01,ACTIVE,1,
+150,Europe,2020-01-01,ACTIVE,2,001
+019,Americas,2020-01-01,ACTIVE,2,001
+142,Asia,2020-01-01,ACTIVE,2,001
+009,Oceania,2020-01-01,ACTIVE,2,001
+155,Western Europe,2020-01-01,ACTIVE,3,150
+154,Northern Europe,2020-01-01,ACTIVE,3,150
+039,Southern Europe,2020-01-01,ACTIVE,3,150
+151,Eastern Europe,2020-01-01,ACTIVE,3,150
+021,Northern America,2020-01-01,ACTIVE,3,019
+419,Latin America and the Caribbean,2020-01-01,ACTIVE,3,019
+030,Eastern Asia,2020-01-01,ACTIVE,3,142
+034,Southern Asia,2020-01-01,ACTIVE,3,142
+053,Australia and New Zealand,2020-01-01,ACTIVE,3,009

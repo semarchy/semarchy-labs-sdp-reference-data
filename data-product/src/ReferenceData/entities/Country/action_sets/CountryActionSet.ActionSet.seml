@@ -1,0 +1,61 @@
+# CountryActionSet: action set of the ReferenceData data product.
+_package: ReferenceData.entities.Country.action_sets
+_type: ActionSet
+_name: CountryActionSet
+entity: ReferenceData.entities.Country.Country
+label: Country
+defaultActionSet: true
+actions:
+  - _type: CreateAction
+    _name: CreateAuthorCountries
+    label: Create
+    useCustomLabel: true
+    stepper: ReferenceData.entities.Country.steppers.AuthorCountries
+    createMultiple: false
+    createdRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: EditAction
+    _name: EditAuthorCountries
+    label: Edit
+    useCustomLabel: true
+    stepper: ReferenceData.entities.Country.steppers.AuthorCountries
+    multipleSelectionAllowed: true
+    availableForGoldenData: true
+    availableForMasterData: false
+    availableForErrorData: false
+    waitDialogEnabled: false
+  - _type: MassUpdateAction
+    _name: MassUpdateAuthorCountries
+    label: Mass update
+    useCustomLabel: true
+    stepper: ReferenceData.entities.Country.steppers.AuthorCountries
+    availableForGoldenData: true
+    availableForErrorData: false
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: StartWorkflowEntityAction
+    _name: StartCountryChange
+    label: Request approval
+    useCustomLabel: true
+    startEvent: ReferenceData.workflows.CountryChange.Start
+    waitDialogEnabled: false
+  - _type: ExportAction
+    _name: Export
+    label: Export
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: ImportAction
+    _name: ImportAuthorCountries
+    label: Import
+    useCustomLabel: true
+    importMode: CREATE_AND_UPDATE
+    stepper: ReferenceData.entities.Country.steppers.AuthorCountries
+    importedRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: BrowseGraphAction
+    _name: BrowseGraph
+    label: Browse graph
+    useCustomLabel: true
+    waitDialogEnabled: false

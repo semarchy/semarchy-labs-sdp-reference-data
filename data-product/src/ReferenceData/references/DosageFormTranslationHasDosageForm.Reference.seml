@@ -1,0 +1,44 @@
+# DosageFormTranslationHasDosageForm: reference of the ReferenceData data product.
+_package: ReferenceData.references
+_type: Reference
+_name: DosageFormTranslationHasDosageForm
+label: Dosage form of the translation
+physicalName: FK_DT_PARENT
+deletePropagation: CASCADE
+validationScope: PRE_CONSO
+oneToMany: true
+fromEntity: ReferenceData.entities.DosageFormTranslation.DosageFormTranslation
+fromRoleName: Translations
+fromRoleLabel: Translation
+fromRolePluralLabel: Translations
+toEntity: ReferenceData.entities.DosageForm.DosageForm
+toRoleName: DosageForm
+toRoleLabel: Dosage form
+toRolePhysicalName: DT_PARENT
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: DosageForm
+  label: Dosage form
+  entity: ReferenceData.entities.DosageFormTranslation.DosageFormTranslation
+  physicalName: DT_PARENT
+  description: The dosage form that this row translates.
+  documentation: |
+    **Definition.** The dosage form that this row translates.
+
+    **Format / type.** Reference to one [Dosage form](doc://Entity:DosageForm), through the relationship [Dosage form of the translation](doc://Reference:DosageFormTranslationHasDosageForm); mandatory.
+
+    **Governance rules.**
+
+    - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+description: "The dosage form that this row translates. Rules: REF-005."
+documentation: |
+  **Definition.** The dosage form that this row translates.
+
+  **Cardinality.** Each [Dosage form translation](doc://Entity:DosageFormTranslation) points to at most one [Dosage form](doc://Entity:DosageForm) (role *Dosage form*); a dosage form has any number of translations.
+
+  **Integrity.** The reference is mandatory and checked before consolidation; deletion CASCADE: deleting a dosage form deletes the dosage form translations that point to it.
+
+  **Governance rules.**
+
+  - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+mandatoryValidationLabel: A DosageFormTranslation needs a dosage form.

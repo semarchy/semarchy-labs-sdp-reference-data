@@ -1,0 +1,24 @@
+label: Active codes without mapping
+documentation: Active codes that no active source code mapping points to.
+chartType: NUMBER
+pivotQuery:
+  query: Codes
+  showRowTotals: false
+  showColumnTotals: false
+  rows: []
+  columns: []
+  measures:
+  - name: Codes
+    attribute: Codes
+  measuresLocation: LAST_ROW
+  additionalParameters: []
+labelPlacement: TOP
+filters:
+- attribute: Status
+  operator: EQUALS
+  value: Active
+- attribute: Mapped
+  operator: EQUALS
+  value: "No"
+dataLabels: {}
+enableDrilldown: true

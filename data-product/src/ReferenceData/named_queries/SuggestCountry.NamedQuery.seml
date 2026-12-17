@@ -1,0 +1,34 @@
+# SuggestCountry: named query of the ReferenceData data product. Returns the ACTIVE country whose code, ISO3 code, name or translated label equals a value (parameter value, case ignored); used to tell a missing mapping from a missing code.
+_package: ReferenceData.named_queries
+_type: NamedQuery
+_name: SuggestCountry
+active: true
+description: "Returns the ACTIVE country whose code, ISO3 code, name or translated label equals one value (parameter value, mandatory, case ignored). ExactCode is filled only when the value is the code itself. Used by the lookup enrichers of the consumer data products (REST client RefDataSuggestCountry) when no mapping resolves a value: a country found means the mapping is missing (propose it), no country means the value has no code (request it). Rules: REF-001, AI-001, META-001.\n\nAI agent instructions: a result is a suggestion, not a mapping: never use it as the standard code of a record."
+defaultLimit: 1
+rootQueryObject: ReferenceData.named_queries.SuggestCountry.Country
+filter: "Status = 'ACTIVE' AND (UPPER(Code) = UPPER(:VALUE) OR UPPER(Iso3) = UPPER(:VALUE) OR UPPER(Name) = UPPER(:VALUE) OR ANY Translations HAVE (UPPER(Label) = UPPER(:VALUE)))"
+sort: Code
+queryParameters:
+- _type: QueryParameter
+  _name: value
+  bindingName: VALUE
+  dataType: STRING
+  mandatory: true
+queryObjects:
+- _type: QueryObject
+  _name: Country
+  entity: ReferenceData.entities.Country.Country
+  description: The country the value probably means.
+  objectProperties:
+  - _type: ObjectProperty
+    _name: Code
+    type: VALUE
+    semQlExpression: Code
+  - _type: ObjectProperty
+    _name: Name
+    type: VALUE
+    semQlExpression: Name
+  - _type: ObjectProperty
+    _name: ExactCode
+    type: VALUE
+    semQlExpression: "CASE WHEN UPPER(Code) = UPPER(:VALUE) THEN Code END"

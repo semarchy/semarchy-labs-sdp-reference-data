@@ -1,0 +1,11 @@
+# DefaultStatus: SemQL enricher on ProductClassification of the ReferenceData data product. Sets the status to PROPOSED when it is empty. New codes wait for the data owner's approval (Reference change workflow).
+_package: ReferenceData.entities.ProductClassification.enrichers
+_type: SemQLEnricher
+_name: DefaultStatus
+entity: ReferenceData.entities.ProductClassification.ProductClassification
+label: Default status
+description: "Sets the status to PROPOSED when it is empty. New codes wait for the data owner's approval (Reference change workflow). Rules: REF-006."
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: Status
+  expression: "COALESCE(Status, 'PROPOSED')"

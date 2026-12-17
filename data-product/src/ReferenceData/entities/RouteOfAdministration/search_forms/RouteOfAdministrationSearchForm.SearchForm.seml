@@ -1,0 +1,24 @@
+# RouteOfAdministrationSearchForm: search form of the ReferenceData data product.
+_package: ReferenceData.entities.RouteOfAdministration.search_forms
+_type: SearchForm
+_name: RouteOfAdministrationSearchForm
+entity: ReferenceData.entities.RouteOfAdministration.RouteOfAdministration
+label: Find routes of administration
+searchTip: Every criterion is optional.
+semQlCondition: (:SEARCH_TEXT IS NULL OR UPPER(Code) LIKE '%' || UPPER(:SEARCH_TEXT) || '%' OR UPPER(Name) LIKE '%' || UPPER(:SEARCH_TEXT) || '%' OR UPPER(Description) LIKE '%' || UPPER(:SEARCH_TEXT) || '%') AND (:STATUS IS NULL OR Status = :STATUS)
+searchParameters:
+  - _type: SearchParameter
+    _name: SearchText
+    label: Search text
+    bindVariableName: SEARCH_TEXT
+    dataType: String
+    length: 200
+    displayType: TEXT_FIELD
+  - _type: SearchParameter
+    _name: Status
+    label: Status
+    bindVariableName: STATUS
+    dataType: ReferenceData.list_of_values.CodeStatus
+    displayType: DROP_DOWN
+    lovDisplayMode: LABEL
+    lovSortMode: LABEL

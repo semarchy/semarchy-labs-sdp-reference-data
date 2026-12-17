@@ -1,0 +1,5 @@
+Code,Name,ValidFrom,Status
+DIRECT,Direct sales,2020-01-01,ACTIVE
+WHOLESALE,Wholesale,2020-01-01,ACTIVE
+TENDER,Hospital tender,2020-01-01,ACTIVE
+ECOMMERCE,E-commerce,2020-01-01,ACTIVE

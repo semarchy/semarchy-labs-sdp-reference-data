@@ -1,0 +1,43 @@
+# ProductClassificationHasParent: reference of the ReferenceData data product.
+_package: ReferenceData.references
+_type: Reference
+_name: ProductClassificationHasParent
+label: Parent classification node
+physicalName: FK_PC_PARENT
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+oneToMany: false
+fromEntity: ReferenceData.entities.ProductClassification.ProductClassification
+fromRoleName: Children
+fromRoleLabel: Child node
+fromRolePluralLabel: Child nodes
+toEntity: ReferenceData.entities.ProductClassification.ProductClassification
+toRoleName: Parent
+toRoleLabel: Parent node
+toRolePhysicalName: PC_PARENT
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Parent
+  label: Parent node
+  entity: ReferenceData.entities.ProductClassification.ProductClassification
+  physicalName: PC_PARENT
+  description: "Parent node in the classification; empty for a level-1 node."
+  documentation: |
+    **Definition.** Parent node in the classification; empty for a level-1 node.
+
+    **Format / type.** Reference to one [Product classification](doc://Entity:ProductClassification), through the relationship [Parent classification node](doc://Reference:ProductClassificationHasParent); optional.
+
+    **Governance rules.**
+
+    - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+description: "Parent node in the classification; empty for a level-1 node. Rules: REF-005."
+documentation: |
+  **Definition.** Parent node in the classification; empty for a level-1 node.
+
+  **Cardinality.** Each [Product classification](doc://Entity:ProductClassification) points to at most one [Product classification](doc://Entity:ProductClassification) (role *Parent node*); a product classification has any number of child nodes. A self-reference: it builds the hierarchy of the entity.
+
+  **Integrity.** The reference is optional and checked before consolidation; deletion RESTRICT: a product classification cannot be deleted while records point to it.
+
+  **Governance rules.**
+
+  - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)

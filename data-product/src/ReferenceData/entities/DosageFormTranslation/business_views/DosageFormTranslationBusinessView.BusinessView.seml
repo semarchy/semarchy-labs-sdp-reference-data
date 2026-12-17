@@ -1,0 +1,43 @@
+# DosageFormTranslationBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.DosageFormTranslation.business_views
+_type: BusinessView
+_name: DosageFormTranslationBusinessView
+entity: ReferenceData.entities.DosageFormTranslation.DosageFormTranslation
+rootLabel: Dosage form translations
+rootPluralLabel: Dosage form translations
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: DosageFormTranslation
+  entity: ReferenceData.entities.DosageFormTranslation.DosageFormTranslation
+  actionSet: ReferenceData.entities.DosageFormTranslation.action_sets.DosageFormTranslationActionSet
+  collection: ReferenceData.entities.DosageFormTranslation.collection_views.DosageFormTranslationCollectionView
+  form: ReferenceData.entities.DosageFormTranslation.forms.DosageFormTranslationForm
+  displayCard: ReferenceData.entities.DosageFormTranslation.display_cards.DosageFormTranslationDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.DosageFormTranslation.search_forms.DosageFormTranslationSearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: Label asc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+enableHierarchyView: false
+useHierarchyOnOpen: false

@@ -1,0 +1,43 @@
+# CountryTranslationBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.CountryTranslation.business_views
+_type: BusinessView
+_name: CountryTranslationBusinessView
+entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+rootLabel: Country translations
+rootPluralLabel: Country translations
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: CountryTranslation
+  entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+  actionSet: ReferenceData.entities.CountryTranslation.action_sets.CountryTranslationActionSet
+  collection: ReferenceData.entities.CountryTranslation.collection_views.CountryTranslationCollectionView
+  form: ReferenceData.entities.CountryTranslation.forms.CountryTranslationForm
+  displayCard: ReferenceData.entities.CountryTranslation.display_cards.CountryTranslationDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.CountryTranslation.search_forms.CountryTranslationSearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: Label asc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+enableHierarchyView: false
+useHierarchyOnOpen: false

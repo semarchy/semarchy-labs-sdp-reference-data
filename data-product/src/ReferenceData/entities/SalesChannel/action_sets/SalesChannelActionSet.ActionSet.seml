@@ -1,0 +1,61 @@
+# SalesChannelActionSet: action set of the ReferenceData data product.
+_package: ReferenceData.entities.SalesChannel.action_sets
+_type: ActionSet
+_name: SalesChannelActionSet
+entity: ReferenceData.entities.SalesChannel.SalesChannel
+label: Sales channel
+defaultActionSet: true
+actions:
+  - _type: CreateAction
+    _name: CreateAuthorSalesChannels
+    label: Create
+    useCustomLabel: true
+    stepper: ReferenceData.entities.SalesChannel.steppers.AuthorSalesChannels
+    createMultiple: false
+    createdRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: EditAction
+    _name: EditAuthorSalesChannels
+    label: Edit
+    useCustomLabel: true
+    stepper: ReferenceData.entities.SalesChannel.steppers.AuthorSalesChannels
+    multipleSelectionAllowed: true
+    availableForGoldenData: true
+    availableForMasterData: false
+    availableForErrorData: false
+    waitDialogEnabled: false
+  - _type: MassUpdateAction
+    _name: MassUpdateAuthorSalesChannels
+    label: Mass update
+    useCustomLabel: true
+    stepper: ReferenceData.entities.SalesChannel.steppers.AuthorSalesChannels
+    availableForGoldenData: true
+    availableForErrorData: false
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: StartWorkflowEntityAction
+    _name: StartSalesChannelChange
+    label: Request approval
+    useCustomLabel: true
+    startEvent: ReferenceData.workflows.SalesChannelChange.Start
+    waitDialogEnabled: false
+  - _type: ExportAction
+    _name: Export
+    label: Export
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: ImportAction
+    _name: ImportAuthorSalesChannels
+    label: Import
+    useCustomLabel: true
+    importMode: CREATE_AND_UPDATE
+    stepper: ReferenceData.entities.SalesChannel.steppers.AuthorSalesChannels
+    importedRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: BrowseGraphAction
+    _name: BrowseGraph
+    label: Browse graph
+    useCustomLabel: true
+    waitDialogEnabled: false

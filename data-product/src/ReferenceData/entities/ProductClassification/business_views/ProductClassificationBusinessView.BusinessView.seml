@@ -1,0 +1,93 @@
+# ProductClassificationBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.ProductClassification.business_views
+_type: BusinessView
+_name: ProductClassificationBusinessView
+entity: ReferenceData.entities.ProductClassification.ProductClassification
+rootLabel: Product classifications
+rootPluralLabel: Product classifications
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: ProductClassification
+  entity: ReferenceData.entities.ProductClassification.ProductClassification
+  actionSet: ReferenceData.entities.ProductClassification.action_sets.ProductClassificationActionSet
+  collection: ReferenceData.entities.ProductClassification.collection_views.ProductClassificationCollectionView
+  form: ReferenceData.entities.ProductClassification.forms.ProductClassificationForm
+  displayCard: ReferenceData.entities.ProductClassification.display_cards.ProductClassificationDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.ProductClassification.search_forms.ProductClassificationSearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: Code
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+  transitions:
+    - _type: BusinessViewTransition
+      _name: ChildrenTree
+      label: Child nodes
+      pluralLabel: Child nodes
+      useCustomLabel: true
+      iconUrl: images://mdi/file-tree-outline.svg
+      transitionPath: Children
+      transitionType: FULLY_QUALIFIED
+      displayFormTabAs: ICON_LABEL
+      displayTransitionNodeAs: ICON_LABEL
+      enableHierarchy: any Children has (1=1)
+      enableHierarchyInterpreter: SEMQL
+      expandHierarchyByDefault: true
+      transitionVisible: '0'
+      transitionVisibleInterpreter: LITERAL
+      businessViewEntity:
+        _type: BusinessViewEntityReference
+        ref: ReferenceData.entities.ProductClassification.business_views.ProductClassificationBusinessView.ProductClassification
+    - _type: BusinessViewTransition
+      _name: TranslationsTab
+      label: Translations
+      pluralLabel: Translations
+      useCustomLabel: true
+      iconUrl: images://mdi/translate.svg
+      transitionPath: Translations
+      transitionType: FULLY_QUALIFIED
+      displayFormTabAs: ICON_LABEL
+      displayTransitionNodeAs: ICON_LABEL
+      businessViewEntity:
+        _type: BusinessViewEntity
+        _name: ProductClassificationTranslations
+        entity: ReferenceData.entities.ProductClassificationTranslation.ProductClassificationTranslation
+        actionSet: ReferenceData.entities.ProductClassificationTranslation.action_sets.ProductClassificationTranslationActionSet
+        collection: ReferenceData.entities.ProductClassificationTranslation.collection_views.ProductClassificationTranslationByClassificationCollectionView
+        form: ReferenceData.entities.ProductClassificationTranslation.forms.ProductClassificationTranslationForm
+        displayCard: ReferenceData.entities.ProductClassificationTranslation.display_cards.ProductClassificationTranslationDisplayCard
+        outlineVisible: false
+        displayRecordCount: ALWAYS
+        enableUserDefinedSort: true
+        listAllowed: true
+        tableAllowed: true
+        gridAllowed: false
+        businessEntitySearchConfigs:
+          - _name: TextConfig
+            _type: BusinessEntitySearchTypeConfig
+            searchType: TEXT
+        overrideDefaultSort: true
+        sortExpression: Language.Code
+enableHierarchyView: true
+useHierarchyOnOpen: true
+rootFilter: Parent.Code IS NULL

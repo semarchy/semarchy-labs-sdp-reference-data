@@ -1,0 +1,41 @@
+FID_DosageForm,FID_Language,Label
+TABLET,fr,Comprimé
+TABLET,de,Tablette
+TABLET,es,Comprimido
+TABLET,it,Compressa
+FILM_COATED_TABLET,fr,Comprimé pelliculé
+FILM_COATED_TABLET,de,Filmtablette
+FILM_COATED_TABLET,es,Comprimido recubierto con película
+FILM_COATED_TABLET,it,Compressa rivestita con film
+EFFERVESCENT_TABLET,fr,Comprimé effervescent
+EFFERVESCENT_TABLET,de,Brausetablette
+EFFERVESCENT_TABLET,es,Comprimido efervescente
+EFFERVESCENT_TABLET,it,Compressa effervescente
+CAPSULE_HARD,fr,Gélule
+CAPSULE_HARD,de,Hartkapsel
+CAPSULE_HARD,es,Cápsula dura
+CAPSULE_HARD,it,Capsula rigida
+CAPSULE_SOFT,fr,Capsule molle
+CAPSULE_SOFT,de,Weichkapsel
+CAPSULE_SOFT,es,Cápsula blanda
+CAPSULE_SOFT,it,Capsula molle
+ORAL_SUSPENSION,fr,Suspension buvable
+ORAL_SUSPENSION,de,Suspension zum Einnehmen
+ORAL_SUSPENSION,es,Suspensión oral
+ORAL_SUSPENSION,it,Sospensione orale
+ORAL_SOLUTION,fr,Solution buvable
+ORAL_SOLUTION,de,Lösung zum Einnehmen
+ORAL_SOLUTION,es,Solución oral
+ORAL_SOLUTION,it,Soluzione orale
+SOLUTION_FOR_INJECTION,fr,Solution injectable
+SOLUTION_FOR_INJECTION,de,Injektionslösung
+SOLUTION_FOR_INJECTION,es,Solución inyectable
+SOLUTION_FOR_INJECTION,it,Soluzione iniettabile
+INHALATION_POWDER,fr,Poudre pour inhalation
+INHALATION_POWDER,de,Pulver zur Inhalation
+INHALATION_POWDER,es,Polvo para inhalación
+INHALATION_POWDER,it,Polvere per inalazione
+CREAM,fr,Crème
+CREAM,de,Creme
+CREAM,es,Crema
+CREAM,it,Crema

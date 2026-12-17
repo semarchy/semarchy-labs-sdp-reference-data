@@ -1,0 +1,10 @@
+# IsoCountryFormat: SemQL validation on Country of the ReferenceData data product. Codes follow ISO 3166-1: two uppercase letters, alpha-3 three uppercase letters.
+_package: ReferenceData.entities.Country.validations
+_type: SemQLValidation
+_name: IsoCountryFormat
+entity: ReferenceData.entities.Country.Country
+label: ISO 3166-1 format
+description: "Codes follow ISO 3166-1: two uppercase letters, alpha-3 three uppercase letters. Rules: DQ-003, REF-001."
+validationScope: PRE_CONSO
+validationLabel: The country code must be two uppercase letters and the ISO alpha-3 code three uppercase letters (ISO 3166-1).
+condition: "LENGTH(Code) = 2 AND Code = UPPER(Code) AND (Iso3 IS NULL OR (LENGTH(Iso3) = 3 AND Iso3 = UPPER(Iso3)))"

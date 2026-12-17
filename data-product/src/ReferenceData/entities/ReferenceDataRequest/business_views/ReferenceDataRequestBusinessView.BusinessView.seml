@@ -1,0 +1,43 @@
+# ReferenceDataRequestBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.ReferenceDataRequest.business_views
+_type: BusinessView
+_name: ReferenceDataRequestBusinessView
+entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+rootLabel: Contribution requests
+rootPluralLabel: Contribution requests
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: ReferenceDataRequest
+  entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+  actionSet: ReferenceData.entities.ReferenceDataRequest.action_sets.ReferenceDataRequestActionSet
+  collection: ReferenceData.entities.ReferenceDataRequest.collection_views.ReferenceDataRequestCollectionView
+  form: ReferenceData.entities.ReferenceDataRequest.forms.ReferenceDataRequestForm
+  displayCard: ReferenceData.entities.ReferenceDataRequest.display_cards.ReferenceDataRequestDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.ReferenceDataRequest.search_forms.ReferenceDataRequestSearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: RequestedOn desc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+enableHierarchyView: false
+useHierarchyOnOpen: false

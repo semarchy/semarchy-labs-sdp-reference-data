@@ -1,0 +1,11 @@
+# DefaultStatus: SemQL enricher on Region of the ReferenceData data product.
+_package: ReferenceData.entities.Region.enrichers
+_type: SemQLEnricher
+_name: DefaultStatus
+entity: ReferenceData.entities.Region.Region
+label: Default status
+description: "Sets the status to PROPOSED when it is empty. New codes wait for the data owner's approval (Region change workflow). Rules: REF-006."
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: Status
+  expression: "COALESCE(Status, 'PROPOSED')"

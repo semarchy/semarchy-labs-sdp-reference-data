@@ -1,0 +1,45 @@
+# CountryHasRegion: reference of the ReferenceData data product.
+_package: ReferenceData.references
+_type: Reference
+_name: CountryHasRegion
+label: Region of the country
+physicalName: FK_CO_REGION
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+oneToMany: true
+fromEntity: ReferenceData.entities.Country.Country
+fromRoleName: Countries
+fromRoleLabel: Country
+fromRolePluralLabel: Countries
+toEntity: ReferenceData.entities.Region.Region
+toRoleName: Region
+toRoleLabel: Region
+toRolePhysicalName: CO_REGION
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Region
+  label: Region
+  entity: ReferenceData.entities.Country.Country
+  physicalName: CO_REGION
+  description: "UN M49 sub-region of the country (for example 155 Western Europe)."
+  documentation: |
+    **Definition.** UN M49 sub-region of the country (for example 155 Western Europe).
+
+    **Format / type.** Reference to one [Region](doc://Entity:Region), through the relationship [Region of the country](doc://Reference:CountryHasRegion); mandatory.
+
+    **Governance rules.**
+
+    - [REF-001: Country codes validated against the managed ISO 3166-1 reference](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-001)
+    - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+description: "UN M49 sub-region of the country; its parent gives the continent. Rules: REF-001, REF-005."
+documentation: |
+  **Definition.** UN M49 sub-region of the country; its parent gives the continent.
+
+  **Cardinality.** Each [Country](doc://Entity:Country) points to at most one [Region](doc://Entity:Region) (role *Region*); a region has any number of countries.
+
+  **Integrity.** The reference is mandatory and checked before consolidation; deletion RESTRICT: a region cannot be deleted while records point to it.
+
+  **Governance rules.**
+
+  - [REF-001: Country codes validated against the managed ISO 3166-1 reference](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-001)
+  - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)

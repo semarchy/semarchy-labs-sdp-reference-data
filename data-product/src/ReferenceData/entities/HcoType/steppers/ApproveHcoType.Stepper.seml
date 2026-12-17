@@ -1,0 +1,43 @@
+# ApproveHcoType: stepper on HcoType of the ReferenceData data product. Approval task of the data owner; the ApproveChange enricher activates the code.
+_package: ReferenceData.entities.HcoType.steppers
+_type: Stepper
+_name: ApproveHcoType
+entity: ReferenceData.entities.HcoType.HcoType
+label: Approve healthcare organisation types
+rootStep:
+  _type: CollectionStep
+  _name: HcoTypes
+  label: Healthcare organisation types
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.HcoType.collection_views.HcoTypeCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: HcoType
+      label: Healthcare organisation type
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.HcoType.forms.HcoTypeForm.HcoType
+      formStepEnrichers:
+        - enricher: ReferenceData.entities.HcoType.enrichers.ApproveChange
+          executedOnFormOpen: true
+      stepTriggers:
+        - _type: StepEnricherTrigger
+          _name: PrepareApproval
+          description: Runs the ApproveChange enricher when the data owner enters the step.
+          enricher: ReferenceData.entities.HcoType.enrichers.ApproveChange
+          event: ON_STEP_ENTER

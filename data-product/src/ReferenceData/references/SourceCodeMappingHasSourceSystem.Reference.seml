@@ -1,0 +1,36 @@
+# SourceCodeMappingHasSourceSystem: reference of the ReferenceData data product.
+_package: ReferenceData.references
+_type: Reference
+_name: SourceCodeMappingHasSourceSystem
+label: Source system of the mapping
+physicalName: FK_CM_SOURCE
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+oneToMany: true
+fromEntity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+fromRoleName: Mappings
+fromRoleLabel: Mapping
+fromRolePluralLabel: Mappings
+toEntity: ReferenceData.entities.SourceSystem.SourceSystem
+toRoleName: SourceSystem
+toRoleLabel: Source system
+toRolePhysicalName: CM_SOURCE
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: SourceSystem
+  label: Source system
+  entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+  physicalName: CM_SOURCE
+  description: The source system that sends the source code.
+  documentation: |
+    **Definition.** The source system that sends the source code.
+
+    **Format / type.** Reference to one [Source system](doc://Entity:SourceSystem), through the relationship [Source system of the mapping](doc://Reference:SourceCodeMappingHasSourceSystem); mandatory.
+description: The source system that sends the source code.
+documentation: |
+  **Definition.** The source system that sends the source code.
+
+  **Cardinality.** Each [Source code mapping](doc://Entity:SourceCodeMapping) points to at most one [Source system](doc://Entity:SourceSystem) (role *Source system*); a source system has any number of mappings.
+
+  **Integrity.** The reference is mandatory and checked before consolidation; deletion RESTRICT: a source system cannot be deleted while records point to it.
+mandatoryValidationLabel: A SourceCodeMapping needs a source system.

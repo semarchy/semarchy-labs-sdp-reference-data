@@ -1,0 +1,19 @@
+# RegionDisplayCard: display card of the ReferenceData data product.
+_package: ReferenceData.entities.Region.display_cards
+_type: DisplayCard
+_name: RegionDisplayCard
+entity: ReferenceData.entities.Region.Region
+default: true
+primaryTextExpression: Name || ' (' || Code || ')'
+secondaryTextExpression: COALESCE(Description, 'UN M49 ' || Code)
+primaryImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: SEMQL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+avatarImageValue: CASE WHEN Level = 1 THEN 'images://mdi/earth.svg' WHEN Level = 2 THEN 'images://mdi/map-outline.svg' ELSE 'images://mdi/map-marker-radius-outline.svg' END

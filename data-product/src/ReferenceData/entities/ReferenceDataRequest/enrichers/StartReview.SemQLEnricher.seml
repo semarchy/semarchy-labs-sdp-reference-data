@@ -1,0 +1,11 @@
+# StartReview: SemQL enricher on ReferenceDataRequest of the ReferenceData data product. Review tasks only: a submitted request is in review.
+_package: ReferenceData.entities.ReferenceDataRequest.enrichers
+_type: SemQLEnricher
+_name: StartReview
+entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+label: Start review
+description: "Review tasks only (Contribution review, steward and owner): sets a submitted request to IN_REVIEW when the task opens; any other status is kept."
+enricherExecutionScope: NONE
+semQlEnricherExpressions:
+- attributeName: Status
+  expression: "CASE WHEN Status = 'SUBMITTED' THEN 'IN_REVIEW' ELSE Status END"

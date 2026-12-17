@@ -1,0 +1,9 @@
+Code,Name,ValidFrom,Status,Symbol,ValidTo
+MG,Milligram,2020-01-01,ACTIVE,mg,
+G,Gram,2020-01-01,ACTIVE,g,
+MCG,Microgram,2020-01-01,ACTIVE,µg,
+ML,Millilitre,2020-01-01,ACTIVE,ml,
+MG_ML,Milligram per millilitre,2020-01-01,ACTIVE,mg/ml,
+IU,International unit,2020-01-01,ACTIVE,IU,2027-01-28
+TABLET,Tablet,2020-01-01,ACTIVE,tablet,
+CAPSULE,Capsule,2020-01-01,ACTIVE,capsule,

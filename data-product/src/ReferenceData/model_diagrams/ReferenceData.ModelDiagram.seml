@@ -1,0 +1,222 @@
+# ReferenceData: model diagram shown in the application documentation (About ReferenceData).
+_package: ReferenceData.model_diagrams
+_type: ModelDiagram
+_name: ReferenceData
+label: Reference Data model
+entityNameFormat: LABEL
+showReferenceRoles: true
+showReferenceCardinality: true
+entityShapes:
+- _type: EntityShape
+  _name: Country
+  entity: ReferenceData.entities.Country.Country
+  borderColor: '#1A6FB5'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 0
+    'y': 0
+- _type: EntityShape
+  _name: CountryTranslation
+  entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+  borderColor: '#1A6FB5'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 500
+    'y': 0
+- _type: EntityShape
+  _name: SpecialtyTranslation
+  entity: ReferenceData.entities.SpecialtyTranslation.SpecialtyTranslation
+  borderColor: '#97D744'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 1000
+    'y': 0
+- _type: EntityShape
+  _name: Specialty
+  entity: ReferenceData.entities.Specialty.Specialty
+  borderColor: '#97D744'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 1500
+    'y': 0
+- _type: EntityShape
+  _name: Currency
+  entity: ReferenceData.entities.Currency.Currency
+  borderColor: '#1A6FB5'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 0
+    'y': 450
+- _type: EntityShape
+  _name: Language
+  entity: ReferenceData.entities.Language.Language
+  borderColor: '#1A6FB5'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 750
+    'y': 450
+- _type: EntityShape
+  _name: SalesChannel
+  entity: ReferenceData.entities.SalesChannel.SalesChannel
+  borderColor: '#97D744'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 1250
+    'y': 450
+- _type: EntityShape
+  _name: HcoType
+  entity: ReferenceData.entities.HcoType.HcoType
+  borderColor: '#97D744'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 1750
+    'y': 450
+- _type: EntityShape
+  _name: ProductClassification
+  entity: ReferenceData.entities.ProductClassification.ProductClassification
+  borderColor: '#003B72'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 0
+    'y': 900
+- _type: EntityShape
+  _name: ProductClassificationTranslation
+  entity: ReferenceData.entities.ProductClassificationTranslation.ProductClassificationTranslation
+  borderColor: '#003B72'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 500
+    'y': 900
+- _type: EntityShape
+  _name: DosageFormTranslation
+  entity: ReferenceData.entities.DosageFormTranslation.DosageFormTranslation
+  borderColor: '#003B72'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 1000
+    'y': 900
+- _type: EntityShape
+  _name: DosageForm
+  entity: ReferenceData.entities.DosageForm.DosageForm
+  borderColor: '#003B72'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 1500
+    'y': 900
+- _type: EntityShape
+  _name: RouteOfAdministration
+  entity: ReferenceData.entities.RouteOfAdministration.RouteOfAdministration
+  borderColor: '#003B72'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 1000
+    'y': 1350
+- _type: EntityShape
+  _name: UnitOfMeasure
+  entity: ReferenceData.entities.UnitOfMeasure.UnitOfMeasure
+  borderColor: '#003B72'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 1500
+    'y': 1350
+- _type: EntityShape
+  _name: SourceSystem
+  entity: ReferenceData.entities.SourceSystem.SourceSystem
+  borderColor: '#546e7a'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 0
+    'y': 1350
+- _type: EntityShape
+  _name: SourceCodeMapping
+  entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+  borderColor: '#546e7a'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 500
+    'y': 1350
+- _type: EntityShape
+  _name: Region
+  entity: ReferenceData.entities.Region.Region
+  borderColor: '#1A6FB5'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 0
+    'y': -500
+- _type: EntityShape
+  _name: ReferenceDataRequest
+  entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+  borderColor: '#5F6B76'
+  fontTitleColor: ''
+  height: -1
+  width: -1
+  position:
+    x: 0
+    y: 600
+referenceLinks:
+- bendPoints: []
+  reference: ReferenceData.references.CountryTranslationHasCountry
+- bendPoints: []
+  reference: ReferenceData.references.CountryTranslationHasLanguage
+- bendPoints: []
+  reference: ReferenceData.references.SpecialtyTranslationHasSpecialty
+- bendPoints: []
+  reference: ReferenceData.references.SpecialtyTranslationHasLanguage
+- bendPoints:
+  - x: -120
+    'y': 940
+  - x: -120
+    'y': 1120
+  reference: ReferenceData.references.ProductClassificationHasParent
+- bendPoints: []
+  reference: ReferenceData.references.ProductClassificationTranslationHasProductClassification
+- bendPoints: []
+  reference: ReferenceData.references.ProductClassificationTranslationHasLanguage
+- bendPoints: []
+  reference: ReferenceData.references.DosageFormTranslationHasDosageForm
+- bendPoints: []
+  reference: ReferenceData.references.DosageFormTranslationHasLanguage
+- bendPoints: []
+  reference: ReferenceData.references.SourceCodeMappingHasSourceSystem
+- bendPoints: []
+  reference: ReferenceData.references.CountryHasRegion
+- bendPoints:
+  - x: -120
+    'y': -460
+  - x: -120
+    'y': -280
+  reference: ReferenceData.references.RegionHasParent

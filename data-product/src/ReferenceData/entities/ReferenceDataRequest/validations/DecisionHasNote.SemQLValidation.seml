@@ -1,0 +1,10 @@
+# DecisionHasNote: SemQL validation on ReferenceDataRequest of the ReferenceData data product. A decided request (accepted, rejected or duplicate) carries the reason of the decision.
+_package: ReferenceData.entities.ReferenceDataRequest.validations
+_type: SemQLValidation
+_name: DecisionHasNote
+entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+label: Decision has a note
+description: "A decided request (accepted, rejected or duplicate) carries the reason of the decision in its review note, so the requester knows why."
+condition: "Status NOT IN ('ACCEPTED', 'REJECTED', 'DUPLICATE') OR ReviewNote IS NOT NULL"
+validationScope: PRE_CONSO
+validationLabel: A decided request needs a review note (the reason of the decision).

@@ -1,0 +1,61 @@
+# RouteOfAdministrationActionSet: action set of the ReferenceData data product.
+_package: ReferenceData.entities.RouteOfAdministration.action_sets
+_type: ActionSet
+_name: RouteOfAdministrationActionSet
+entity: ReferenceData.entities.RouteOfAdministration.RouteOfAdministration
+label: Route of administration
+defaultActionSet: true
+actions:
+  - _type: CreateAction
+    _name: CreateAuthorRouteOfAdministrations
+    label: Create
+    useCustomLabel: true
+    stepper: ReferenceData.entities.RouteOfAdministration.steppers.AuthorRouteOfAdministrations
+    createMultiple: false
+    createdRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: EditAction
+    _name: EditAuthorRouteOfAdministrations
+    label: Edit
+    useCustomLabel: true
+    stepper: ReferenceData.entities.RouteOfAdministration.steppers.AuthorRouteOfAdministrations
+    multipleSelectionAllowed: true
+    availableForGoldenData: true
+    availableForMasterData: false
+    availableForErrorData: false
+    waitDialogEnabled: false
+  - _type: MassUpdateAction
+    _name: MassUpdateAuthorRouteOfAdministrations
+    label: Mass update
+    useCustomLabel: true
+    stepper: ReferenceData.entities.RouteOfAdministration.steppers.AuthorRouteOfAdministrations
+    availableForGoldenData: true
+    availableForErrorData: false
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: StartWorkflowEntityAction
+    _name: StartRouteOfAdministrationChange
+    label: Request approval
+    useCustomLabel: true
+    startEvent: ReferenceData.workflows.RouteOfAdministrationChange.Start
+    waitDialogEnabled: false
+  - _type: ExportAction
+    _name: Export
+    label: Export
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: ImportAction
+    _name: ImportAuthorRouteOfAdministrations
+    label: Import
+    useCustomLabel: true
+    importMode: CREATE_AND_UPDATE
+    stepper: ReferenceData.entities.RouteOfAdministration.steppers.AuthorRouteOfAdministrations
+    importedRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: BrowseGraphAction
+    _name: BrowseGraph
+    label: Browse graph
+    useCustomLabel: true
+    waitDialogEnabled: false

@@ -1,0 +1,43 @@
+Code,Name,Description,ValidFrom,Status,FID_Parent
+A,Alimentary tract and metabolism,Anatomical main group of the drugs acting on the digestive tract and on metabolism (ATC level 1).,2020-01-01,ACTIVE,
+A02,Drugs for acid related disorders,"Therapeutic subgroup of the drugs that treat disorders caused by gastric acid, such as ulcers and reflux.",2020-01-01,ACTIVE,A
+A02B,Drugs for peptic ulcer and gastro-oesophageal reflux disease (GORD),Pharmacological subgroup of the drugs that heal peptic ulcers and relieve gastro-oesophageal reflux disease.,2020-01-01,ACTIVE,A02
+A02BC,Proton pump inhibitors,"Chemical subgroup of the proton pump inhibitors, which block gastric acid secretion in the stomach lining.",2020-01-01,ACTIVE,A02B
+A02BC01,omeprazole,"Omeprazole, the first proton pump inhibitor, used for reflux disease, peptic ulcers and Helicobacter pylori eradication.",2020-01-01,ACTIVE,A02BC
+A02BC05,esomeprazole,"Esomeprazole, the S-enantiomer of omeprazole, used for reflux disease and peptic ulcers.",2020-01-01,ACTIVE,A02BC
+A10,Drugs used in diabetes,"Therapeutic subgroup of the drugs used to treat diabetes mellitus, insulins and oral agents.",2020-01-01,ACTIVE,A
+A10B,"Blood glucose lowering drugs, excl. insulins","Pharmacological subgroup of the blood glucose lowering drugs other than insulins, mostly taken orally.",2020-01-01,ACTIVE,A10
+A10BA,Biguanides,"Chemical subgroup of the biguanides, which lower the production of glucose by the liver.",2020-01-01,ACTIVE,A10B
+A10BA02,metformin,"Metformin, the first-line oral treatment of type 2 diabetes.",2020-01-01,ACTIVE,A10BA
+C,Cardiovascular system,Anatomical main group of the drugs acting on the heart and the blood vessels (ATC level 1).,2020-01-01,ACTIVE,
+C09,Agents acting on the renin-angiotensin system,Therapeutic subgroup of the drugs that act on the renin-angiotensin system to lower blood pressure.,2020-01-01,ACTIVE,C
+C09A,"ACE inhibitors, plain","Pharmacological subgroup of the angiotensin-converting enzyme (ACE) inhibitors given alone, not in combination.",2020-01-01,ACTIVE,C09
+C09AA,"ACE inhibitors, plain",Chemical subgroup of the single-substance ACE inhibitors (the WHO repeats the level-3 name at this level).,2020-01-01,ACTIVE,C09A
+C09AA03,lisinopril,"Lisinopril, an ACE inhibitor used for hypertension and heart failure.",2020-01-01,ACTIVE,C09AA
+C09AA05,ramipril,"Ramipril, an ACE inhibitor used for hypertension, heart failure and cardiovascular prevention.",2020-01-01,ACTIVE,C09AA
+C10,Lipid modifying agents,Therapeutic subgroup of the drugs that modify the levels of lipids in the blood.,2020-01-01,ACTIVE,C
+C10A,"Lipid modifying agents, plain","Pharmacological subgroup of the lipid modifying agents given alone, not in combination.",2020-01-01,ACTIVE,C10
+C10AA,HMG CoA reductase inhibitors,"Chemical subgroup of the statins, HMG CoA reductase inhibitors that lower LDL cholesterol.",2020-01-01,ACTIVE,C10A
+C10AA01,simvastatin,"Simvastatin, a statin used to lower LDL cholesterol and prevent cardiovascular events.",2020-01-01,ACTIVE,C10AA
+C10AA05,atorvastatin,"Atorvastatin, a statin used to lower LDL cholesterol and prevent cardiovascular events.",2020-01-01,ACTIVE,C10AA
+J,Antiinfectives for systemic use,Anatomical main group of the anti-infective drugs used systemically (ATC level 1).,2020-01-01,ACTIVE,
+J01,Antibacterials for systemic use,Therapeutic subgroup of the antibacterial drugs for systemic use.,2020-01-01,ACTIVE,J
+J01C,"Beta-lactam antibacterials, penicillins","Pharmacological subgroup of the penicillins, the first beta-lactam antibacterials.",2020-01-01,ACTIVE,J01
+J01CA,Penicillins with extended spectrum,"Chemical subgroup of the extended-spectrum penicillins, also active against several Gram-negative bacteria.",2020-01-01,ACTIVE,J01C
+J01CA04,amoxicillin,"Amoxicillin, an extended-spectrum penicillin used for respiratory, ear and urinary infections.",2020-01-01,ACTIVE,J01CA
+M,Musculo-skeletal system,"Anatomical main group of the drugs acting on muscles, joints and bones (ATC level 1).",2020-01-01,ACTIVE,
+M01,Antiinflammatory and antirheumatic products,Therapeutic subgroup of the anti-inflammatory and antirheumatic products.,2020-01-01,ACTIVE,M
+M01A,"Antiinflammatory and antirheumatic products, non-steroids",Pharmacological subgroup of the non-steroidal anti-inflammatory and antirheumatic products (NSAIDs).,2020-01-01,ACTIVE,M01
+M01AE,Propionic acid derivatives,"Chemical subgroup of the propionic acid derivatives, a family of NSAIDs.",2020-01-01,ACTIVE,M01A
+M01AE01,ibuprofen,"Ibuprofen, an NSAID used for pain, fever and inflammation.",2020-01-01,ACTIVE,M01AE
+N,Nervous system,Anatomical main group of the drugs acting on the nervous system (ATC level 1).,2020-01-01,ACTIVE,
+N02,Analgesics,"Therapeutic subgroup of the analgesics, the drugs that relieve pain.",2020-01-01,ACTIVE,N
+N02B,Other analgesics and antipyretics,Pharmacological subgroup of the analgesics and antipyretics other than opioids.,2020-01-01,ACTIVE,N02
+N02BE,Anilides,"Chemical subgroup of the anilides, analgesics and antipyretics such as paracetamol.",2020-01-01,ACTIVE,N02B
+N02BE01,paracetamol,"Paracetamol (acetaminophen in the US), an analgesic and antipyretic for mild to moderate pain and fever.",2020-01-01,ACTIVE,N02BE
+R,Respiratory system,Anatomical main group of the drugs acting on the respiratory system (ATC level 1).,2020-01-01,ACTIVE,
+R03,Drugs for obstructive airway diseases,Therapeutic subgroup of the drugs for obstructive airway diseases such as asthma and COPD.,2020-01-01,ACTIVE,R
+R03A,"Adrenergics, inhalants",Pharmacological subgroup of the inhaled adrenergic drugs that dilate the bronchi.,2020-01-01,ACTIVE,R03
+R03AC,Selective beta-2-adrenoreceptor agonists,Chemical subgroup of the inhaled selective beta-2-adrenoreceptor agonists.,2020-01-01,ACTIVE,R03A
+R03AC02,salbutamol,"Salbutamol (albuterol in the US), a short-acting beta-2 agonist that relieves bronchospasm.",2020-01-01,ACTIVE,R03AC
+N02BX,"Other analgesics, new subgroup (proposed)",Proposed by the steward; waiting for the data owner's approval.,2020-01-01,PROPOSED,N02B

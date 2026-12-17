@@ -1,0 +1,49 @@
+FID_Specialty,FID_Language,Label
+GENERAL_PRACTICE,fr,Médecine générale
+GENERAL_PRACTICE,de,Allgemeinmedizin
+GENERAL_PRACTICE,es,Medicina general
+GENERAL_PRACTICE,it,Medicina generale
+CARDIOLOGY,fr,Cardiologie
+CARDIOLOGY,de,Kardiologie
+CARDIOLOGY,es,Cardiología
+CARDIOLOGY,it,Cardiologia
+ONCOLOGY,fr,Oncologie
+ONCOLOGY,de,Onkologie
+ONCOLOGY,es,Oncología
+ONCOLOGY,it,Oncologia
+ENDOCRINOLOGY,fr,Endocrinologie
+ENDOCRINOLOGY,de,Endokrinologie
+ENDOCRINOLOGY,es,Endocrinología
+ENDOCRINOLOGY,it,Endocrinologia
+PEDIATRICS,fr,Pédiatrie
+PEDIATRICS,de,Pädiatrie
+PEDIATRICS,es,Pediatría
+PEDIATRICS,it,Pediatria
+PNEUMOLOGY,fr,Pneumologie
+PNEUMOLOGY,de,Pneumologie
+PNEUMOLOGY,es,Neumología
+PNEUMOLOGY,it,Pneumologia
+RHEUMATOLOGY,fr,Rhumatologie
+RHEUMATOLOGY,de,Rheumatologie
+RHEUMATOLOGY,es,Reumatología
+RHEUMATOLOGY,it,Reumatologia
+NEUROLOGY,fr,Neurologie
+NEUROLOGY,de,Neurologie
+NEUROLOGY,es,Neurología
+NEUROLOGY,it,Neurologia
+INFECTIOUS_DISEASES,fr,Maladies infectieuses
+INFECTIOUS_DISEASES,de,Infektiologie
+INFECTIOUS_DISEASES,es,Enfermedades infecciosas
+INFECTIOUS_DISEASES,it,Malattie infettive
+HOSPITAL_PHARMACY,fr,Pharmacie hospitalière
+HOSPITAL_PHARMACY,de,Krankenhauspharmazie
+HOSPITAL_PHARMACY,es,Farmacia hospitalaria
+HOSPITAL_PHARMACY,it,Farmacia ospedaliera
+COMMUNITY_PHARMACY,fr,Pharmacie d'officine
+COMMUNITY_PHARMACY,de,Offizinpharmazie
+COMMUNITY_PHARMACY,es,Farmacia comunitaria
+COMMUNITY_PHARMACY,it,Farmacia territoriale
+INTERNAL_MEDICINE,fr,Médecine interne
+INTERNAL_MEDICINE,de,Innere Medizin
+INTERNAL_MEDICINE,es,Medicina interna
+INTERNAL_MEDICINE,it,Medicina interna

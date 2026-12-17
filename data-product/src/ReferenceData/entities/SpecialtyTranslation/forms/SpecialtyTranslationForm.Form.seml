@@ -1,0 +1,84 @@
+# SpecialtyTranslationForm: form of the ReferenceData data product.
+_package: ReferenceData.entities.SpecialtyTranslation.forms
+_type: Form
+_name: SpecialtyTranslationForm
+entity: ReferenceData.entities.SpecialtyTranslation.SpecialtyTranslation
+default: true
+formTabs:
+  - _type: FormTab
+    _name: SpecialtyTranslation
+    label: Specialty translation
+    documentationInterpreter: LITERAL
+    visibleValue: '1'
+    visibleValueInterpreter: LITERAL
+    displayFormTabAs: ICON_LABEL
+    content:
+      - _type: FormSection
+        _name: Identity
+        label: Identification
+        layoutDirection: COLUMN
+        content:
+          - _type: TextField
+            _name: Label
+            value: Label
+            useCustomLabel: false
+            dataType: STRING
+            helperText: Translated name.
+            helperTextValueInterpreter: LITERAL
+          - _type: TextField
+            _name: Description
+            value: Description
+            useCustomLabel: false
+            dataType: STRING
+            helperText: Translated description.
+            helperTextValueInterpreter: LITERAL
+          - _type: IdField
+            _name: ID
+            value: ID
+            useCustomLabel: false
+            dataType: LONG_INTEGER
+      - _type: FormSection
+        _name: Links
+        label: Relationships
+        layoutDirection: COLUMN
+        content:
+          - _type: ReferenceField
+            _name: FDN_Language
+            documentation: |
+              **Definition.** Language of the translation.
+
+              **Format / type.** Reference to one [Language](doc://Entity:Language), through the relationship [Language of the translation](doc://Reference:SpecialtyTranslationHasLanguage); mandatory.
+
+              **Governance rules.**
+
+              - [REF-003: Languages as ISO 639 codes](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-003)
+              - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+            documentationInterpreter: LITERAL
+            value: FDN_Language
+            useCustomLabel: true
+            label: Language
+            dataType: STRING
+            referencedEntity: ReferenceData.entities.Language.Language
+            displayCard: ReferenceData.entities.Language.display_cards.LanguageDisplayCard
+            helperText: Language of the translation.
+            helperTextValueInterpreter: LITERAL
+          - _type: ReferenceField
+            _name: FDN_Specialty
+            documentation: |
+              **Definition.** The specialty that this row translates.
+
+              **Format / type.** Reference to one [Specialty](doc://Entity:Specialty), through the relationship [Specialty of the translation](doc://Reference:SpecialtyTranslationHasSpecialty); mandatory.
+
+              **Governance rules.**
+
+              - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+            documentationInterpreter: LITERAL
+            value: FDN_Specialty
+            useCustomLabel: true
+            label: Specialty
+            dataType: STRING
+            referencedEntity: ReferenceData.entities.Specialty.Specialty
+            displayCard: ReferenceData.entities.Specialty.display_cards.SpecialtyDisplayCard
+            helperText: The specialty that this row translates.
+            helperTextValueInterpreter: LITERAL
+    iconUrl: images://mdi/translate.svg

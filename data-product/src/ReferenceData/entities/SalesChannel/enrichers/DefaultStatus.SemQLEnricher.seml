@@ -1,0 +1,11 @@
+# DefaultStatus: SemQL enricher on SalesChannel of the ReferenceData data product. Sets the status to ACTIVE when it is empty. This code set is maintained by the steward without approval.
+_package: ReferenceData.entities.SalesChannel.enrichers
+_type: SemQLEnricher
+_name: DefaultStatus
+entity: ReferenceData.entities.SalesChannel.SalesChannel
+label: Default status
+description: "Sets the status to PROPOSED when it is empty. New codes wait for the data owner's approval (Sales channel change workflow). Rules: REF-006."
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: Status
+  expression: "COALESCE(Status, 'PROPOSED')"

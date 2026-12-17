@@ -1,0 +1,7 @@
+# STD: publisher of the ReferenceData data product.
+_package: ReferenceData.publishers
+_type: Publisher
+_name: STD
+label: Standard content load
+active: true
+code: STD

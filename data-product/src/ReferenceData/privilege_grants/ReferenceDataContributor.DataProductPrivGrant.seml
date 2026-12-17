@@ -1,0 +1,73 @@
+# ReferenceDataContributor: privilege grant of the ReferenceData data product.
+_package: ReferenceData.privilege_grants
+_type: DataProductPrivGrant
+_name: ReferenceDataContributor
+roleName: ReferenceDataContributor
+description: 'Contributor of reference data gaps: a data quality audit (dq-report) or another data product that proposes missing source code mappings and missing codes. Creates, through the REST API only and with the CONTRIBUTION_INTAKE job, proposed codes (status PROPOSED), proposed mappings and contribution requests. Must never send a code that already exists: the contribution tool checks it first. Every contribution is reviewed by the steward and decided by the owner (Contribution review, Mapping review, change workflow of the code set).'
+integrationWsRole: true
+entityPrivGrants:
+- _type: EntityPrivGrant
+  _name: ReferenceDataRequest
+  entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+- _type: EntityPrivGrant
+  _name: SourceCodeMapping
+  entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+- _type: EntityPrivGrant
+  _name: Language
+  entity: ReferenceData.entities.Language.Language
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+- _type: EntityPrivGrant
+  _name: Region
+  entity: ReferenceData.entities.Region.Region
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+- _type: EntityPrivGrant
+  _name: Country
+  entity: ReferenceData.entities.Country.Country
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+- _type: EntityPrivGrant
+  _name: Currency
+  entity: ReferenceData.entities.Currency.Currency
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+- _type: EntityPrivGrant
+  _name: SalesChannel
+  entity: ReferenceData.entities.SalesChannel.SalesChannel
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+- _type: EntityPrivGrant
+  _name: Specialty
+  entity: ReferenceData.entities.Specialty.Specialty
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+- _type: EntityPrivGrant
+  _name: HcoType
+  entity: ReferenceData.entities.HcoType.HcoType
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+- _type: EntityPrivGrant
+  _name: ProductClassification
+  entity: ReferenceData.entities.ProductClassification.ProductClassification
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+- _type: EntityPrivGrant
+  _name: DosageForm
+  entity: ReferenceData.entities.DosageForm.DosageForm
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+- _type: EntityPrivGrant
+  _name: RouteOfAdministration
+  entity: ReferenceData.entities.RouteOfAdministration.RouteOfAdministration
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+- _type: EntityPrivGrant
+  _name: UnitOfMeasure
+  entity: ReferenceData.entities.UnitOfMeasure.UnitOfMeasure
+  defaultAccessType: READ_WRITE
+  createAllowed: true

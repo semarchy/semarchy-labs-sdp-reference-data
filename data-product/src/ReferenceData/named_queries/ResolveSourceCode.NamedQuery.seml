@@ -1,0 +1,40 @@
+# ResolveSourceCode: named query of the ReferenceData data product. Returns the standard code an ACTIVE, valid mapping gives to one source value (parameters source, codeSet, value, all mandatory); no record when there is no such mapping.
+_package: ReferenceData.named_queries
+_type: NamedQuery
+_name: ResolveSourceCode
+active: true
+description: "Returns the standard code that an ACTIVE, valid mapping gives to one value of one source system in one code set (parameters source, codeSet, value, all mandatory). No record: the mapping is missing, proposed or retired. Called by the lookup enrichers of the consumer data products (REST client RefDataResolveMapping): mappings are never copied into them. Rules: REF-001, REF-002, AI-001, META-001.\n\nAI agent instructions: use it to translate one source value into the standard code; use MappingsBySource to list every mapping of a source system."
+defaultLimit: 1
+rootQueryObject: ReferenceData.named_queries.ResolveSourceCode.Mapping
+filter: "SourceSystem.Code = :SOURCE AND CodeSet = :CODE_SET AND SourceCode = :VALUE AND Status = 'ACTIVE' AND (ValidFrom IS NULL OR ValidFrom <= CURRENT_DATE()) AND (ValidTo IS NULL OR ValidTo > CURRENT_DATE())"
+sort: SourceCode
+queryParameters:
+- _type: QueryParameter
+  _name: source
+  bindingName: SOURCE
+  dataType: STRING
+  mandatory: true
+- _type: QueryParameter
+  _name: codeSet
+  bindingName: CODE_SET
+  dataType: STRING
+  mandatory: true
+- _type: QueryParameter
+  _name: value
+  bindingName: VALUE
+  dataType: STRING
+  mandatory: true
+queryObjects:
+- _type: QueryObject
+  _name: Mapping
+  entity: ReferenceData.entities.SourceCodeMapping.SourceCodeMapping
+  description: The mapping of one source value.
+  objectProperties:
+  - _type: ObjectProperty
+    _name: StandardCode
+    type: VALUE
+    semQlExpression: StandardCode
+  - _type: ObjectProperty
+    _name: Status
+    type: VALUE
+    semQlExpression: Status

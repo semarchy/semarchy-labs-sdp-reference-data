@@ -1,0 +1,18 @@
+{
+  "$comment": "Compatibility of sdp-reference-data (not read by Claude Code): what it requires, what it works with when installed, the versions it was tested with.",
+  "requires": {
+    "node": ">=20",
+    "sem": "*",
+    "ReferenceData data product": "named queries ResolveSourceCode, Suggest<Entity>"
+  },
+  "optional": {
+    "sdp-data-product": ">=0.6.0 (applies the lookup bundle with sdp-bridge)",
+    "sdp-dq-report": "measures the gap with the code sets"
+  },
+  "testedWith": {
+    "sdp-data-product": [
+      "0.8.0"
+    ]
+  },
+  "status": "labs"
+}

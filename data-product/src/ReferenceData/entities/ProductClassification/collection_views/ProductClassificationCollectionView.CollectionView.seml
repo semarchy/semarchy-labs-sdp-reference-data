@@ -1,0 +1,98 @@
+# ProductClassificationCollectionView: collection view of the ReferenceData data product.
+_package: ReferenceData.entities.ProductClassification.collection_views
+_type: CollectionView
+_name: ProductClassificationCollectionView
+entity: ReferenceData.entities.ProductClassification.ProductClassification
+default: true
+displayCard: ReferenceData.entities.ProductClassification.display_cards.ProductClassificationDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 2
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+listShowDivider: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Product classification
+tableRowLines: 2
+tableShowDisplayCard: true
+tableColumns:
+  - _type: IdColumn
+    _name: Code
+    value: Code
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: DateColumn
+    _name: ValidFrom
+    value: ValidFrom
+    useCustomLabel: false
+    dataType: DATE
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: DateColumn
+    _name: ValidTo
+    value: ValidTo
+    useCustomLabel: false
+    dataType: DATE
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: MenuColumn
+    _name: Status
+    value: Status
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    componentProperties:
+      displayFormat: label
+      displayFormatValueInterpreter: LITERAL
+      textColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #1E7B4F'' WHEN Status = ''PROPOSED'' THEN ''css: #8A5300'' ELSE ''css: #5F6B76'' END'
+      textColorValueInterpreter: SEMQL
+      cellBackgroundColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #E3F4EA'' WHEN Status = ''PROPOSED'' THEN ''css: #FFF1D6'' ELSE ''css: #ECEFF1'' END'
+      cellBackgroundColorValueInterpreter: SEMQL
+  - _type: ReferenceColumn
+    _name: FDN_Parent
+    documentation: |
+      **Definition.** Parent node in the classification; empty for a level-1 node.
+
+      **Format / type.** Reference to one [Product classification](doc://Entity:ProductClassification), through the relationship [Parent classification node](doc://Reference:ProductClassificationHasParent); optional.
+
+      **Governance rules.**
+
+      - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+    documentationInterpreter: LITERAL
+    value: FDN_Parent
+    useCustomLabel: true
+    label: Parent node
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    referencedEntity: ReferenceData.entities.ProductClassification.ProductClassification
+    componentProperties:
+      hideIfReferenceToParent: '1'
+      hideIfReferenceToParentValueInterpreter: LITERAL
+  - _type: TextColumn
+    _name: Name
+    value: Name
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: Description
+    value: Description
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: Level
+    value: Level
+    useCustomLabel: false
+    dataType: INTEGER
+    columnAlign: RIGHT
+    visibleByDefault: false

@@ -1,0 +1,46 @@
+# DosageFormTranslationHasLanguage: reference of the ReferenceData data product.
+_package: ReferenceData.references
+_type: Reference
+_name: DosageFormTranslationHasLanguage
+label: Language of the translation
+physicalName: FK_DT_LANG
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+oneToMany: true
+fromEntity: ReferenceData.entities.DosageFormTranslation.DosageFormTranslation
+fromRoleName: DosageFormTranslations
+fromRoleLabel: Dosage form translation
+fromRolePluralLabel: Dosage form translations
+toEntity: ReferenceData.entities.Language.Language
+toRoleName: Language
+toRoleLabel: Language
+toRolePhysicalName: DT_LANG
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Language
+  label: Language
+  entity: ReferenceData.entities.DosageFormTranslation.DosageFormTranslation
+  physicalName: DT_LANG
+  description: Language of the translation.
+  documentation: |
+    **Definition.** Language of the translation.
+
+    **Format / type.** Reference to one [Language](doc://Entity:Language), through the relationship [Language of the translation](doc://Reference:DosageFormTranslationHasLanguage); mandatory.
+
+    **Governance rules.**
+
+    - [REF-003: Languages as ISO 639 codes](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-003)
+    - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+description: "Language of the translation. Rules: REF-003, REF-005."
+documentation: |
+  **Definition.** Language of the translation.
+
+  **Cardinality.** Each [Dosage form translation](doc://Entity:DosageFormTranslation) points to at most one [Language](doc://Entity:Language) (role *Language*); a language has any number of dosage form translations.
+
+  **Integrity.** The reference is mandatory and checked before consolidation; deletion RESTRICT: a language cannot be deleted while records point to it.
+
+  **Governance rules.**
+
+  - [REF-003: Languages as ISO 639 codes](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-003)
+  - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+mandatoryValidationLabel: A DosageFormTranslation needs a language.

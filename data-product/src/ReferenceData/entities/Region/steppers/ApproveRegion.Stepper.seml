@@ -1,0 +1,43 @@
+# ApproveRegion: stepper on Region of the ReferenceData data product. Approval task of the data owner; the ApproveChange enricher activates the code.
+_package: ReferenceData.entities.Region.steppers
+_type: Stepper
+_name: ApproveRegion
+entity: ReferenceData.entities.Region.Region
+label: Approve regions
+rootStep:
+  _type: CollectionStep
+  _name: Regions
+  label: Regions
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.Region.collection_views.RegionCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: Region
+      label: Region
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.Region.forms.RegionForm.Region
+      formStepEnrichers:
+        - enricher: ReferenceData.entities.Region.enrichers.ApproveChange
+          executedOnFormOpen: true
+      stepTriggers:
+        - _type: StepEnricherTrigger
+          _name: PrepareApproval
+          description: Runs the ApproveChange enricher when the data owner enters the step.
+          enricher: ReferenceData.entities.Region.enrichers.ApproveChange
+          event: ON_STEP_ENTER

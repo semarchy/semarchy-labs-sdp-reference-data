@@ -1,0 +1,10 @@
+# ValidToAfterValidFrom: SemQL validation on Region of the ReferenceData data product. The end of validity, when set, is after the start of validity.
+_package: ReferenceData.entities.Region.validations
+_type: SemQLValidation
+_name: ValidToAfterValidFrom
+entity: ReferenceData.entities.Region.Region
+label: Valid to after valid from
+description: "The end of validity, when set, is after the start of validity. Rules: DQ-008."
+validationScope: PRE_CONSO
+validationLabel: The valid to date must be after the valid from date.
+condition: "ValidTo IS NULL OR ValidFrom IS NULL OR ValidTo > ValidFrom"

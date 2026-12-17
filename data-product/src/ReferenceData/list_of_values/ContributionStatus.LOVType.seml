@@ -1,0 +1,23 @@
+# ContributionStatus: list of values of the ReferenceData data product. Status of a contribution request.
+_package: ReferenceData.list_of_values
+_type: LOVType
+_name: ContributionStatus
+label: Contribution status
+description: Status of a contribution request sent by a data quality audit or a person.
+length: 12
+lovValues:
+- code: SUBMITTED
+  label: Submitted
+  description: Received, not reviewed yet.
+- code: IN_REVIEW
+  label: In review
+  description: Qualified by the steward, waiting for the data owner's decision.
+- code: ACCEPTED
+  label: Accepted
+  description: "Accepted: the steward creates or changes the record it asks for, through the usual change workflow."
+- code: REJECTED
+  label: Rejected
+  description: Rejected; kept so that the same request is not sent again.
+- code: DUPLICATE
+  label: Duplicate
+  description: Already covered by another request or an existing record.

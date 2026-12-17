@@ -1,0 +1,43 @@
+# RegionHasParent: reference of the ReferenceData data product.
+_package: ReferenceData.references
+_type: Reference
+_name: RegionHasParent
+label: Parent region
+physicalName: FK_RG_PARENT
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+oneToMany: false
+fromEntity: ReferenceData.entities.Region.Region
+fromRoleName: Children
+fromRoleLabel: Sub-region
+fromRolePluralLabel: Sub-regions
+toEntity: ReferenceData.entities.Region.Region
+toRoleName: Parent
+toRoleLabel: Parent region
+toRolePhysicalName: RG_PARENT
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Parent
+  label: Parent region
+  entity: ReferenceData.entities.Region.Region
+  physicalName: RG_PARENT
+  description: "Parent region in the UN M49 hierarchy; empty for the world."
+  documentation: |
+    **Definition.** Parent region in the UN M49 hierarchy; empty for the world.
+
+    **Format / type.** Reference to one [Region](doc://Entity:Region), through the relationship [Parent region](doc://Reference:RegionHasParent); optional.
+
+    **Governance rules.**
+
+    - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+description: "Parent region in the UN M49 hierarchy (sub-region to continent, continent to world); empty for the world. Rules: REF-005."
+documentation: |
+  **Definition.** Parent region in the UN M49 hierarchy (sub-region to continent, continent to world); empty for the world.
+
+  **Cardinality.** Each [Region](doc://Entity:Region) points to at most one [Region](doc://Entity:Region) (role *Parent region*); a region has any number of sub-regions. A self-reference: it builds the hierarchy of the entity.
+
+  **Integrity.** The reference is optional and checked before consolidation; deletion RESTRICT: a region cannot be deleted while records point to it.
+
+  **Governance rules.**
+
+  - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)

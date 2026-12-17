@@ -1,0 +1,194 @@
+# 08-geography-model: UN M49 geographic hierarchy (Region, parent region, country sub-region). 2026-11-27, approved by the user.
+# Applied with: sdp-bridge apply .sdp/bundles/08-geography-model.yaml --data-product-folder src/ReferenceData --merge --check
+# Region: entity of the ReferenceData data product. Geographic region, UN M49 (world, continents, sub-regions).
+_package: ReferenceData.entities.Region
+_type: Entity
+_name: Region
+label: Region
+pluralLabel: Regions
+physicalTableName: RD_REGION
+entityType: BASIC
+description: "Geographic region of the UN M49 standard (Standard country or area codes for statistical use): the world, the continents and their sub-regions, a hierarchy through the parent region. Countries belong to a sub-region. Owner: data owner (ReferenceDataOwner). Steward: data steward (ReferenceDataSteward). Rules: META-005, REF-005, REF-006.\n\nAI agent instructions: group countries by continent or sub-region through Country.Region and Region.Parent; join on the M49 code, never on the name."
+documentation: |
+  **Definition.** Geographic region of the UN M49 standard (Standard country or area codes for statistical use): the world, the continents and their sub-regions, a hierarchy through the parent region. Countries belong to a sub-region.
+
+  **Sources and certification.** Basic entity (no match and merge): each record is its own golden record. Key: [Code](doc://Entity:Region/Attribute:Code), entered by the source or the steward, never changed. Publishers: Reference data app (`RDM`), Standard content load (`STD`). Records are not deleted (retired instead). Changes go through the *Region change* workflow.
+
+  - Enricher [Approve change](doc://Entity:Region/Enricher:ApproveChange): Approval task only (data owner): sets the status of the region to RETIRED when its valid to date is reached, ACTIVE otherwise. Sets [Status](doc://Entity:Region/Attribute:Status).
+  - Enricher [Default status](doc://Entity:Region/Enricher:DefaultStatus): Sets the status to PROPOSED when it is empty. Sets [Status](doc://Entity:Region/Attribute:Status).
+  - Validation [UN M49 format](doc://Entity:Region/Validation:SemQL.M49CodeFormat): The code is the UN M49 numeric code on three digits, with its leading zeros (for example 039).
+  - Validation [Valid to after valid from](doc://Entity:Region/Validation:SemQL.ValidToAfterValidFrom): The end of validity, when set, is after the start of validity.
+
+  **Owner / steward.** Data owner (`ReferenceDataOwner`) / data steward (`ReferenceDataSteward`).
+
+  **Access.** Read and write: `ReferenceDataSteward`, `semarchyAdmin`; read only: `ReferenceDataAgent`, `ReferenceDataOwner`, `ReferenceDataReader`. Row filter (only part of the records visible) for `ReferenceDataAgent`.
+
+  **Classification and retention.** Highest classification held: PUBLIC. Every change of a golden record is historized. Retention policy ReferenceRetention: golden history 10 years, deleted records 2 years, source records 1 year, errors 6 months.
+
+  **Governance rules.**
+
+  - [META-005: Business owner and steward named for each entity](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/META-005)
+  - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+  - [REF-006: Changes to shared reference data are approved and historized](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-006)
+
+  **Related entities.**
+
+  - [Countries](doc://Reference:CountryHasRegion): the [Countries](doc://Entity:Country) that point to it.
+  - [Parent region](doc://Reference:RegionHasParent): one [Region](doc://Entity:Region).
+  - [Sub-regions](doc://Reference:RegionHasParent): the [Regions](doc://Entity:Region) that point to it.
+
+  **AI agent instructions.** group countries by continent or sub-region through Country.Region and Region.Parent; join on the M49 code, never on the name.
+historizeGolden: true
+historizeMaster: false
+enableDelete: false
+primaryKey: ReferenceData.entities.Region.Region.Code
+sourceIdGeneration:
+  mode: MANUAL
+attributes:
+- _type: EntityAttribute
+  _name: Code
+  label: Code
+  physicalName: RG_CODE
+  dataType: String
+  length: 3
+  mandatory: true
+  description: "UN M49 numeric code on three digits, kept as text with its leading zeros (for example 150 Europe, 039 Southern Europe), the natural key, never changed. Classification: PUBLIC. Rules: MOD-004, PRIV-001, REF-005."
+  documentation: |
+    **Definition.** UN M49 numeric code on three digits, kept as text with its leading zeros (for example 150 Europe, 039 Southern Europe), the natural key, never changed.
+
+    **Format / type.** String(3); primary key, entered by the source and never changed; mandatory (checked before consolidation).
+
+    **Classification.** PUBLIC.
+
+    **Source / transformation.** Checked by the validation [UN M49 format](doc://Entity:Region/Validation:SemQL.M49CodeFormat).
+
+    **Governance rules.**
+
+    - [MOD-004: New attributes bound to a business attribute type](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/MOD-004)
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+    - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Name
+  label: Name
+  physicalName: RG_NAME
+  dataType: String
+  length: 200
+  mandatory: true
+  description: "English name of the region (UN M49). Classification: PUBLIC. Rules: PRIV-001."
+  documentation: |
+    **Definition.** English name of the region (UN M49).
+
+    **Format / type.** String(200); mandatory (checked before consolidation).
+
+    **Classification.** PUBLIC.
+
+    **Governance rules.**
+
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Description
+  label: Description
+  physicalName: RG_DESC
+  dataType: String
+  length: 2000
+  mandatory: false
+  description: "Definition of the region. Classification: PUBLIC. Rules: PRIV-001."
+  documentation: |
+    **Definition.** Definition of the region.
+
+    **Format / type.** String(2000); optional.
+
+    **Classification.** PUBLIC.
+
+    **Governance rules.**
+
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+- _type: EntityAttribute
+  _name: Level
+  label: Level
+  physicalName: RG_LEVEL
+  dataType: Integer
+  precision: 10
+  mandatory: false
+  description: "Level in the M49 hierarchy: 1 world, 2 continent, 3 sub-region. Classification: PUBLIC. Rules: PRIV-001."
+  documentation: |
+    **Definition.** Level in the M49 hierarchy: 1 world, 2 continent, 3 sub-region.
+
+    **Format / type.** Integer; optional.
+
+    **Classification.** PUBLIC.
+
+    **Governance rules.**
+
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+- _type: EntityAttribute
+  _name: ValidFrom
+  label: Valid from
+  physicalName: RG_VALID_FROM
+  dataType: Date
+  mandatory: false
+  description: "Date from which the code can be used. Attribute type: DATE. Classification: PUBLIC. Rules: MOD-004, PRIV-001, DQ-008."
+  documentation: |
+    **Definition.** Date from which the code can be used.
+
+    **Format / type.** Date; optional; business attribute type `DATE`.
+
+    **Classification.** PUBLIC.
+
+    **Source / transformation.** Checked by the validation [Valid to after valid from](doc://Entity:Region/Validation:SemQL.ValidToAfterValidFrom).
+
+    **Governance rules.**
+
+    - [MOD-004: New attributes bound to a business attribute type](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/MOD-004)
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+    - [DQ-008: Dates and timestamps exchanged in ISO 8601](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/DQ-008)
+- _type: EntityAttribute
+  _name: ValidTo
+  label: Valid to
+  physicalName: RG_VALID_TO
+  dataType: Date
+  mandatory: false
+  description: "Date after which the code must no longer be used (retirement). A code is retired, never deleted. Attribute type: DATE. Classification: PUBLIC. Rules: MOD-004, PRIV-001, DQ-008."
+  documentation: |
+    **Definition.** Date after which the code must no longer be used (retirement). A code is retired, never deleted.
+
+    **Format / type.** Date; optional; business attribute type `DATE`.
+
+    **Classification.** PUBLIC.
+
+    **Source / transformation.** Checked by the validation [Valid to after valid from](doc://Entity:Region/Validation:SemQL.ValidToAfterValidFrom).
+
+    **Governance rules.**
+
+    - [MOD-004: New attributes bound to a business attribute type](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/MOD-004)
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+    - [DQ-008: Dates and timestamps exchanged in ISO 8601](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/DQ-008)
+- _type: EntityAttribute
+  _name: Status
+  label: Status
+  physicalName: RG_STATUS
+  dataType: ReferenceData.list_of_values.CodeStatus
+  mandatory: true
+  description: "Status of the code: PROPOSED (Proposed, waiting for approval), ACTIVE (Active) or RETIRED (Retired). Classification: PUBLIC. Rules: PRIV-001."
+  documentation: |
+    **Definition.** Status of the code: PROPOSED (Proposed, waiting for approval), ACTIVE (Active) or RETIRED (Retired).
+
+    **Format / type.** List of values [Code status](doc://Lov:CodeStatus); mandatory (checked before consolidation).
+
+    **Allowed values.**
+
+    - `PROPOSED` Proposed: Proposed by the steward, waiting for the data owner's approval; not usable yet.
+    - `ACTIVE` Active: Approved and usable within its validity dates.
+    - `RETIRED` Retired: No longer usable; kept for history.
+
+    **Classification.** PUBLIC.
+
+    **Source / transformation.** Computed by the enricher [Approve change](doc://Entity:Region/Enricher:ApproveChange) (in workflow or stepper tasks only); computed by the enricher [Default status](doc://Entity:Region/Enricher:DefaultStatus) (before consolidation); value checked against the list of values.
+
+    **Governance rules.**
+
+    - [PRIV-001: Every attribute is classified](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/PRIV-001)
+  lovValidationScope: PRE_CONSO
+  mandatoryValidationScope: PRE_CONSO

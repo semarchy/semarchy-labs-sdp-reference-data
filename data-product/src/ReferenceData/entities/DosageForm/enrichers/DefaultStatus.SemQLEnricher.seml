@@ -1,0 +1,11 @@
+# DefaultStatus: SemQL enricher on DosageForm of the ReferenceData data product. Sets the status to ACTIVE when it is empty. This code set is maintained by the steward without approval.
+_package: ReferenceData.entities.DosageForm.enrichers
+_type: SemQLEnricher
+_name: DefaultStatus
+entity: ReferenceData.entities.DosageForm.DosageForm
+label: Default status
+description: "Sets the status to PROPOSED when it is empty. New codes wait for the data owner's approval (Dosage form change workflow). Rules: REF-006."
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: Status
+  expression: "COALESCE(Status, 'PROPOSED')"

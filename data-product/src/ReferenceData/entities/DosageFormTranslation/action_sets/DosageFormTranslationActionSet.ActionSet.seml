@@ -1,0 +1,71 @@
+# DosageFormTranslationActionSet: action set of the ReferenceData data product.
+_package: ReferenceData.entities.DosageFormTranslation.action_sets
+_type: ActionSet
+_name: DosageFormTranslationActionSet
+entity: ReferenceData.entities.DosageFormTranslation.DosageFormTranslation
+label: Dosage form translation
+defaultActionSet: true
+actions:
+  - _type: CreateAction
+    _name: CreateAuthorDosageFormTranslations
+    label: Create
+    useCustomLabel: true
+    stepper: ReferenceData.entities.DosageFormTranslation.steppers.AuthorDosageFormTranslations
+    createMultiple: false
+    createdRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: EditAction
+    _name: EditAuthorDosageFormTranslations
+    label: Edit
+    useCustomLabel: true
+    stepper: ReferenceData.entities.DosageFormTranslation.steppers.AuthorDosageFormTranslations
+    multipleSelectionAllowed: true
+    availableForGoldenData: true
+    availableForMasterData: false
+    availableForErrorData: false
+    waitDialogEnabled: false
+  - _type: MassUpdateAction
+    _name: MassUpdateAuthorDosageFormTranslations
+    label: Mass update
+    useCustomLabel: true
+    stepper: ReferenceData.entities.DosageFormTranslation.steppers.AuthorDosageFormTranslations
+    availableForGoldenData: true
+    availableForErrorData: false
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: DeleteAction
+    _name: Delete
+    label: Delete
+    useCustomLabel: true
+    multipleSelectionAllowed: true
+    deleteType: HARD_DELETE
+    availableForGoldenData: true
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: ExportAction
+    _name: Export
+    label: Export
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: ImportAction
+    _name: ImportAuthorDosageFormTranslations
+    label: Import
+    useCustomLabel: true
+    importMode: CREATE_AND_UPDATE
+    stepper: ReferenceData.entities.DosageFormTranslation.steppers.AuthorDosageFormTranslations
+    importedRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: BrowseGraphAction
+    _name: BrowseGraph
+    label: Browse graph
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: CopyAction
+    _name: CopyAuthorDosageFormTranslations
+    label: Copy
+    useCustomLabel: true
+    stepper: ReferenceData.entities.DosageFormTranslation.steppers.AuthorDosageFormTranslations
+    multipleSelectionAllowed: true
+    waitDialogEnabled: false

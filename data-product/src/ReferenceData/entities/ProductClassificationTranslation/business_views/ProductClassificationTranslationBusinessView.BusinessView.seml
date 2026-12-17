@@ -1,0 +1,43 @@
+# ProductClassificationTranslationBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.ProductClassificationTranslation.business_views
+_type: BusinessView
+_name: ProductClassificationTranslationBusinessView
+entity: ReferenceData.entities.ProductClassificationTranslation.ProductClassificationTranslation
+rootLabel: Product classification translations
+rootPluralLabel: Product classification translations
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: ProductClassificationTranslation
+  entity: ReferenceData.entities.ProductClassificationTranslation.ProductClassificationTranslation
+  actionSet: ReferenceData.entities.ProductClassificationTranslation.action_sets.ProductClassificationTranslationActionSet
+  collection: ReferenceData.entities.ProductClassificationTranslation.collection_views.ProductClassificationTranslationCollectionView
+  form: ReferenceData.entities.ProductClassificationTranslation.forms.ProductClassificationTranslationForm
+  displayCard: ReferenceData.entities.ProductClassificationTranslation.display_cards.ProductClassificationTranslationDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.ProductClassificationTranslation.search_forms.ProductClassificationTranslationSearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: Label asc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+enableHierarchyView: false
+useHierarchyOnOpen: false

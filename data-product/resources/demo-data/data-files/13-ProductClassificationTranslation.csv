@@ -1,0 +1,169 @@
+FID_ProductClassification,FID_Language,Label
+A,fr,Voies digestives et métabolisme
+A,de,Alimentäres System und Stoffwechsel
+A,es,Tracto alimentario y metabolismo
+A,it,Apparato gastrointestinale e metabolismo
+A02,fr,Médicaments pour les troubles de l'acidité
+A02,de,Mittel bei säurebedingten Erkrankungen
+A02,es,Agentes para alteraciones causadas por ácidos
+A02,it,Farmaci per i disturbi correlati all'acidità
+A02B,fr,Médicaments de l'ulcère et du reflux
+A02B,de,Mittel bei Ulkus und Reflux
+A02B,es,Agentes para la úlcera péptica y el reflujo
+A02B,it,Farmaci per ulcera peptica e reflusso
+A02BC,fr,Inhibiteurs de la pompe à protons
+A02BC,de,Protonenpumpenhemmer
+A02BC,es,Inhibidores de la bomba de protones
+A02BC,it,Inibitori della pompa protonica
+A02BC01,fr,oméprazole
+A02BC01,de,Omeprazol
+A02BC01,es,omeprazol
+A02BC01,it,omeprazolo
+A02BC05,fr,ésoméprazole
+A02BC05,de,Esomeprazol
+A02BC05,es,esomeprazol
+A02BC05,it,esomeprazolo
+A10,fr,Médicaments du diabète
+A10,de,Antidiabetika
+A10,es,Fármacos usados en diabetes
+A10,it,Farmaci usati nel diabete
+A10B,fr,"Hypoglycémiants, insulines exclues"
+A10B,de,"Antidiabetika, exkl. Insuline"
+A10B,es,"Hipoglucemiantes, excl. insulinas"
+A10B,it,"Ipoglicemizzanti, escluse le insuline"
+A10BA,fr,Biguanides
+A10BA,de,Biguanide
+A10BA,es,Biguanidas
+A10BA,it,Biguanidi
+A10BA02,fr,metformine
+A10BA02,de,Metformin
+A10BA02,es,metformina
+A10BA02,it,metformina
+C,fr,Système cardiovasculaire
+C,de,Kardiovaskuläres System
+C,es,Sistema cardiovascular
+C,it,Sistema cardiovascolare
+C09,fr,Médicaments agissant sur le système rénine-angiotensine
+C09,de,Mittel mit Wirkung auf das Renin-Angiotensin-System
+C09,es,Agentes que actúan sobre el sistema renina-angiotensina
+C09,it,Sostanze ad azione sul sistema renina-angiotensina
+C09A,fr,Inhibiteurs de l'enzyme de conversion
+C09A,de,"ACE-Hemmer, rein"
+C09A,es,"Inhibidores de la ECA, monofármacos"
+C09A,it,ACE inibitori non associati
+C09AA,fr,Inhibiteurs de l'enzyme de conversion non associés
+C09AA,de,"ACE-Hemmer, rein"
+C09AA,es,"Inhibidores de la ECA, monofármacos"
+C09AA,it,ACE inibitori non associati
+C09AA03,fr,lisinopril
+C09AA03,de,Lisinopril
+C09AA03,es,lisinopril
+C09AA03,it,lisinopril
+C09AA05,fr,ramipril
+C09AA05,de,Ramipril
+C09AA05,es,ramipril
+C09AA05,it,ramipril
+C10,fr,Hypolipémiants
+C10,de,"Mittel, die den Lipidstoffwechsel beeinflussen"
+C10,es,Agentes modificadores de los lípidos
+C10,it,Sostanze modificatrici dei lipidi
+C10A,fr,Hypolipémiants seuls
+C10A,de,"Lipidsenkende Mittel, rein"
+C10A,es,"Agentes modificadores de los lípidos, monofármacos"
+C10A,it,"Sostanze modificatrici dei lipidi, non associate"
+C10AA,fr,Inhibiteurs de l'HMG CoA réductase
+C10AA,de,HMG-CoA-Reduktasehemmer
+C10AA,es,Inhibidores de la HMG CoA reductasa
+C10AA,it,Inibitori della HMG CoA reduttasi
+C10AA01,fr,simvastatine
+C10AA01,de,Simvastatin
+C10AA01,es,simvastatina
+C10AA01,it,simvastatina
+C10AA05,fr,atorvastatine
+C10AA05,de,Atorvastatin
+C10AA05,es,atorvastatina
+C10AA05,it,atorvastatina
+J,fr,Anti-infectieux généraux à usage systémique
+J,de,Antiinfektiva zur systemischen Anwendung
+J,es,Antiinfecciosos para uso sistémico
+J,it,Antimicrobici generali per uso sistemico
+J01,fr,Antibactériens à usage systémique
+J01,de,Antibiotika zur systemischen Anwendung
+J01,es,Antibacterianos para uso sistémico
+J01,it,Antibatterici per uso sistemico
+J01C,fr,"Bêta-lactamines, pénicillines"
+J01C,de,"Beta-Lactam-Antibiotika, Penicilline"
+J01C,es,"Antibacterianos betalactámicos, penicilinas"
+J01C,it,"Antibatterici beta-lattamici, penicilline"
+J01CA,fr,Pénicillines à large spectre
+J01CA,de,Penicilline mit erweitertem Wirkungsspektrum
+J01CA,es,Penicilinas de amplio espectro
+J01CA,it,Penicilline ad ampio spettro
+J01CA04,fr,amoxicilline
+J01CA04,de,Amoxicillin
+J01CA04,es,amoxicilina
+J01CA04,it,amoxicillina
+M,fr,Muscle et squelette
+M,de,Muskel- und Skelettsystem
+M,es,Sistema musculoesquelético
+M,it,Sistema muscolo-scheletrico
+M01,fr,Anti-inflammatoires et antirhumatismaux
+M01,de,Antiphlogistika und Antirheumatika
+M01,es,Productos antiinflamatorios y antirreumáticos
+M01,it,Farmaci antinfiammatori e antireumatici
+M01A,fr,Anti-inflammatoires non stéroïdiens
+M01A,de,Nichtsteroidale Antiphlogistika
+M01A,es,Antiinflamatorios no esteroideos
+M01A,it,Farmaci antinfiammatori non steroidei
+M01AE,fr,Dérivés de l'acide propionique
+M01AE,de,Propionsäure-Derivate
+M01AE,es,Derivados del ácido propiónico
+M01AE,it,Derivati dell'acido propionico
+M01AE01,fr,ibuprofène
+M01AE01,de,Ibuprofen
+M01AE01,es,ibuprofeno
+M01AE01,it,ibuprofene
+N,fr,Système nerveux
+N,de,Nervensystem
+N,es,Sistema nervioso
+N,it,Sistema nervoso
+N02,fr,Analgésiques
+N02,de,Analgetika
+N02,es,Analgésicos
+N02,it,Analgesici
+N02B,fr,Autres analgésiques et antipyrétiques
+N02B,de,Andere Analgetika und Antipyretika
+N02B,es,Otros analgésicos y antipiréticos
+N02B,it,Altri analgesici ed antipiretici
+N02BE,fr,Anilides
+N02BE,de,Anilide
+N02BE,es,Anilidas
+N02BE,it,Anilidi
+N02BE01,fr,paracétamol
+N02BE01,de,Paracetamol
+N02BE01,es,paracetamol
+N02BE01,it,paracetamolo
+R,fr,Système respiratoire
+R,de,Respirationstrakt
+R,es,Sistema respiratorio
+R,it,Sistema respiratorio
+R03,fr,Médicaments pour les syndromes obstructifs des voies aériennes
+R03,de,Mittel bei obstruktiven Atemwegserkrankungen
+R03,es,Agentes contra padecimientos obstructivos de las vías respiratorias
+R03,it,Farmaci per disturbi ostruttivi delle vie respiratorie
+R03A,fr,Adrénergiques pour inhalation
+R03A,de,Inhalative Sympathomimetika
+R03A,es,Adrenérgicos inhalatorios
+R03A,it,Adrenergici per aerosol
+R03AC,fr,Agonistes sélectifs bêta-2 adrénergiques
+R03AC,de,Selektive Beta2-Adrenozeptor-Agonisten
+R03AC,es,Agonistas selectivos de receptores beta-2 adrenérgicos
+R03AC,it,Agonisti selettivi dei recettori beta2-adrenergici
+R03AC02,fr,salbutamol
+R03AC02,de,Salbutamol
+R03AC02,es,salbutamol
+R03AC02,it,salbutamolo
+N02BX,fr,"Autres analgésiques, nouveau sous-groupe (proposé)"
+N02BX,de,"Andere Analgetika, neue Untergruppe (vorgeschlagen)"
+N02BX,es,"Otros analgésicos, nuevo subgrupo (propuesto)"
+N02BX,it,"Altri analgesici, nuovo sottogruppo (proposto)"

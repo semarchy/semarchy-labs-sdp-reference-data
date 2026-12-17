@@ -1,0 +1,43 @@
+# ApproveLanguage: stepper on Language of the ReferenceData data product. Approval task of the data owner; the ApproveChange enricher activates the code.
+_package: ReferenceData.entities.Language.steppers
+_type: Stepper
+_name: ApproveLanguage
+entity: ReferenceData.entities.Language.Language
+label: Approve languages
+rootStep:
+  _type: CollectionStep
+  _name: Languages
+  label: Languages
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ReferenceData.entities.Language.collection_views.LanguageCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: Language
+      label: Language
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: ReferenceData.entities.Language.forms.LanguageForm.Language
+      formStepEnrichers:
+        - enricher: ReferenceData.entities.Language.enrichers.ApproveChange
+          executedOnFormOpen: true
+      stepTriggers:
+        - _type: StepEnricherTrigger
+          _name: PrepareApproval
+          description: Runs the ApproveChange enricher when the data owner enters the step.
+          enricher: ReferenceData.entities.Language.enrichers.ApproveChange
+          event: ON_STEP_ENTER

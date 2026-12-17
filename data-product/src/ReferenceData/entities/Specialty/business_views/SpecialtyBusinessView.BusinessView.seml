@@ -1,0 +1,74 @@
+# SpecialtyBusinessView: business view of the ReferenceData data product.
+_package: ReferenceData.entities.Specialty.business_views
+_type: BusinessView
+_name: SpecialtyBusinessView
+entity: ReferenceData.entities.Specialty.Specialty
+rootLabel: Specialties
+rootPluralLabel: Specialties
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Specialty
+  entity: ReferenceData.entities.Specialty.Specialty
+  actionSet: ReferenceData.entities.Specialty.action_sets.SpecialtyActionSet
+  collection: ReferenceData.entities.Specialty.collection_views.SpecialtyCollectionView
+  form: ReferenceData.entities.Specialty.forms.SpecialtyForm
+  displayCard: ReferenceData.entities.Specialty.display_cards.SpecialtyDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: ReferenceData.entities.Specialty.search_forms.SpecialtySearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: ValidFrom desc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+  transitions:
+    - _type: BusinessViewTransition
+      _name: TranslationsTab
+      label: Translations
+      pluralLabel: Translations
+      useCustomLabel: true
+      iconUrl: images://mdi/translate.svg
+      transitionPath: Translations
+      transitionType: FULLY_QUALIFIED
+      displayFormTabAs: ICON_LABEL
+      displayTransitionNodeAs: ICON_LABEL
+      businessViewEntity:
+        _type: BusinessViewEntity
+        _name: SpecialtyTranslations
+        entity: ReferenceData.entities.SpecialtyTranslation.SpecialtyTranslation
+        actionSet: ReferenceData.entities.SpecialtyTranslation.action_sets.SpecialtyTranslationActionSet
+        collection: ReferenceData.entities.SpecialtyTranslation.collection_views.SpecialtyTranslationBySpecialtyCollectionView
+        form: ReferenceData.entities.SpecialtyTranslation.forms.SpecialtyTranslationForm
+        displayCard: ReferenceData.entities.SpecialtyTranslation.display_cards.SpecialtyTranslationDisplayCard
+        outlineVisible: false
+        displayRecordCount: ALWAYS
+        enableUserDefinedSort: true
+        listAllowed: true
+        tableAllowed: true
+        gridAllowed: false
+        businessEntitySearchConfigs:
+          - _name: TextConfig
+            _type: BusinessEntitySearchTypeConfig
+            searchType: TEXT
+        overrideDefaultSort: true
+        sortExpression: Language.Code
+enableHierarchyView: false
+useHierarchyOnOpen: false

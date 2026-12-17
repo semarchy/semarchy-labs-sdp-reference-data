@@ -1,0 +1,19 @@
+# ProductClassificationTranslationDisplayCard: display card of the ReferenceData data product.
+_package: ReferenceData.entities.ProductClassificationTranslation.display_cards
+_type: DisplayCard
+_name: ProductClassificationTranslationDisplayCard
+entity: ReferenceData.entities.ProductClassificationTranslation.ProductClassificationTranslation
+default: true
+primaryTextExpression: Label
+secondaryTextExpression: COALESCE(Language.Name, '')
+primaryImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: SEMQL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+avatarImageValue: CASE WHEN Language.Code = 'en' THEN 'images://ReferenceDataIcons/gb-sq.svg' WHEN Language.Code = 'fr' THEN 'images://ReferenceDataIcons/fr-sq.svg' WHEN Language.Code = 'de' THEN 'images://ReferenceDataIcons/de-sq.svg' WHEN Language.Code = 'es' THEN 'images://ReferenceDataIcons/es-sq.svg' WHEN Language.Code = 'it' THEN 'images://ReferenceDataIcons/it-sq.svg' WHEN Language.Code = 'nl' THEN 'images://ReferenceDataIcons/nl-sq.svg' WHEN Language.Code = 'pt' THEN 'images://ReferenceDataIcons/pt-sq.svg' WHEN Language.Code = 'pl' THEN 'images://ReferenceDataIcons/pl-sq.svg' WHEN Language.Code = 'sv' THEN 'images://ReferenceDataIcons/se-sq.svg' WHEN Language.Code = 'da' THEN 'images://ReferenceDataIcons/dk-sq.svg' WHEN Language.Code = 'nb' THEN 'images://ReferenceDataIcons/no-sq.svg' WHEN Language.Code = 'no' THEN 'images://ReferenceDataIcons/no-sq.svg' WHEN Language.Code = 'fi' THEN 'images://ReferenceDataIcons/fi-sq.svg' WHEN Language.Code = 'cs' THEN 'images://ReferenceDataIcons/cz-sq.svg' WHEN Language.Code = 'sk' THEN 'images://ReferenceDataIcons/sk-sq.svg' WHEN Language.Code = 'sl' THEN 'images://ReferenceDataIcons/si-sq.svg' WHEN Language.Code = 'hu' THEN 'images://ReferenceDataIcons/hu-sq.svg' WHEN Language.Code = 'ro' THEN 'images://ReferenceDataIcons/ro-sq.svg' WHEN Language.Code = 'bg' THEN 'images://ReferenceDataIcons/bg-sq.svg' WHEN Language.Code = 'el' THEN 'images://ReferenceDataIcons/gr-sq.svg' WHEN Language.Code = 'ja' THEN 'images://ReferenceDataIcons/jp-sq.svg' WHEN Language.Code = 'zh' THEN 'images://ReferenceDataIcons/cn-sq.svg' ELSE 'images://mdi/translate.svg' END

@@ -1,0 +1,56 @@
+# ReferenceRetention: retention policy of the ReferenceData data product. Code history kept 10 years (temporal reference data). Rules: RET-003.
+_package: ReferenceData.retention_policies
+_type: DataRetentionPolicy
+_name: ReferenceRetention
+description: >
+  Retention of the ReferenceData data product: code history kept 10 years (temporal reference
+  data). Rules: RET-003.
+
+  ---
+
+  {
+  "enabled": true,
+  "instructions": "You assist the users and agents that need the company's governed reference codes.
+  \n
+  \nGeneral rules
+  \n- Answer in the language of the question. Give the label with the code.
+  \n- When the data cannot answer, say so and say what is missing.
+  \n
+  \nCodes
+  \n- A code is usable only when its status is ACTIVE and today is within its validity dates. A
+  PROPOSED code is not usable yet.
+  \n- Join with other data products on codes, never on names. Translate a source code with the
+  source code mappings first.
+  \n
+  \nCountries
+  \n- Whether a country is approved for business is the Approved for business flag of Country
+  (REF-004). Never infer it from another source.",
+  "tools": [
+    {"operation": "getGDEntityCount"},
+    {"operation": "getGDEntityList"},
+    {"operation": "getGDEntity"},
+    {"operation": "getMDEntityCount"},
+    {"operation": "getMDEntityList"},
+    {"operation": "getMDEntity"},
+    {"operation": "getGDNamedQueryCount"},
+    {"operation": "getMDNamedQueryCount"},
+    {"operation": "getLoadCount"},
+    {"operation": "getLoadList"},
+    {"operation": "getLoad"},
+    {"operation": "executeGDNamedQuery"},
+    {"operation": "executeMDNamedQuery"},
+    {"operation": "getDataProductModel"}
+  ]
+  }
+historyType: PERIOD
+historyDuration: 10
+historyUnit: YEAR
+deletionsType: PERIOD
+deletionsDuration: 2
+deletionsUnit: YEAR
+sourceDataType: PERIOD
+sourceDataDuration: 1
+sourceDataUnit: YEAR
+sourceErrorsType: PERIOD
+sourceErrorsDuration: 6
+sourceErrorsUnit: MONTH

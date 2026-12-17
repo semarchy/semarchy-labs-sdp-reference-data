@@ -1,0 +1,386 @@
+# ReferenceDataRequestForm: form of the ReferenceData data product. Tabs Request, What is missing, Evidence and Decision; the banner sums up status, kind, subject and requester.
+_package: ReferenceData.entities.ReferenceDataRequest.forms
+_type: Form
+_name: ReferenceDataRequestForm
+entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+default: true
+formTabs:
+- _type: FormTab
+  _name: Request
+  label: Request
+  documentationInterpreter: LITERAL
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: LABEL
+  content:
+  - _type: MarkdownField
+    _name: RequestAtAGlance
+    value: CASE WHEN Status IS NOT NULL THEN '**' || CASE WHEN Status = 'SUBMITTED' THEN 'Submitted' WHEN Status = 'IN_REVIEW' THEN 'In review' WHEN Status = 'ACCEPTED' THEN 'Accepted' WHEN Status = 'REJECTED' THEN 'Rejected' WHEN Status = 'DUPLICATE' THEN 'Duplicate' ELSE Status END || '** · ' || COALESCE(Kind, '') || COALESCE(' · ' || Subject, '') || COALESCE(' · from ' || RequestingDataProduct, '') || COALESCE(' · ' || RecordCount || ' record(s)', '') ELSE '' END
+    useCustomLabel: true
+    label: Request at a glance
+    dataType: STRING
+    authoringMode: force-browsing
+    authoringModeValueInterpreter: LITERAL
+    visibleValue: Status IS NOT NULL
+    visibleValueInterpreter: SEMQL
+    componentProperties:
+      contentHeight: '40'
+      contentHeightValueInterpreter: LITERAL
+      textColor: 'CASE WHEN Status = ''ACCEPTED'' THEN ''css: #1E7B4F'' WHEN Status IN (''SUBMITTED'', ''IN_REVIEW'') THEN ''css: #8A5300'' ELSE ''css: #5F6B76'' END'
+      textColorValueInterpreter: SEMQL
+      contentBackgroundColor: 'CASE WHEN Status = ''ACCEPTED'' THEN ''css: #E3F4EA'' WHEN Status IN (''SUBMITTED'', ''IN_REVIEW'') THEN ''css: #FFF1D6'' ELSE ''css: #ECEFF1'' END'
+      contentBackgroundColorValueInterpreter: SEMQL
+    labelProperties:
+      isVisible: '0'
+      isVisibleValueInterpreter: LITERAL
+  - _type: FormContainer
+    _name: RequestCols
+    layoutDirection: ROW
+    content:
+    - _type: FormContainer
+      _name: RequestColsLeft
+      layoutDirection: COLUMN
+      relativeWidth: 50
+      content:
+      - _type: FormSection
+        _name: WhatKind
+        label: What is asked
+        layoutDirection: COLUMN
+        content:
+        - _type: IdField
+          _name: RequestKey
+          value: RequestKey
+          useCustomLabel: false
+          dataType: STRING
+          helperText: 'Natural key: requesting data product, kind, subject and value separated by vertical bars, so that the same gap found again updates nothing and is never sent twice.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+        - _type: MenuField
+          _name: Kind
+          value: Kind
+          useCustomLabel: false
+          dataType: STRING
+          helperText: 'What the request asks for. Classification: PUBLIC. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+        - _type: TextField
+          _name: Subject
+          value: Subject
+          useCustomLabel: false
+          dataType: STRING
+          helperText: 'What the request is about: a code set (COUNTRY), a data domain or a rule category. Classification: PUBLIC. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+    - _type: FormContainer
+      _name: RequestColsRight
+      layoutDirection: COLUMN
+      relativeWidth: 50
+      content:
+      - _type: FormSection
+        _name: From
+        label: From
+        layoutDirection: COLUMN
+        content:
+        - _type: TextField
+          _name: RequestingDataProduct
+          value: RequestingDataProduct
+          useCustomLabel: false
+          dataType: STRING
+          helperText: 'The data product whose data revealed the gap. Classification: PUBLIC. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+        - _type: TextField
+          _name: RequestedBy
+          value: RequestedBy
+          useCustomLabel: false
+          dataType: STRING
+          helperText: 'Who sent the request (user name, or the tool and the user who pushed it). Classification: INTERNAL. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+        - _type: DateField
+          _name: RequestedOn
+          value: RequestedOn
+          useCustomLabel: false
+          dataType: DATE
+          helperText: 'Date of the first request. Classification: PUBLIC. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+        - _type: TextField
+          _name: RecordCount
+          value: RecordCount
+          useCustomLabel: false
+          dataType: INTEGER
+          helperText: 'Number of source records concerned at the last audit. Classification: PUBLIC. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+- _type: FormTab
+  _name: Missing
+  label: What is missing
+  documentationInterpreter: LITERAL
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: LABEL
+  content:
+  - _type: FormContainer
+    _name: MissingCols
+    layoutDirection: ROW
+    content:
+    - _type: FormContainer
+      _name: MissingColsLeft
+      layoutDirection: COLUMN
+      relativeWidth: 50
+      content:
+      - _type: FormSection
+        _name: Found
+        label: Found in the source data
+        layoutDirection: COLUMN
+        content:
+        - _type: TextField
+          _name: SourceSystemCode
+          value: SourceSystemCode
+          useCustomLabel: false
+          dataType: STRING
+          helperText: 'Code of the source system where the value was found; not a reference, the system may not be registered yet. Classification: PUBLIC. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+          visibleValue: Kind IN ('UNRESOLVED_VALUE', 'MISSING_MAPPING') OR SourceValue IS NOT NULL
+          visibleValueInterpreter: SEMQL
+        - _type: TextField
+          _name: SourceValue
+          value: SourceValue
+          useCustomLabel: false
+          dataType: STRING
+          helperText: 'The value found in the source data, as written. Classification: PUBLIC. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+          visibleValue: Kind IN ('UNRESOLVED_VALUE', 'MISSING_MAPPING') OR SourceValue IS NOT NULL
+          visibleValueInterpreter: SEMQL
+      - _type: FormSection
+        _name: Proposed
+        label: Proposed
+        layoutDirection: COLUMN
+        content:
+        - _type: TextField
+          _name: ProposedCode
+          value: ProposedCode
+          useCustomLabel: false
+          dataType: STRING
+          helperText: 'The code proposed by the requester, if any. Classification: PUBLIC. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+        - _type: TextField
+          _name: ProposedLabel
+          value: ProposedLabel
+          useCustomLabel: false
+          dataType: STRING
+          helperText: 'The label or title proposed by the requester. Classification: PUBLIC. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+    - _type: FormContainer
+      _name: MissingColsRight
+      layoutDirection: COLUMN
+      relativeWidth: 50
+      content:
+      - _type: FormSection
+        _name: Text
+        label: Proposal
+        layoutDirection: COLUMN
+        content:
+        - _type: TextField
+          _name: ProposedText
+          value: ProposedText
+          useCustomLabel: false
+          dataType: STRING
+          componentProperties:
+            isMultiline: '1'
+            isMultilineValueInterpreter: LITERAL
+            multilineMinLines: '3'
+            multilineMinLinesValueInterpreter: LITERAL
+          helperText: 'The proposed definition, statement or mapping explanation, written by the requester (an AI agent may have drafted it). Classification: PUBLIC. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+- _type: FormTab
+  _name: Evidence
+  label: Evidence
+  documentationInterpreter: LITERAL
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: LABEL
+  content:
+  - _type: FormContainer
+    _name: EvidenceCols
+    layoutDirection: ROW
+    content:
+    - _type: FormContainer
+      _name: EvidenceColsLeft
+      layoutDirection: COLUMN
+      relativeWidth: 50
+      content:
+      - _type: FormSection
+        _name: Finding
+        label: Data quality finding
+        layoutDirection: COLUMN
+        content:
+        - _type: TextField
+          _name: FindingId
+          value: FindingId
+          useCustomLabel: false
+          dataType: STRING
+          helperText: 'Id of the data quality finding that revealed the gap. Classification: PUBLIC. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+        - _type: TextField
+          _name: ReportLink
+          value: ReportLink
+          useCustomLabel: false
+          dataType: STRING
+          componentProperties:
+            isMultiline: '1'
+            isMultilineValueInterpreter: LITERAL
+            multilineMinLines: '3'
+            multilineMinLinesValueInterpreter: LITERAL
+          helperText: 'Where the audit report can be found. Classification: PUBLIC. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+        - _type: TextField
+          _name: Examples
+          value: Examples
+          useCustomLabel: false
+          dataType: STRING
+          componentProperties:
+            isMultiline: '1'
+            isMultilineValueInterpreter: LITERAL
+            multilineMinLines: '3'
+            multilineMinLinesValueInterpreter: LITERAL
+          helperText: 'A few source record IDs with the value, for the steward to check. Classification: INTERNAL. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+    - _type: FormContainer
+      _name: EvidenceColsRight
+      layoutDirection: COLUMN
+      relativeWidth: 50
+      content:
+      - _type: FormSection
+        _name: Why
+        label: Why it is missing
+        layoutDirection: COLUMN
+        content:
+        - _type: TextField
+          _name: Evidence
+          value: Evidence
+          useCustomLabel: false
+          dataType: STRING
+          componentProperties:
+            isMultiline: '1'
+            isMultilineValueInterpreter: LITERAL
+            multilineMinLines: '3'
+            multilineMinLinesValueInterpreter: LITERAL
+          helperText: 'Why the requester thinks something is missing: the finding definition, the counts per source. Classification: PUBLIC. Rules: PRIV-001.'
+          helperTextValueInterpreter: LITERAL
+          labelProperties:
+            position: top
+            positionValueInterpreter: LITERAL
+            alignment: left
+            alignmentValueInterpreter: LITERAL
+- _type: FormTab
+  _name: Decision
+  label: Decision
+  documentationInterpreter: LITERAL
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: LABEL
+  content:
+  - _type: FormSection
+    _name: DecisionSection
+    label: Review and decision
+    layoutDirection: COLUMN
+    content:
+    - _type: MenuField
+      _name: Status
+      value: Status
+      useCustomLabel: false
+      dataType: STRING
+      helperText: SUBMITTED when received, IN_REVIEW once qualified by the steward, then ACCEPTED, REJECTED or DUPLICATE (decision of the data owner).
+      helperTextValueInterpreter: LITERAL
+      labelProperties:
+        position: top
+        positionValueInterpreter: LITERAL
+        alignment: left
+        alignmentValueInterpreter: LITERAL
+    - _type: TextField
+      _name: ReviewNote
+      value: ReviewNote
+      useCustomLabel: false
+      dataType: STRING
+      componentProperties:
+        isMultiline: '1'
+        isMultilineValueInterpreter: LITERAL
+        multilineMinLines: '3'
+        multilineMinLinesValueInterpreter: LITERAL
+      helperText: 'Decision of the steward or the data owner and its reason; mandatory once the request is decided. Classification: PUBLIC. Rules: PRIV-001.'
+      helperTextValueInterpreter: LITERAL
+      labelProperties:
+        position: top
+        positionValueInterpreter: LITERAL
+        alignment: left
+        alignmentValueInterpreter: LITERAL

@@ -1,0 +1,10 @@
+# DecisionRecorded: SemQL validation on ReferenceDataRequest of the ReferenceData data product. Checked on the closing transitions of Contribution review only.
+_package: ReferenceData.entities.ReferenceDataRequest.validations
+_type: SemQLValidation
+_name: DecisionRecorded
+entity: ReferenceData.entities.ReferenceDataRequest.ReferenceDataRequest
+label: Decision recorded
+description: "Contribution review only (Close and Record decision transitions): the request carries its decision, ACCEPTED, REJECTED or DUPLICATE, before the workflow certifies it."
+condition: "Status IN ('ACCEPTED', 'REJECTED', 'DUPLICATE')"
+validationScope: NONE
+validationLabel: Set the status of the request to Accepted, Rejected or Duplicate (with the reason in the review note) before closing it.

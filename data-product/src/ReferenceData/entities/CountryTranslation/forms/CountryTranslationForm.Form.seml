@@ -1,0 +1,85 @@
+# CountryTranslationForm: form of the ReferenceData data product.
+_package: ReferenceData.entities.CountryTranslation.forms
+_type: Form
+_name: CountryTranslationForm
+entity: ReferenceData.entities.CountryTranslation.CountryTranslation
+default: true
+formTabs:
+  - _type: FormTab
+    _name: CountryTranslation
+    label: Country translation
+    documentationInterpreter: LITERAL
+    visibleValue: '1'
+    visibleValueInterpreter: LITERAL
+    displayFormTabAs: ICON_LABEL
+    content:
+      - _type: FormSection
+        _name: Identity
+        label: Identification
+        layoutDirection: COLUMN
+        content:
+          - _type: TextField
+            _name: Label
+            value: Label
+            useCustomLabel: false
+            dataType: STRING
+            helperText: Translated name.
+            helperTextValueInterpreter: LITERAL
+          - _type: TextField
+            _name: Description
+            value: Description
+            useCustomLabel: false
+            dataType: STRING
+            helperText: Translated description.
+            helperTextValueInterpreter: LITERAL
+          - _type: IdField
+            _name: ID
+            value: ID
+            useCustomLabel: false
+            dataType: LONG_INTEGER
+      - _type: FormSection
+        _name: Links
+        label: Relationships
+        layoutDirection: COLUMN
+        content:
+          - _type: ReferenceField
+            _name: FDN_Country
+            documentation: |
+              **Definition.** The country that this row translates.
+
+              **Format / type.** Reference to one [Country](doc://Entity:Country), through the relationship [Country of the translation](doc://Reference:CountryTranslationHasCountry); mandatory.
+
+              **Governance rules.**
+
+              - [REF-001: Country codes validated against the managed ISO 3166-1 reference](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-001)
+              - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+            documentationInterpreter: LITERAL
+            value: FDN_Country
+            useCustomLabel: true
+            label: Country
+            dataType: STRING
+            referencedEntity: ReferenceData.entities.Country.Country
+            displayCard: ReferenceData.entities.Country.display_cards.CountryDisplayCard
+            helperText: The country that this row translates.
+            helperTextValueInterpreter: LITERAL
+          - _type: ReferenceField
+            _name: FDN_Language
+            documentation: |
+              **Definition.** Language of the translation.
+
+              **Format / type.** Reference to one [Language](doc://Entity:Language), through the relationship [Language of the translation](doc://Reference:CountryTranslationHasLanguage); mandatory.
+
+              **Governance rules.**
+
+              - [REF-003: Languages as ISO 639 codes](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-003)
+              - [REF-005: Reference entities rather than lists of values for shared code sets](/dm/mdm-app/GOVERNANCE_RULES/GovernanceRules/browsing/GovernanceRuleInForceBusinessView/REF-005)
+            documentationInterpreter: LITERAL
+            value: FDN_Language
+            useCustomLabel: true
+            label: Language
+            dataType: STRING
+            referencedEntity: ReferenceData.entities.Language.Language
+            displayCard: ReferenceData.entities.Language.display_cards.LanguageDisplayCard
+            helperText: Language of the translation.
+            helperTextValueInterpreter: LITERAL
+    iconUrl: images://mdi/translate.svg
