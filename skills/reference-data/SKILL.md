@@ -1,6 +1,6 @@
 ---
 name: reference-data
-description: Use the company's governed reference data (the ReferenceData data product of a Semarchy tenant) while designing or loading another data product — look up code sets, resolve source values to standard codes through the source code mappings, and propose what is missing (a mapping, a code, a change) as a record waiting for review by the reference data steward and owner. Use when a design needs a code set (country, currency, language...), when source values must be translated to standard codes, or when a value has no code. Asks for the tenant and the data location when they are not known. Not for editing reference data directly (that goes through the ReferenceData application and its workflows).
+description: Use the company's governed reference data (the ReferenceData data product of a Semarchy tenant, read through its MCP server) while designing or loading another data product — look up code sets, resolve source values to standard codes through the source code mappings, and propose what is missing (a mapping, a code, a change) as a record waiting for review by the reference data steward and owner. Use when a design needs a code set (country, currency, language...), when source values must be translated to standard codes, or when a value has no code. Asks for the MCP server, the tenant and the data location when they are not known. Not for editing reference data directly (that goes through the ReferenceData application and its workflows).
 metadata:
   domain: reference-data
   group: governance
@@ -8,7 +8,9 @@ metadata:
 
 # Reference data
 
-`<plugin>` is the folder two levels above this file. Helper: `node <plugin>/tools/refdata.mjs`
+`<plugin>` is the folder two levels above this file. The design reads ReferenceData through its
+MCP server (named queries `ResolveSourceCode`, `MappingsBySource`, `Suggest<CodeSet>`), as
+governance-check reads the rules; the scripts count, resolve whole columns and write. Helper: `node <plugin>/tools/refdata.mjs`
 (`codes`, `resolve`, `status`, `propose-mapping`, `propose-code`, `request`, `clients`, `copy-codes`,
 `resubmit`, `explain`: why one consumer record is unresolved or rejected, and what to do); bundle generator `node <plugin>/tools/lookup-bundle.mjs`.
 

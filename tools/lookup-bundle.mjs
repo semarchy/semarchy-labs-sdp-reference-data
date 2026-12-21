@@ -77,12 +77,29 @@ const entityText = entityFile ? fs.readFileSync(path.join(srcFolder, entityFile)
 function existingAttr(name) {
   const m = new RegExp(`^(\\s*)(?:- )?_name: ['"]?${name}['"]?\\s*$`, 'm').exec(entityText); if (!m) return null;
   const block = entityText.slice(m.index).split('\n').slice(1, 25); const out = {};
-  for (const l of block) { if (/^\s*- /.test(l) || /_name:/.test(l)) break; const k = /^\s*(physicalName|length):\s*['"]?([\w]+)/.exec(l); if (k) out[k[1]] = k[2]; }
+  for (const l of block) {
+    if (/^\s*- /.test(l) || /_name:/.test(l)) break;
+    const k = /^\s*(physicalName|length):\s*['"]?([\w]+)/.exec(l); if (k) out[k[1]] = k[2];
+    const d = /^\s*description:\s*(?:'((?:[^']|'')*)'|"((?:[^"\\]|\\.)*)"|([^'"|>].*))\s*$/.exec(l);
+    if (d) out.description = d[1] != null ? d[1].replace(/''/g, "'") : d[2] != null ? JSON.parse(`"${d[2]}"`) : d[3].trim();
+  }
   return out;
 }
-const attr = (name, label, length, description, extra = {}) => {
+// rehearsal 18 Dec: the merge replaced the description of an attribute the model already had
+// (SrcCountry lost its classification and its MOD-006 citation) and widened it from 30 to 100.
+// An existing attribute keeps its description, with the rule codes of the lookup added to its
+// "Rules:" list, and keeps its length.
+const mergeRules = (desc, rules) => {
+  const add = rules.split(/,\s*/).filter(Boolean);
+  const m = /Rules:\s*([^.]*)\.?\s*$/.exec(desc);
+  if (!m) return `${desc.replace(/\s*$/, '')}${/[.]$/.test(desc.trim()) ? '' : '.'} Rules: ${add.join(', ')}.`;
+  const have = m[1].split(/,\s*/).filter(Boolean);
+  return `${desc.slice(0, m.index)}Rules: ${[...new Set([...have, ...add])].join(', ')}.`;
+};
+const attr = (name, label, length, description, extra = {}, rules = null) => {
   const ex = existingAttr(name);
-  return { _type: 'EntityAttribute', _name: name, label, physicalName: ex?.physicalName ?? phys(`${P}_${name}`), dataType: 'String', length: Math.max(length, Number(ex?.length) || 0), description, ...extra };
+  if (ex?.description) description = rules ? mergeRules(ex.description, rules) : ex.description;
+  return { _type: 'EntityAttribute', _name: name, label, physicalName: ex?.physicalName ?? phys(`${P}_${name}`), dataType: 'String', length: Number(ex?.length) || length, description, ...extra };
 };
 
 const docs = [];
@@ -97,7 +114,7 @@ for (const l of spec.lookups) {
 for (const l of spec.lookups) {
   const A = l.attribute, cs = l.codeSet, len = l.codeLength || 20;
   attributes.push(attr(`Src${A}`, `Source ${A.toLowerCase()}`, l.sourceLength || 100,
-    `${A} exactly as the source system sent it; never changed in this data product. Looked up in the ReferenceData ${cs} code set. Rules: ${l.rules}, META-004.`));
+    `${A} exactly as the source system sent it; never changed in this data product. Looked up in the ReferenceData ${cs} code set. Rules: ${l.rules}, META-004.`, {}, `${l.rules}, META-004`));
   if (!l.codeSetMissing)
     attributes.push(attr(`${A}Suggestion`, `${A} suggestion`, len, `${cs} code whose code or name matches the source value when no mapping resolves it (REST client RefDataSuggest${l.codeSetEntity}): a suggestion means the mapping is missing. Never the code of the record. Technical.`, { searchable: false }));
   else

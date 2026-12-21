@@ -1,15 +1,18 @@
 # Semarchy Labs: SDP reference data
 
+![Semarchy Labs: SDP reference data](docs/assets/banner.png)
+
 > **Semarchy Labs: experimental.** This plugin is not a Semarchy product and is not covered by
 > Semarchy Support. Use it in sandbox environments only, and review everything it generates or
 > sends before any deployment.
 
-A Claude Code plugin (`sdp-reference-data`, version 0.4.0) that lets the design and the loads of a
+A Claude Code plugin (`sdp-reference-data`, version 0.4.4) that lets the design and the loads of a
 **Semarchy Data Platform data product** use your company's **governed reference data**, and a data
 product to hold it:
 
-- **Skill `reference-data`**: looks up code sets (country, currency, language...), resolves the
-  values your sources send to standard codes through the source code mappings, and proposes what
+- **Skill `reference-data`**: looks up code sets (country, currency, language...) through the MCP
+  server of the ReferenceData data product, resolves the values your sources send to standard codes
+  through the source code mappings, and proposes what
   is missing (a mapping, a code, a change) as a record waiting for review by the reference data
   steward and owner. It never hard-codes a translation in your data product.
 - **`tools/refdata.mjs`**: the same from the command line (`codes`, `resolve`, `propose-mapping`,
@@ -46,6 +49,11 @@ product to hold it:
   `sem-design`: https://docs.semarchy.com/saas/guides/admin/install-platform-cli
 - A Semarchy Data Platform tenant with a sandbox data location, and a platform administrator to
   create the roles.
+- The MCP server of the ReferenceData data location, registered in Claude Code (the skill falls
+  back to the REST API without it):
+  `claude mcp add --transport http --scope user reference-data https://<tenant>/mcp/<DataLocation>/mcp`,
+  then `/mcp` → `reference-data` → *Authenticate*, and
+  `node <plugin>/tools/toolkit-config.mjs set referenceData.mcpServer reference-data`.
 
 ## Install
 

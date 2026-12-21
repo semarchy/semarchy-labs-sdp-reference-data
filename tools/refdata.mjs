@@ -203,16 +203,25 @@ if (cmd === 'status') {
   const maps = (await query('SourceCodeMapping', '', '', true)) || [];
   for (const [p, r] of latest) {
     const m = mi.find((x) => x.PublisherID === p);
-    const errs = se.filter((x) => x.PublisherID === p && (x.LoadID ?? 0) >= (r.LoadID ?? 0));
-    const names = [...new Set(errs.flatMap((x) => JSON.stringify(x).match(/\b\w+(?:MappingMissing|ValueMissing|CodeSetMissing|[A-Z]\w*Invalid|Missing)\b/g) || []))];
+    // SE rows carry no LoadID on this platform: keep them all (rehearsal 18 Dec (2) lost every error)
+    const errs = se.filter((x) => x.PublisherID === p && (x.LoadID == null || x.LoadID >= (r.LoadID ?? 0)));
+    const names = [...new Set(errs.map((x) => x.ConstraintName).filter(Boolean))];
     console.log(`${entity} ${id} from ${p} (load ${r.LoadID ?? '?'}): ${m ? 'in master records' : 'not in master records'}${names.length ? `, rejected by ${names.join(', ')}` : errs.length ? `, ${errs.length} error record(s)` : ''}`);
-    const lookups = Object.keys(r).map((k) => /^Src(\w+)$/.exec(k)?.[1]).filter(Boolean);
-    if (!lookups.length) console.log('  no Src<Attribute> lookup attribute on this entity');
+    // only the looked-up attributes (Ref<A> or <A>Suggestion next to Src<A>): rehearsal 18 Dec listed
+    // every Src attribute (name, VAT, e-mail) as "no mapping: propose-mapping"
+    const rec = { ...r, ...(m || {}) };
+    const lookups = Object.keys(r).map((k) => /^Src(\w+)$/.exec(k)?.[1]).filter(Boolean).filter((A) => [`FID_Ref${A}`, `Ref${A}`, `${A}Suggestion`].some((k) => k in rec));
+    if (!lookups.length) console.log('  no looked-up attribute (Src<A> with Ref<A>) on this entity');
     for (const A of lookups) {
-      const v = r[`Src${A}`], code = m?.[`FID_Ref${A}`] ?? m?.[`Ref${A}`] ?? null, sug = m?.[`${A}Suggestion`] ?? null;
+      // a rejected record still holds its enriched values in its error rows
+      const got = m || errs[0];
+      const v = r[`Src${A}`], code = got?.[`FID_Ref${A}`] ?? got?.[`Ref${A}`] ?? null, sug = got?.[`${A}Suggestion`] ?? null;
       const mp = v == null ? [] : maps.filter((x) => key(x.SourceCode) === key(v));
       const ref = mp.length ? mp.map((x) => `${sysOf(x)}/${x.CodeSet}: ${x.SourceCode} -> ${x.StandardCode} ${x.Status}`).join('; ') : 'no mapping for this value';
-      const why = code ? 'resolved' : v == null || v === '' ? 'empty source value' : mp.some((x) => x.Status === 'APPROVED') ? 'a mapping is APPROVED: resend the record (resubmit) after copy-codes' : mp.some((x) => x.Status === 'PROPOSED') ? 'the mapping waits for review in Mapping review' : mp.some((x) => x.Status === 'REJECTED') ? 'the mapping was REJECTED: correct the value at the source' : sug ? `no mapping; suggested code ${sug}: propose-mapping` : 'no mapping, no suggestion: propose-mapping or request a code';
+      // rehearsal 18 Dec (2): a record rejected by another validation (e-mail, IBAN) has no lookup
+      // result, and an ACTIVE mapping fell through to "no mapping": both gave wrong advice
+      const active = mp.some((x) => x.Status === 'ACTIVE');
+      const why = code ? (m ? 'resolved' : 'resolved, but the record is rejected by the errors above') : !m ? `not looked up: the record is not in master records${active ? ' (an ACTIVE mapping exists)' : ''}; fix the errors above first` : v == null || v === '' ? 'empty source value' : active ? 'an ACTIVE mapping exists: resend the record (resubmit) after copy-codes' : mp.some((x) => x.Status === 'APPROVED') ? 'a mapping is APPROVED: resend the record (resubmit) after copy-codes' : mp.some((x) => x.Status === 'PROPOSED') ? 'the mapping waits for review in Mapping review' : mp.some((x) => x.Status === 'REJECTED') ? 'the mapping was REJECTED: correct the value at the source' : sug ? `no mapping; suggested code ${sug}: propose-mapping` : 'no mapping, no suggestion: propose-mapping or request a code';
       console.log(`  ${A}: source "${v ?? ''}" -> ${code ?? '(none)'}${sug ? `, suggestion ${sug}` : ''} | ReferenceData: ${ref} | ${why}`);
     }
   }
