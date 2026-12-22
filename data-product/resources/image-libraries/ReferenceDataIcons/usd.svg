@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
   <circle cx="48" cy="48" r="48" fill="#003B72"/>
-  <circle cx="48" cy="48" r="40" fill="#1A6FB5"/>
-  <circle cx="48" cy="48" r="40" fill="none" stroke="#97D744" stroke-width="3"/>
+  <circle cx="48" cy="48" r="40" fill="#184E86"/>
+  <circle cx="48" cy="48" r="40" fill="none" stroke="#4EADF8" stroke-width="3"/>
   <text x="48" y="49" fill="#FFFFFF" font-family="Roboto, Arial, Helvetica, sans-serif" font-weight="700" font-size="50" text-anchor="middle" dominant-baseline="central">$</text>
 </svg>

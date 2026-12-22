@@ -6,9 +6,11 @@ explains why a consumer record was rejected. Allow about 40 minutes, most of it 
 setup of steps 1 to 3.
 
 You need the prerequisites of the [README](../README.md#prerequisites) and a sandbox tenant.
-Every command reads the tenant of the active `sem` profile: check with `sem profiles` that the
-profile marked `*` is signed in to that tenant (`sem auth login` otherwise, or set
-`tenant.semProfile`), and sign in again before a long session, as the sign-in is short-lived.
+Every command reads the tenant of the `sem` profile set in `tenant.semProfile` (or the active one,
+marked `*` by `sem profiles`): check that it is signed in to that tenant (`sem auth login`
+otherwise), and sign in again before a long session, as the sign-in is short-lived. When
+ReferenceData is on another tenant than your data products, see `referentials.url` in the
+[configuration](configuration.md#referentials-on-another-tenant).
 `<plugin>` is the folder where Claude Code installed the plugin (the skill finds it itself);
 clone this repository to run the setup commands from it. In Claude Code, you can ask for each
 step in plain words; the commands are shown so you know what runs.

@@ -4,7 +4,7 @@
 
 ## `ReferenceData`: brand kit
 
-The ReferenceData application uses the image library `ReferenceData`: a neutral brand kit ("Quiet Harbor": slate blue, steel, sea-green accent), replace it with your company's, with a code-tree pictogram (the classification hierarchy).
+The ReferenceData application uses the image library `ReferenceData`: a brand kit in the Semarchy DS-2 palette (navy `#003B72`, sky `#4EADF8` glow and accent, white; tokens in `docs/brand/tokens.json` of the toolkit), replace it with your company's, with a code-tree pictogram (the classification hierarchy).
 
 | File | Used for | Size (viewBox) |
 |---|---|---|
@@ -23,7 +23,7 @@ Record images of the code sets, so the application does not depend on an externa
 |---|---|---|
 | `<iso2>.svg` (31: at … us) | Country flag, 4:3: grid tiles and the Flag field of the Country form | 640 x 480 |
 | `<iso2>-sq.svg` (31) | Country flag, square: avatar of the Country display card; also the Language flag (representative country: en → gb, sv → se, da → dk, ja → jp, zh → cn, cs → cz, el → gr, sl → si, nb → no, otherwise the same code) on the Language and translation cards | 512 x 512 |
-| `<iso4217>.svg` (12: eur, usd, gbp, chf, cad, jpy, sek, dkk, nok, pln, czk, huf) | Currency icon: the symbol (`Currency.Symbol`) in a circle, in the brand kit colours (#243B53, #2F6690, #2A9D8F) | 96 x 96 |
+| `<iso4217>.svg` (12: eur, usd, gbp, chf, cad, jpy, sek, dkk, nok, pln, czk, huf) | Currency icon: the symbol (`Currency.Symbol`) in a circle, in the brand kit colours (navy `#003B72` ring, `#184E86` disc, sky `#4EADF8` circle) | 96 x 96 |
 
 The paths are stable: other data products can reference the same library for their copies of Country and Language.
 

@@ -6,7 +6,7 @@
 > Semarchy Support. Use it in sandbox environments only, and review everything it generates or
 > sends before any deployment.
 
-A Claude Code plugin (`sdp-reference-data`, version 0.4.4) that lets the design and the loads of a
+A Claude Code plugin (`sdp-reference-data`, version 0.5.0) that lets the design and the loads of a
 **Semarchy Data Platform data product** use your company's **governed reference data**, and a data
 product to hold it:
 

@@ -12,7 +12,12 @@ It checks node, the `sem` CLI and its sign-in, the context (`tenant.url`,
 `referenceData.dataLocation` in `sdp-toolkit.config.json` at the project root) and, when
 `referenceData.mcpServer` is set, that the MCP server is connected. Ask the user for every missing
 value and save it with `node <plugin>/tools/toolkit-config.mjs set <key> <value>`. The `sem` profile
-must point to the same tenant. Never print a token.
+(`tenant.semProfile`, else the active one) must point to the same tenant. Never print a token.
+
+When ReferenceData is on another tenant than the data product (`referentials.url` and
+`referentials.semProfile` set), reads and proposals go there, while `copy-codes`, `resubmit`,
+`explain` and `clients` work on the consumer's tenant (`tenant.url`); `doctor` checks both profiles.
+Never ask the user to switch the active profile.
 
 The design reads ReferenceData through its **MCP server**, as governance-check reads the rules: the
 agent asks the referential itself, with the named queries of its interface. Scripts keep what must

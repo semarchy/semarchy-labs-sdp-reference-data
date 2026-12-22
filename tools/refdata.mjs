@@ -33,10 +33,12 @@
 //        RefDataResolveMapping and RefDataSuggest<Entity>. The API key (role ReferenceDataReader,
 //        header API-Key) comes from $REFDATA_LOOKUP_KEY or --key-file and is never printed.
 //
-// Context: tenant.url and referenceData.dataLocation of sdp-toolkit.config.json (toolkit-config.mjs).
+// Context: referenceData.dataLocation of sdp-toolkit.config.json (toolkit-config.mjs), on the referentials
+// target (referentials.url and referentials.semProfile, else tenant.url and tenant.semProfile). The consumer
+// data locations (--to of copy-codes, resubmit, explain) and the REST clients (clients) are on tenant.url.
 // Token: `sem auth token` (never printed). Writes need the ReferenceDataContributor role (or steward).
 import { execSync } from 'node:child_process';
-import { loadConfig, getKey, semToken, httpErrorLine } from './toolkit-config.mjs';
+import { loadConfig, getKey, semToken, semTarget, semFlags, httpErrorLine } from './toolkit-config.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 && argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
@@ -44,18 +46,23 @@ const has = (k) => argv.includes(`--${k}`);
 const pos = argv.filter((x, i) => !x.startsWith('--') && !(i > 0 && argv[i - 1].startsWith('--') && !['yes'].includes(argv[i - 1].slice(2))));
 const fail = (m, code = 2) => { console.error(m); process.exit(code); };
 const C = loadConfig();
-const HOST = String(getKey(C, 'tenant.url') || '').replace(/\/+$/, '');
+const REF = semTarget(C, 'referentials'), HOST = REF.url;
+// the consumer data products (copy-codes, resubmit, explain, clients): tenant.url, else the referentials' tenant
+const T0 = semTarget(C, 'tenant'), TEN = T0.url ? T0 : REF;
 const DL = opt('data-location', getKey(C, 'referenceData.dataLocation') || '');
-if (!HOST || !DL) fail('tenant.url and referenceData.dataLocation are needed: node <plugin>/tools/toolkit-config.mjs set <key> <value>');
+if (!HOST || !DL) fail('referentials.url (or tenant.url) and referenceData.dataLocation are needed: node <plugin>/tools/toolkit-config.mjs set <key> <value>');
 const JOB = 'CONTRIBUTION_INTAKE', PUBLISHER = 'DQAUDIT';
-let token;
-// semToken: stops before any call when the sem profile is signed in to another tenant than tenant.url
-const auth = () => { try { return (token ??= semToken()); } catch (e) { return fail(e.message, 1); } };
+const tokens = {};
+// semToken: stops before any call when the sem profile of the target is signed in to another tenant.
+// dl: ReferenceData's data location goes to the referentials target, any other to the consumer's tenant.
+const which = (dl) => (dl === DL ? 'referentials' : TEN.which);
+const hostOf = (dl) => (dl === DL ? HOST : TEN.url);
+const auth = (dl = DL) => { const w = which(dl); try { return (tokens[w] ??= semToken(w)); } catch (e) { return fail(e.message, 1); } };
 async function query(entity, filter = '', fields = '', soft = false, dl = DL, view = 'GD') {
   const out = [];
   for (let offset = 0; ; offset += 1000) {
     const q = new URLSearchParams({ $limit: '1000', $offset: String(offset) }); if (filter) q.set('$f', filter); if (fields) q.set('$fields', fields);
-    const r = await fetch(`${HOST}/dm/api/rest/query/${dl}/${entity}/${view}?${q}`, { headers: { Authorization: `Bearer ${auth()}` } });
+    const r = await fetch(`${hostOf(dl)}/dm/api/rest/query/${dl}/${entity}/${view}?${q}`, { headers: { Authorization: `Bearer ${auth(dl)}` } });
     if (!r.ok && soft) return null;
     if (!r.ok) fail(`${dl}/${entity}/${view}: ${httpErrorLine(r.status, await r.text().catch(() => ''))}`, 1);
     const recs = (await r.json()).records || []; out.push(...recs);
@@ -69,7 +76,7 @@ async function load(entity, records, what, { dl = DL, job = JOB, publisher = PUB
   if (!has('yes')) { console.log(`[dry run] would load ${records.length} ${entity} into ${dl} (job ${job}, publisher ${publisher}); add --yes once the user agrees`); if (show) console.log(JSON.stringify(records.slice(0, 20), null, 2)); return; }
   const body = { action: 'CREATE_LOAD_AND_SUBMIT', programName: 'sdp-reference-data', loadDescription: what, jobName: job,
     persistOptions: { defaultPublisherId: publisher, missingIdBehavior: 'GENERATE', persistMode: 'ALWAYS', optionsPerEntity: { [entity]: { enrichers: [], validations: [] } } }, persistRecords: { [entity]: records } };
-  const post = () => fetch(`${HOST}/dm/api/rest/loads/${dl}`, { method: 'POST', headers: { Authorization: `Bearer ${auth()}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const post = () => fetch(`${hostOf(dl)}/dm/api/rest/loads/${dl}`, { method: 'POST', headers: { Authorization: `Bearer ${auth(dl)}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   let r = await post();
   // a role assigned a moment ago reaches the REST API after about 2 minutes: retry a 403 a few times
   for (let i = 0; r.status === 403 && i < 4; i++) { console.error(`403 on ${dl}: retrying in 30 s (a new role assignment takes about 2 minutes to apply)`); await new Promise((ok) => setTimeout(ok, 30000)); r = await post(); }
@@ -85,7 +92,7 @@ async function load(entity, records, what, { dl = DL, job = JOB, publisher = PUB
 // its only INTEGRATE_* job (INTEGRATE_SUPPLIERS...); several or none: say which, never guess
 function consumerJob(dl) {
   if (opt('job')) return opt('job');
-  let jobs = []; try { jobs = JSON.parse(execSync(`sem dm data-locations jobs --data-location-name ${dl} --json`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })).map((j) => j.name); } catch { return 'INTEGRATE_ALL'; }
+  let jobs = []; try { jobs = JSON.parse(execSync(`sem dm data-locations jobs --data-location-name ${dl} --json${semFlags(TEN)}`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })).map((j) => j.name); } catch { return 'INTEGRATE_ALL'; }
   if (jobs.includes('INTEGRATE_ALL')) return 'INTEGRATE_ALL';
   const integ = jobs.filter((n) => /^INTEGRATE/i.test(n));
   if (integ.length === 1) return integ[0];
@@ -241,12 +248,12 @@ if (cmd === 'status') {
       requestInputs: [inp('value', 'Source value')], requestUrl: `${base}/Suggest${e}/GD?value=\${value}`,
       responseOutputs: [out('Code', 'Suggested code', '$.records[0].Code'), out('Name', 'Suggested name', '$.records[0].Name'), out('ExactCode', 'Exact code', '$.records[0].ExactCode')] });
   if (!has('yes') || !key) {
-    console.log(`[dry run] would create or update ${clients.map((c) => c.name).join(', ')} on ${HOST}${key ? '' : ' (no key: set $REFDATA_LOOKUP_KEY or --key-file, an API key of the role ReferenceDataReader)'}; add --yes once the user agrees`);
+    console.log(`[dry run] would create or update ${clients.map((c) => c.name).join(', ')} on ${TEN.url}${key ? '' : ' (no key: set $REFDATA_LOOKUP_KEY or --key-file, an API key of the role ReferenceDataReader)'}; add --yes once the user agrees`);
     for (const c of clients) console.log(`  ${c.name}: GET ${c.requestUrl}`);
   } else {
     const dir = mkdtempSync(join(tmpdir(), 'refdata-'));
     try {
-      for (const c of clients) { const f = join(dir, `${c.name}.json`); writeFileSync(f, JSON.stringify(c)); execSync(`sem dm admin rest-clients set ${c.name} -i "${f}"`, { stdio: ['ignore', 'ignore', 'inherit'] }); console.log(`set: ${c.name}`); }
+      for (const c of clients) { const f = join(dir, `${c.name}.json`); writeFileSync(f, JSON.stringify(c)); execSync(`sem dm admin rest-clients set ${c.name} -i "${f}"${semFlags(TEN)}`, { stdio: ['ignore', 'ignore', 'inherit'] }); console.log(`set: ${c.name}`); }
     } finally { rmSync(dir, { recursive: true, force: true }); }
   }
 } else {

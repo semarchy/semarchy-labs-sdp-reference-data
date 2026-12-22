@@ -11,10 +11,10 @@ logoUrl: images://ReferenceData/logo.svg
 coverImageUrl: images://ReferenceData/cover.svg
 favIcon: images://ReferenceData/favicon.svg
 primaryColor: md:blue 900
-secondaryColor: md:light-green 600
+secondaryColor: md:blueGrey
 titleBarDefaultColor: 'css: #003B72'
 titleBarDefaultContrastColor: 'css: #FFFFFF'
-titleBarAuthoringColor: 'css: #1A6FB5'
+titleBarAuthoringColor: 'css: #296EBA'
 titleBarAuthoringContrastColor: 'css: #FFFFFF'
 sortStrategy: POSITION
 historyBrowsingEnabled: true
@@ -207,7 +207,7 @@ rootFolder:
           label: Countries
           description: Country, ISO 3166-1.
           icon: images://mdi/earth.svg
-          iconColor: 'css: #1A6FB5'
+          iconColor: 'css: #003B72'
           imageAlign: MIDDLE_CENTER
           imageMode: FIT
           nbRecordsBadgeVisible: false
@@ -217,7 +217,7 @@ rootFolder:
           label: Geography
           description: 'UN M49 regions as a tree: world, continents, sub-regions and their countries.'
           icon: images://mdi/map-outline.svg
-          iconColor: 'css: #1A6FB5'
+          iconColor: 'css: #003B72'
           imageAlign: MIDDLE_CENTER
           imageMode: FIT
           nbRecordsBadgeVisible: false
@@ -227,7 +227,7 @@ rootFolder:
           label: Currencies
           description: Currency, ISO 4217.
           icon: images://mdi/cash-multiple.svg
-          iconColor: 'css: #1A6FB5'
+          iconColor: 'css: #003B72'
           imageAlign: MIDDLE_CENTER
           imageMode: FIT
           nbRecordsBadgeVisible: false
@@ -237,7 +237,7 @@ rootFolder:
           label: Languages
           description: Language, ISO 639-1.
           icon: images://mdi/translate.svg
-          iconColor: 'css: #1A6FB5'
+          iconColor: 'css: #003B72'
           imageAlign: MIDDLE_CENTER
           imageMode: FIT
           nbRecordsBadgeVisible: false
@@ -253,7 +253,7 @@ rootFolder:
           label: Sales channels
           description: Sales channel of a customer account (for example DIRECT, WHOLESALE, TENDER).
           icon: images://mdi/storefront-outline.svg
-          iconColor: 'css: #97D744'
+          iconColor: 'css: #003B72'
           imageAlign: MIDDLE_CENTER
           imageMode: FIT
           nbRecordsBadgeVisible: false
@@ -263,7 +263,7 @@ rootFolder:
           label: Specialties
           description: Medical or pharmacy specialty of a healthcare professional (for example CARDIOLOGY).
           icon: images://mdi/stethoscope.svg
-          iconColor: 'css: #97D744'
+          iconColor: 'css: #003B72'
           imageAlign: MIDDLE_CENTER
           imageMode: FIT
           nbRecordsBadgeVisible: false
@@ -273,7 +273,7 @@ rootFolder:
           label: Healthcare organisation types
           description: Type of healthcare organisation (hospital, pharmacy, wholesaler, clinic).
           icon: images://mdi/hospital-building.svg
-          iconColor: 'css: #97D744'
+          iconColor: 'css: #003B72'
           imageAlign: MIDDLE_CENTER
           imageMode: FIT
           nbRecordsBadgeVisible: false
@@ -289,7 +289,7 @@ rootFolder:
           label: Product classifications
           description: 'ATC-style classification as a tree: anatomical group, therapeutic group, subgroup.'
           icon: images://mdi/file-tree-outline.svg
-          iconColor: 'css: #6A4C93'
+          iconColor: 'css: #003B72'
           imageAlign: MIDDLE_CENTER
           imageMode: FIT
           nbRecordsBadgeVisible: false
@@ -299,7 +299,7 @@ rootFolder:
           label: Dosage forms
           description: Pharmaceutical dosage form (tablet, capsule, oral suspension).
           icon: images://mdi/pill.svg
-          iconColor: 'css: #6A4C93'
+          iconColor: 'css: #003B72'
           imageAlign: MIDDLE_CENTER
           imageMode: FIT
           nbRecordsBadgeVisible: false
@@ -309,7 +309,7 @@ rootFolder:
           label: Routes of administration
           description: Route of administration of a medicinal product (oral, intravenous).
           icon: images://mdi/needle.svg
-          iconColor: 'css: #6A4C93'
+          iconColor: 'css: #003B72'
           imageAlign: MIDDLE_CENTER
           imageMode: FIT
           nbRecordsBadgeVisible: false
@@ -319,7 +319,7 @@ rootFolder:
           label: Units of measure
           description: Unit of measure of strengths and pack sizes (mg, ml, mg/ml, tablet).
           icon: images://mdi/ruler.svg
-          iconColor: 'css: #6A4C93'
+          iconColor: 'css: #003B72'
           imageAlign: MIDDLE_CENTER
           imageMode: FIT
           nbRecordsBadgeVisible: false
@@ -335,7 +335,7 @@ rootFolder:
           label: Source systems
           description: A system that sends codes of its own (CRM, ERP, regulatory system, distributors' catalogs).
           icon: images://mdi/server-outline.svg
-          iconColor: 'css: #B7791F'
+          iconColor: 'css: #003B72'
           imageAlign: MIDDLE_CENTER
           imageMode: FIT
           nbRecordsBadgeVisible: false
@@ -345,7 +345,7 @@ rootFolder:
           label: Source code mappings
           description: Maps a code sent by a source system to the standard code of a code set, for a validity period.
           icon: images://mdi/swap-horizontal.svg
-          iconColor: 'css: #B7791F'
+          iconColor: 'css: #003B72'
           imageAlign: MIDDLE_CENTER
           imageMode: FIT
           nbRecordsBadgeVisible: false
@@ -361,7 +361,7 @@ rootFolder:
           label: Contributions to review
           description: Missing codes, unresolved source values and other gaps proposed by data quality audits or other data products, reviewed by the steward and decided by the owner (Contribution review).
           icon: images://mdi/inbox-arrow-down-outline.svg
-          iconColor: 'css: #2F855A'
+          iconColor: 'css: #A55E00'
           imageAlign: MIDDLE_CENTER
           imageMode: FIT
           nbRecordsBadgeVisible: true
@@ -389,13 +389,13 @@ rootFolder:
               nbRecordsBadgeVisible: true
               viewType: SAWE
               requiredRole: ReferenceDataSteward
-              iconColor: 'css: #B5452F'
+              iconColor: 'css: #CE2C31'
             - _type: BrowseBusinessViewAction
               _name: StewardshipErrorsRegionInError
               businessView: ReferenceData.entities.Region.business_views.RegionListBusinessView
               label: Regions in error
               image: images://mdi/alert-circle.svg
-              iconColor: 'css: #B5452F'
+              iconColor: 'css: #CE2C31'
               imageAlign: MIDDLE_CENTER
               imageMode: FIT
               nbRecordsBadgeVisible: true
@@ -411,7 +411,7 @@ rootFolder:
               nbRecordsBadgeVisible: true
               viewType: SAWE
               requiredRole: ReferenceDataSteward
-              iconColor: 'css: #B5452F'
+              iconColor: 'css: #CE2C31'
             - _type: BrowseBusinessViewAction
               _name: StewardshipErrorsLanguageInError
               businessView: ReferenceData.entities.Language.business_views.LanguageBusinessView
@@ -422,7 +422,7 @@ rootFolder:
               nbRecordsBadgeVisible: true
               viewType: SAWE
               requiredRole: ReferenceDataSteward
-              iconColor: 'css: #B5452F'
+              iconColor: 'css: #CE2C31'
             - _type: BrowseBusinessViewAction
               _name: StewardshipErrorsSalesChannelInError
               businessView: ReferenceData.entities.SalesChannel.business_views.SalesChannelBusinessView
@@ -433,7 +433,7 @@ rootFolder:
               nbRecordsBadgeVisible: true
               viewType: SAWE
               requiredRole: ReferenceDataSteward
-              iconColor: 'css: #B5452F'
+              iconColor: 'css: #CE2C31'
             - _type: BrowseBusinessViewAction
               _name: StewardshipErrorsSpecialtyInError
               businessView: ReferenceData.entities.Specialty.business_views.SpecialtyBusinessView
@@ -444,7 +444,7 @@ rootFolder:
               nbRecordsBadgeVisible: true
               viewType: SAWE
               requiredRole: ReferenceDataSteward
-              iconColor: 'css: #B5452F'
+              iconColor: 'css: #CE2C31'
             - _type: BrowseBusinessViewAction
               _name: StewardshipErrorsHcoTypeInError
               businessView: ReferenceData.entities.HcoType.business_views.HcoTypeBusinessView
@@ -455,7 +455,7 @@ rootFolder:
               nbRecordsBadgeVisible: true
               viewType: SAWE
               requiredRole: ReferenceDataSteward
-              iconColor: 'css: #B5452F'
+              iconColor: 'css: #CE2C31'
             - _type: BrowseBusinessViewAction
               _name: StewardshipErrorsProductClassificationInError
               businessView: ReferenceData.entities.ProductClassification.business_views.ProductClassificationListBusinessView
@@ -466,7 +466,7 @@ rootFolder:
               nbRecordsBadgeVisible: true
               viewType: SAWE
               requiredRole: ReferenceDataSteward
-              iconColor: 'css: #B5452F'
+              iconColor: 'css: #CE2C31'
             - _type: BrowseBusinessViewAction
               _name: StewardshipErrorsDosageFormInError
               businessView: ReferenceData.entities.DosageForm.business_views.DosageFormBusinessView
@@ -477,7 +477,7 @@ rootFolder:
               nbRecordsBadgeVisible: true
               viewType: SAWE
               requiredRole: ReferenceDataSteward
-              iconColor: 'css: #B5452F'
+              iconColor: 'css: #CE2C31'
             - _type: BrowseBusinessViewAction
               _name: StewardshipErrorsRouteOfAdministrationInError
               businessView: ReferenceData.entities.RouteOfAdministration.business_views.RouteOfAdministrationBusinessView
@@ -488,7 +488,7 @@ rootFolder:
               nbRecordsBadgeVisible: true
               viewType: SAWE
               requiredRole: ReferenceDataSteward
-              iconColor: 'css: #B5452F'
+              iconColor: 'css: #CE2C31'
             - _type: BrowseBusinessViewAction
               _name: StewardshipErrorsUnitOfMeasureInError
               businessView: ReferenceData.entities.UnitOfMeasure.business_views.UnitOfMeasureBusinessView
@@ -499,7 +499,7 @@ rootFolder:
               nbRecordsBadgeVisible: true
               viewType: SAWE
               requiredRole: ReferenceDataSteward
-              iconColor: 'css: #B5452F'
+              iconColor: 'css: #CE2C31'
             - _type: BrowseBusinessViewAction
               _name: StewardshipErrorsSourceSystemInError
               businessView: ReferenceData.entities.SourceSystem.business_views.SourceSystemBusinessView
@@ -510,7 +510,7 @@ rootFolder:
               nbRecordsBadgeVisible: true
               viewType: SAWE
               requiredRole: ReferenceDataSteward
-              iconColor: 'css: #B5452F'
+              iconColor: 'css: #CE2C31'
             - _type: BrowseBusinessViewAction
               _name: StewardshipErrorsSourceCodeMappingInError
               businessView: ReferenceData.entities.SourceCodeMapping.business_views.SourceCodeMappingBusinessView
@@ -521,7 +521,7 @@ rootFolder:
               nbRecordsBadgeVisible: true
               viewType: SAWE
               requiredRole: ReferenceDataSteward
-              iconColor: 'css: #B5452F'
+              iconColor: 'css: #CE2C31'
 documentationConfig:
   documentation: |
     ## About ReferenceData

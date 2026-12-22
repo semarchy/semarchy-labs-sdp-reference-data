@@ -3,6 +3,27 @@
 All notable changes to this plugin. Versions follow the plugin version in
 `.claude-plugin/plugin.json`.
 
+## [0.5.0] - 2026-12-22
+
+- Referentials on another tenant: the optional keys `referentials.url` and `referentials.semProfile`
+  of `sdp-toolkit.config.json` point to the tenant of GovernanceRules and ReferenceData when it is
+  not `tenant.url`. `refdata.mjs` reads and proposes there, while `copy-codes`, `resubmit`, `explain` and `clients` work on the consumer's tenant (`tenant.url`); `lookup-bundle.mjs --check-tenant` reads there.
+- Every `sem` call passes `-p <profile>`: `tenant.semProfile` for the data products,
+  `referentials.semProfile` for the referentials, so that no one has to switch the active profile.
+  Without these keys, nothing changes (one tenant, the active profile).
+- `toolkit-config.mjs doctor` checks each profile against its URL, and the data locations and roles
+  on their own tenant.
+
+## [0.4.5] - 2026-12-22
+
+- Data product in the Semarchy DS-2 palette: title bars navy `#003B72` (authoring `#296EBA`),
+  primary `md:blue 900`, secondary `md:blueGrey` (was `md:light-green 600`); status chips on the
+  DS-2 tag tokens; drawer icons navy, a status colour only where the entry means that state; model
+  diagram in navy, neutral, teal and steel.
+- Image libraries `ReferenceData` (kit) and `ReferenceDataIcons` (currency icons) redrawn, same
+  file names and sizes; country flags unchanged: re-import both libraries on the tenant.
+- `DESIGN.md` and the image library README describe the DS-2 palette.
+
 ## [0.4.4] - 2026-12-21
 
 - Semarchy Labs banner at the top of the README.

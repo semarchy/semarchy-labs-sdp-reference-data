@@ -41,7 +41,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
-import { loadConfig, getKey, semToken } from './toolkit-config.mjs';
+import { loadConfig, getKey, semToken, semTarget } from './toolkit-config.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
@@ -54,9 +54,9 @@ const DP = spec.dataProduct, E = spec.entity, P = (spec.prefix || DP.slice(0, 2)
 const srcFolder = path.join(spec.folder || `src/${DP}`);
 
 if (argv.includes('--check-tenant')) {
-  const C = loadConfig(); const host = String(getKey(C, 'tenant.url') || '').replace(/\/+$/, ''); const dl = getKey(C, 'referenceData.dataLocation');
-  if (!host || !dl) fail('--check-tenant needs tenant.url and referenceData.dataLocation in sdp-toolkit.config.json');
-  const token = semToken(); // stops when the sem profile is signed in to another tenant
+  const C = loadConfig(); const host = semTarget(C, 'referentials').url; // ReferenceData: referentials.url, else tenant.url const dl = getKey(C, 'referenceData.dataLocation');
+  if (!host || !dl) fail('--check-tenant needs referentials.url (or tenant.url) and referenceData.dataLocation in sdp-toolkit.config.json');
+  const token = semToken('referentials'); // stops when the sem profile is signed in to another tenant
   for (const l of spec.lookups) {
     if (l.codeSetMissing || !l.codeSetEntity) { l.codeSetMissing = true; continue; }
     const r = await fetch(`${host}/dm/api/rest/query/${dl}/${l.codeSetEntity}/GD?$limit=1`, { headers: { Authorization: `Bearer ${token}` } });

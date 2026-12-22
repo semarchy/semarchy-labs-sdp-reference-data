@@ -179,9 +179,9 @@ formTabs:
                     componentProperties:
                       displayFormat: label
                       displayFormatValueInterpreter: LITERAL
-                      textColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #1E7B4F'' WHEN Status = ''PROPOSED'' THEN ''css: #8A5300'' ELSE ''css: #5F6B76'' END'
+                      textColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #177C52'' WHEN Status = ''PROPOSED'' THEN ''css: #A55E00'' ELSE ''css: #60646C'' END'
                       textColorValueInterpreter: SEMQL
-                      contentBackgroundColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #E3F4EA'' WHEN Status = ''PROPOSED'' THEN ''css: #FFF1D6'' ELSE ''css: #ECEFF1'' END'
+                      contentBackgroundColor: 'CASE WHEN Status = ''ACTIVE'' THEN ''css: #E6F6EB'' WHEN Status = ''PROPOSED'' THEN ''css: #FFF7C2'' ELSE ''css: #F0F0F3'' END'
                       contentBackgroundColorValueInterpreter: SEMQL
                       textTypography: subtitle-2
                       textTypographyValueInterpreter: LITERAL

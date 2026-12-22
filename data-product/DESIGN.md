@@ -162,9 +162,10 @@ tree the same way. Each tree has a flat companion (`RegionListBusinessView`,
 `ProductClassificationListBusinessView`) used by global search and the Data in error entries.
 **Translations tab** (language flag, label, description; created from the tab with the
 translation's stepper) under Country, DosageForm, ProductClassification and Specialty; SourceSystem
-keeps its Mappings tab. Drawer icons coloured per folder (Quick access #243B53, General #2F6690,
-Customer #2A9D8F, Pharma #6A4C93, Mappings #B7791F, Stewardship #B5452F); every form tab has an
-icon; Status shown as a coloured badge (Active green, Proposed amber, Retired grey) in forms and
+keeps its Mappings tab. Drawer icons navy #003B72, except where the colour means a state (Contributions to
+review amber #A55E00, data in error red #CE2C31); every form tab has an
+icon; Status shown as a badge on the DS-2 tag tokens (Active green #177C52 on #E6F6EB, Proposed
+amber #A55E00 on #FFF7C2, Retired neutral #60646C on #F0F0F3) in forms and
 tables; ValidFrom, numeric code and technical IDs hidden by default in tables.
 
 Quick access opens with **About ReferenceData** (an `OpenDocumentationAction`, also in the user
@@ -183,13 +184,16 @@ domain). Field and column documentation keeps coming from the attribute descript
 ## Brand
 One look across the company's data products, or one colour per data product on a shared kit.
 
-- Kit: library `ReferenceData` (generated "Quiet Harbor" kit: #243B53 slate blue, #2F6690 steel,
-  #2A9D8F sea green): avatar, logo, cover, favicon; navigation icons from `mdi`.
+- Palette: Semarchy DS-2 (light), tokens in `docs/brand/tokens.json` of the toolkit. Title bar navy
+  #003B72 with white text, authoring title bar #296EBA, primary `md:blue 900`, secondary
+  `md:blueGrey`; the interface stays neutral, status colours only signal a state.
+- Kit: library `ReferenceData` (generated flat SVG kit: navy #003B72, sky #4EADF8 glow and accent,
+  white): avatar, logo, cover, favicon; navigation icons from `mdi`.
 - Record images: library `ReferenceDataIcons` (2026-11-27, presenter feedback "not visual
   enough"). Country flags from flag-icons 7.2.3 (MIT, third-party, flattened; licence in
   `resources/image-libraries/README.md`): square `<iso2>-sq.svg` as the avatar of the Country and
   Country translation cards, 4:3 `<iso2>.svg` as the grid tile image and the Flag field of the
-  Country form. Currency icons generated: the `Symbol` in a circle in the kit colours,
+  Country form. Currency icons generated: the `Symbol` in a circle in the kit colours (navy #003B72, #184E86, sky ring #4EADF8),
   `<iso4217>.svg`, as the Currency card avatar, tile and form Icon field; the card text reads
   "Euro (€)". URLs built from the code by SemQL, with an `mdi` fallback (flag-outline, cash) for a
   code without an image. Country and Currency collections allow the grid view and show avatars
@@ -270,6 +274,7 @@ Checked on 2026-11-26 against GovernanceRules through MCP (AttributeTypeCatalog,
 - 2026-12-15: Contributions create the object (user): missing codes are loaded as the code itself (PROPOSED) and start the change workflow of the code set from the CONTRIBUTION_INTAKE batch; Reader filtered to ACTIVE; request status set by the review (IN_REVIEW on open, decision checked on close); Start review action; decision emails to the stewards.
 - 2026-12-15: Approvals checked: the approval stepper activates a record only when the owner opens it, so an approval from the list left it PROPOSED. Every Approve transition (12 change and review workflows) now checks DecisionApplied (Status ACTIVE or RETIRED) and blocks otherwise; the request stepper gains a Decision step (edit only) so that the owner can set the status and the review note.
 - 2026-12-15: Owner can write the code sets under approval (a test run replay): with READ only, the owner could not open a record in the approval step, so ApproveChange never ran. ReferenceDataOwner gets READ_WRITE and checkout on the 10 code sets with a change workflow; writes still go only through the workflows.
+- 2026-12-22: Brand aligned with the Semarchy DS-2 palette (toolkit `docs/brand/tokens.json`): replaces the "Quiet Harbor" kit (lime accent, light-green secondary); kit and currency icons redrawn in navy and sky (country flags unchanged: third-party), status badges on the DS-2 tag tokens (Country and DosageForm forms now show Active in green like the other code sets), drawer icons navy except where the colour means a state, model diagram groups: General navy, Customer teal, Pharma steel, Mappings neutral, requests grey.
 
 ## Lookup by the consumer data products (14 Dec 2026)
 

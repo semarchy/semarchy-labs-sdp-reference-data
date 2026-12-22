@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 128" width="320" height="128">
   <rect x="0" y="0" width="320" height="128" fill="#003B72"/>
   <circle cx="40" cy="120" r="70" fill="#4EADF8" fill-opacity="0.22"/>
-  <circle cx="292" cy="10" r="58" fill="#97D744" fill-opacity="0.18"/>
+  <circle cx="292" cy="10" r="58" fill="#4EADF8" fill-opacity="0.18"/>
   <circle cx="160" cy="64" r="50" fill="#4EADF8" fill-opacity="0.25"/>
   <g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="112" cy="64" r="28"/>
@@ -13,9 +13,9 @@
     <rect x="202" y="66" width="28" height="16" rx="3"/>
   </g>
   <g>
-    <rect x="244" y="34" width="8" height="16" fill="#0055A4"/><rect x="252" y="34" width="8" height="16" fill="#FFFFFF"/><rect x="260" y="34" width="8" height="16" fill="#EF4135"/>
-    <rect x="244" y="56" width="24" height="5.3" fill="#000000"/><rect x="244" y="61.3" width="24" height="5.4" fill="#DD0000"/><rect x="244" y="66.7" width="24" height="5.3" fill="#FFCE00"/>
-    <rect x="244" y="78" width="8" height="16" fill="#009246"/><rect x="252" y="78" width="8" height="16" fill="#FFFFFF"/><rect x="260" y="78" width="8" height="16" fill="#CE2B37"/>
+    <rect x="244" y="34" width="24" height="16" rx="3" fill="#FFFFFF"/>
+    <rect x="244" y="56" width="24" height="16" rx="3" fill="#CAE3FF"/>
+    <rect x="244" y="78" width="24" height="16" rx="3" fill="#4EADF8"/>
   </g>
-  <circle cx="188" cy="38" r="3" fill="#97D744"/>
+  <circle cx="188" cy="38" r="3" fill="#4EADF8"/>
 </svg>
