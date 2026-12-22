@@ -6,7 +6,7 @@
 > Semarchy Support. Use it in sandbox environments only, and review everything it generates or
 > sends before any deployment.
 
-A Claude Code plugin (`sdp-reference-data`, version 0.5.0) that lets the design and the loads of a
+A Claude Code plugin (`sdp-reference-data`, version 0.5.1) that lets the design and the loads of a
 **Semarchy Data Platform data product** use your company's **governed reference data**, and a data
 product to hold it:
 
@@ -40,7 +40,8 @@ product to hold it:
 
 ## Prerequisites
 
-- [Claude Code](https://docs.claude.com/en/docs/claude-code).
+- [Claude Code](https://docs.claude.com/en/docs/claude-code). Tested with Claude Code, in full agent
+  sessions. Other agents have not been tested.
 - The **sdp-data-product** plugin
   ([semarchy-labs-dataproduct-design-ai-assistant](https://github.com/semarchy/semarchy-labs-dataproduct-design-ai-assistant)),
   to deploy ReferenceData and to apply the lookup bundle to a consumer data product.

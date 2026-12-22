@@ -1,6 +1,6 @@
 {
   "name": "sdp-reference-data",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Use the governed reference data of a Semarchy tenant (ReferenceData data product): look up code sets, resolve source values through the source code mappings, and propose missing mappings or codes for review.",
   "author": {
     "name": "Semarchy",

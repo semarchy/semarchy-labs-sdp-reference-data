@@ -3,6 +3,11 @@
 All notable changes to this plugin. Versions follow the plugin version in
 `.claude-plugin/plugin.json`.
 
+## [0.5.1] - 2026-12-22
+
+- README, Prerequisites: tested with Claude Code in full agent sessions; other agents have not
+  been tested.
+
 ## [0.5.0] - 2026-12-22
 
 - Referentials on another tenant: the optional keys `referentials.url` and `referentials.semProfile`
