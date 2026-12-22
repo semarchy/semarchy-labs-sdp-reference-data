@@ -46,6 +46,9 @@ product to hold it:
   ([semarchy-labs-dataproduct-design-ai-assistant](https://github.com/semarchy/semarchy-labs-dataproduct-design-ai-assistant)),
   to deploy ReferenceData and to apply the lookup bundle to a consumer data product.
 - Node.js 20 or later.
+- On Windows: `git config --global core.longpaths true` before adding the marketplace. The
+  data product folders hold paths that, cloned under your user folder, pass the 260 characters
+  Windows allows by default ("Filename too long").
 - The Semarchy Platform CLI, `sem`, signed in (`sem auth login`), and the Semarchy Design CLI,
   `sem-design`: https://docs.semarchy.com/saas/guides/admin/install-platform-cli
 - A Semarchy Data Platform tenant with a sandbox data location, and a platform administrator to
@@ -59,7 +62,7 @@ product to hold it:
 ## Install
 
 ```bash
-claude plugin marketplace add semarchy/semarchy-labs-sdp-reference-data
+claude plugin marketplace add https://github.com/semarchy/semarchy-labs-sdp-reference-data.git
 claude plugin install sdp-reference-data@semarchy-labs-sdp-reference-data
 claude plugin list
 ```
